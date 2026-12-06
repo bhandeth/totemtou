@@ -639,6 +639,79 @@ html.placing{overflow:hidden}
   .reel-journey{display:none}
   .intro-cue{display:none}
 }
+
+/* ================= the trip: places added from the pin cards (Add to trip +), kept in this browser ================= */
+.nav-r{display:flex;align-items:center;gap:14px}
+.trip-btn{display:inline-flex;align-items:center;gap:10px;height:54px;padding:0 18px;border:1px solid var(--g4);border-radius:2px;color:var(--paper);font:600 14px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;background:rgba(10,10,10,.35);cursor:pointer;transition:border-color .2s,background .2s}
+.trip-btn:hover{border-color:var(--paper)}
+.trip-btn svg{width:18px;height:18px}
+.trip-btn b{min-width:22px;height:22px;padding:0 6px;border-radius:11px;background:var(--g3);color:var(--g7);font:500 12px/22px var(--mono);letter-spacing:0;text-align:center;transition:background .2s,color .2s}
+.trip-btn.has b{background:var(--f-yellow);color:var(--ink)}
+.trip-btn.bump b{animation:tbump .5s cubic-bezier(.3,1.6,.5,1)}
+@keyframes tbump{0%{transform:scale(1)}40%{transform:scale(1.45)}100%{transform:scale(1)}}
+.tray-scrim{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:opacity .35s}
+.tray{position:fixed;top:0;right:0;bottom:0;z-index:71;width:min(440px,100vw);background:#0d0d0d;border-left:1px solid var(--g3);box-shadow:-30px 0 60px rgba(0,0,0,.5);transform:translateX(102%);transition:transform .45s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;color:var(--paper)}
+html.tray-open .tray{transform:none}
+html.tray-open .tray-scrim{opacity:1;pointer-events:auto}
+.tray-hd{display:flex;justify-content:space-between;align-items:flex-start;padding:26px 26px 18px;border-bottom:1px solid var(--g3)}
+.tray-hd .k{font:400 10px/1 var(--mono);letter-spacing:.22em;text-transform:uppercase;color:var(--g6)}
+.tray-hd h3{margin:10px 0 0;font:400 34px/1 var(--display)}
+.tray-x{width:40px;height:40px;border:1px solid var(--g4);border-radius:50%;color:var(--g7);font-size:20px;line-height:1;cursor:pointer;background:none}
+.tray-x:hover{color:var(--paper);border-color:var(--paper)}
+.tray-sum{display:flex;flex-wrap:wrap;gap:8px 14px;padding:14px 26px;border-bottom:1px solid var(--g3);font:400 11px/1.4 var(--mono);letter-spacing:.08em;color:var(--g7)}
+.tray-sum span{display:inline-flex;align-items:center;gap:6px}
+.tray-sum i{width:7px;height:7px;border-radius:50%;background:var(--c)}
+.tray-sum b{color:var(--paper);font-weight:500}
+.tray-body{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:8px 26px}
+.tray-list{list-style:none;margin:0;padding:0;counter-reset:stop}
+.tray-list li{position:relative;display:grid;grid-template-columns:22px 64px 1fr 32px;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--g2,#1c1c1c);animation:tin .35s ease both}
+@keyframes tin{from{opacity:0;transform:translateX(12px)}}
+.tray-list li::before{counter-increment:stop;content:counter(stop,decimal-leading-zero);font:400 10px/1 var(--mono);color:var(--g5)}
+.tray-list img{width:64px;height:64px;object-fit:cover;border-radius:4px;border:1px solid var(--g3)}
+.tray-list .nm{font:500 15px/1.25 var(--sans)}
+.tray-list .mt{margin-top:5px;display:flex;align-items:center;gap:8px;font:400 10px/1.2 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--g6)}
+.tray-list .mt i{width:7px;height:7px;border-radius:50%;background:var(--c)}
+.tray-list button{width:32px;height:32px;border:0;border-radius:50%;background:none;color:var(--g6);font-size:18px;cursor:pointer}
+.tray-list button:hover{background:var(--g3);color:var(--paper)}
+.tray-empty{padding:40px 6px;text-align:center;color:var(--g6);font-size:14px;line-height:1.6}
+.tray-empty svg{width:44px;height:44px;margin-bottom:14px;color:var(--g5)}
+.tray-empty b{display:block;color:var(--paper);font:400 24px/1.1 var(--display);margin-bottom:8px}
+.tray-ft{padding:18px 26px 26px;border-top:1px solid var(--g3);display:grid;gap:12px}
+.tray-ft label{font:400 10px/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--g6)}
+.tray-ft textarea{display:block;width:100%;margin-top:8px;min-height:68px;resize:vertical;background:#151515;border:1px solid var(--g3);border-radius:2px;color:var(--paper);font:400 14px/1.45 var(--sans);padding:10px 12px}
+.tray-ft textarea:focus{outline:none;border-color:var(--g6)}
+.tray-ft .btn{width:100%;justify-content:space-between}
+.tray-ft .btn.off{opacity:.35;pointer-events:none}
+.tray-clear{justify-self:center;border:0;background:none;color:var(--g6);font:400 10px/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;cursor:pointer;padding:4px}
+.tray-clear:hover{color:var(--paper)}
+.tray.empty .tray-sum,.tray.empty .tray-ft{display:none}
+.trip-toast{position:fixed;left:50%;bottom:28px;z-index:72;display:flex;align-items:center;gap:14px;padding:10px 10px 10px 14px;background:#141414;border:1px solid var(--g4);border-radius:3px;box-shadow:0 14px 40px rgba(0,0,0,.6);color:var(--paper);font-size:14px;transform:translate(-50%,24px);opacity:0;pointer-events:none;transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .25s}
+.trip-toast.on{transform:translate(-50%,0);opacity:1;pointer-events:auto}
+.trip-toast img{width:36px;height:36px;object-fit:cover;border-radius:3px}
+.trip-toast button{border:0;background:var(--paper);color:var(--ink);font:600 11px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;padding:10px 12px;border-radius:2px;cursor:pointer}
+@media (max-width:760px){.trip-btn{height:44px;padding:0 12px;font-size:12px}.trip-btn span{display:none}.tray-hd,.tray-sum,.tray-ft{padding-left:18px;padding-right:18px}.tray-body{padding:8px 18px}.trip-toast{width:calc(100vw - 32px);bottom:16px}}
+
+/* the first Add to trip: what adding a moment means (shown once) */
+.mission-scrim{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.62);backdrop-filter:blur(6px);display:grid;place-items:center;padding:16px;opacity:0;pointer-events:none;transition:opacity .3s}
+html.mission-open .mission-scrim{opacity:1;pointer-events:auto}
+.mission{width:min(560px,100%);max-height:calc(100vh - 32px);overflow:auto;display:grid;grid-template-columns:200px 1fr;background:#0f0f0f;border:1px solid var(--g4);border-radius:4px;box-shadow:0 30px 80px rgba(0,0,0,.7);color:var(--paper);transform:translateY(14px) scale(.98);transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+html.mission-open .mission{transform:none}
+.mission figure{position:relative;margin:0;min-height:100%;background:#151515}
+.mission figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.mission figure figcaption{position:absolute;left:0;right:0;bottom:0;padding:40px 12px 12px;background:linear-gradient(rgba(8,8,8,0),rgba(8,8,8,.9));font:400 10px/1.35 var(--mono);letter-spacing:.14em;text-transform:uppercase}
+.mission figure figcaption i{display:block;margin-bottom:4px;font-style:normal;color:var(--f-yellow)}
+.mission .mb{padding:26px 26px 22px}
+.mission .k{font:400 10px/1 var(--mono);letter-spacing:.22em;text-transform:uppercase;color:var(--g6)}
+.mission h3{margin:10px 0 14px;font:400 32px/1.02 var(--display)}
+.mission p{margin:0 0 10px;font-size:14px;line-height:1.6;color:var(--g7);font-weight:300}
+.mission p b{color:var(--paper);font-weight:500}
+.mission .acts{display:flex;gap:10px;align-items:center;margin-top:18px;flex-wrap:wrap}
+.mission .acts .btn{height:46px;font-size:12px}.mission .acts .btn > span{padding:0 14px}.mission .acts .btn .cell{width:46px}
+.mission .later{border:0;background:none;color:var(--g6);font:400 10px/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;cursor:pointer;padding:8px}
+.mission .later:hover{color:var(--paper)}
+@media (max-width:560px){.mission{grid-template-columns:1fr}.mission figure{height:170px}.mission h3{font-size:28px}.mission .mb{padding:20px}}
+.tray-why{margin:10px 0 4px;padding:12px 14px;border-left:2px solid var(--f-yellow);background:#131313;font-size:13px;line-height:1.55;color:var(--g7)}
+.tray.empty .tray-why{display:none}
 </style>
 </head>
 <body>
@@ -654,9 +727,42 @@ html.placing{overflow:hidden}
       <a href="#hosts">Your hosts</a>
       <a href="#plan">Plan yours</a>
     </nav>
-    <a href="#plan" class="btn btn-light"><span>Plan a journey</span><span class="cell" aria-hidden="true"><b>→</b></span></a>
+    <div class="nav-r">
+      <button type="button" class="trip-btn" id="tripBtn" aria-controls="tray" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M3 6.5 9 4l6 2.5L21 4v13.5L15 20l-6-2.5L3 20z"/><path d="M9 4v13.5M15 6.5V20"/></svg><span>Trip</span><b id="tripCount">0</b></button>
+      <a href="#plan" class="btn btn-light"><span>Plan a journey</span><span class="cell" aria-hidden="true"><b>→</b></span></a>
+    </div>
   </div>
 </header>
+
+<!-- the trip: places added from the pin cards -->
+<div class="tray-scrim" id="trayScrim"></div>
+<aside class="tray empty" id="tray" aria-label="Your trip" aria-hidden="true">
+  <div class="tray-hd"><div><div class="k">Your trip</div><h3 id="trayTitle">Nothing yet</h3></div><button type="button" class="tray-x" id="trayX" aria-label="Close">×</button></div>
+  <div class="tray-sum" id="traySum"></div>
+  <div class="tray-body">
+    <p class="tray-why">These are moments that happened once. We&rsquo;ll read what drew you to each and turn it into a mission for your group on the trail.</p>
+    <ol class="tray-list" id="trayList"></ol>
+    <div class="tray-empty" id="trayEmpty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M3 6.5 9 4l6 2.5L21 4v13.5L15 20l-6-2.5L3 20z"/><path d="M9 4v13.5M15 6.5V20"/></svg><b>Build it from the map</b>Open any picture on the four lenses and tap <em>Add to trip +</em>. We&rsquo;ll shape a journey around the places you pick.</div>
+  </div>
+  <div class="tray-ft">
+    <label>Anything we should know?<textarea id="trayNote" placeholder="Dates, who's coming, how many days you have"></textarea></label>
+    <a class="btn btn-light" id="traySend" href="#" target="_blank" rel="noopener"><span>Send to our experts</span><span class="cell" aria-hidden="true"><b>→</b></span></a>
+    <button type="button" class="tray-clear" id="trayClear">Clear trip</button>
+  </div>
+</aside>
+<div class="trip-toast" id="tripToast" role="status" aria-live="polite"></div>
+<div class="mission-scrim" id="missionScrim" aria-hidden="true">
+  <div class="mission" role="dialog" aria-modal="true" aria-labelledby="missionT">
+    <figure><img id="missionImg" alt=""><figcaption><i>The moment you picked</i><span id="missionName"></span></figcaption></figure>
+    <div class="mb">
+      <div class="k">Before you add it</div>
+      <h3 id="missionT">This moment<br>happened once.</h3>
+      <p>Every picture on this map is real: a moment lived by the people who walked these trails with us. It can&rsquo;t be staged again, and we won&rsquo;t try.</p>
+      <p>What we can do is read <b>why it caught you</b>: the fire, the quiet, the climb, the ritual. That intention becomes <b>a mission your group takes on together</b> on the expedition.</p>
+      <div class="acts"><button type="button" class="btn btn-light" id="missionOk"><span>Add as a mission</span><span class="cell" aria-hidden="true"><b>+</b></span></button><button type="button" class="later" id="missionNo">Not now</button></div>
+    </div>
+  </div>
+</div>
 
 <!-- ================= INTRO: the brand, over Nepal; films drawn to where they were shot ================= -->
 <div id="intro">
@@ -2794,6 +2900,20 @@ async function initIntro() {
   const tripGet = () => { try { return JSON.parse(localStorage.getItem('tt-trip') || '[]'); } catch { return []; } };
   const tripSet = (a) => { try { localStorage.setItem('tt-trip', JSON.stringify(a)); } catch {} dispatchEvent(new CustomEvent('tt-trip', { detail: a })); };
   const coarse = matchMedia('(hover: none)').matches;
+  function missionGate(name, img) { // shown once per browser (tt-trip-intro): the moment can't be repeated; the intention behind it becomes a group mission
+    try { if (localStorage.getItem('tt-trip-intro')) return Promise.resolve(true); } catch { return Promise.resolve(true); }
+    const root = document.documentElement, sc = $('missionScrim');
+    $('missionImg').src = img; $('missionName').textContent = name;
+    root.classList.add('mission-open'); sc.setAttribute('aria-hidden', 'false'); lpins.forEach(q => q.th?.hot && q.th.close());
+    setTimeout(() => $('missionOk').focus({ preventScroll: true }), 50);
+    return new Promise((res) => {
+      const done = (ok) => { root.classList.remove('mission-open'); sc.setAttribute('aria-hidden', 'true'); sc.removeEventListener('click', out); removeEventListener('keydown', key, true);
+        $('missionOk').onclick = $('missionNo').onclick = null; if (ok) { try { localStorage.setItem('tt-trip-intro', '1'); } catch {} } res(ok); };
+      const out = (e) => { if (e.target === sc) done(false); }, key = (e) => { if (e.key === 'Escape') { e.stopImmediatePropagation(); done(false); } };
+      $('missionOk').onclick = () => done(true); $('missionNo').onclick = () => done(false);
+      sc.addEventListener('click', out); addEventListener('keydown', key, true);
+    });
+  }
   function roamIcon(ic, th) { // free roam: the lens icon opens its card big; the card stays open while the pointer travels onto it
     if (coarse) ic.addEventListener('click', (e) => { e.stopPropagation(); const was = th.hot; lpins.forEach(q => q.th?.hot && q.th.close()); th.open(!was); });
     else {
@@ -2815,7 +2935,9 @@ async function initIntro() {
     else { fig.addEventListener('mouseenter', () => open(true)); fig.addEventListener('mouseleave', () => open(false)); }
     th.close = () => open(false); th.open = open;
     fig.addEventListener('mouseenter', () => clearTimeout(th.timer));
-    btn.addEventListener('click', (e) => { e.stopPropagation(); const a = tripGet(), k = a.indexOf(name); if (k < 0) a.push(name); else a.splice(k, 1); tripSet(a); paint(); });
+    btn.addEventListener('click', async (e) => { e.stopPropagation(); const a = tripGet(), k = a.indexOf(name);
+      if (k < 0 && !(await missionGate(name, m.img))) return; // the first add explains what adding a moment means
+      if (k < 0) a.push(name); else a.splice(k, 1); tripSet(a); paint(); });
     addEventListener('tt-trip', paint); paint();
     return th;
   }
@@ -2825,6 +2947,42 @@ async function initIntro() {
       const m = PINM[name], th = m ? pinCard(name, alt, m, L.c) : null; if (th) { el.classList.add('carded'); roamIcon(el.querySelector('.ico'), th); } lpins.push({ el, p, i, th }); };
     L.pins.forEach(([nm, la, lo, al], k) => add(nm, at3(la, lo, 1.2), k === 0, al));
   });
+  tripTray();
+  function tripTray() { // nav count, the side tray (route order, lens, altitude), a toast on add, and a WhatsApp hand-off
+    const INFO = {}; LENSES.forEach(L => L.pins.forEach(([nm, la, lo, al]) => { if (PINM[nm] && !INFO[nm]) INFO[nm] = { lens: L.k, c: L.c, lat: la, alt: al, img: PINM[nm].img }; }));
+    const esc = (t) => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+    const root = document.documentElement, tray = $('tray'), btn = $('tripBtn'), note = $('trayNote'), send = $('traySend'), toast = $('tripToast');
+    try { note.value = localStorage.getItem('tt-trip-note') || ''; } catch {}
+    const list = () => tripGet().filter(n => INFO[n]).sort((a, b) => INFO[a].lat - INFO[b].lat); // route order: Pokhara north to Mustang
+    const openTray = (v) => { root.classList.toggle('tray-open', v); tray.setAttribute('aria-hidden', !v); btn.setAttribute('aria-expanded', v); if (v) { toast.classList.remove('on'); lpins.forEach(q => q.th?.hot && q.th.close()); $('trayX').focus({ preventScroll: true }); } };
+    const link = (items) => { const lines = items.map((n, i) => `${i + 1}. ${n} (${INFO[n].lens}${INFO[n].alt ? ', ' + INFO[n].alt.toLocaleString('en-US') + ' m' : ''})`);
+      return 'https://wa.me/918851831103?text=' + encodeURIComponent(`Hi Totemtou! I'd like to plan a trip around these places:\n${lines.join('\n')}${note.value.trim() ? '\n\n' + note.value.trim() : ''}`); };
+    let last = -1;
+    const paint = () => {
+      const items = list(), n = items.length;
+      $('tripCount').textContent = n; btn.classList.toggle('has', n > 0); tray.classList.toggle('empty', !n);
+      if (last >= 0 && n > last) { btn.classList.remove('bump'); btn.offsetWidth; btn.classList.add('bump'); } last = n;
+      $('trayTitle').textContent = n ? `${n} place${n > 1 ? 's' : ''}` : 'Nothing yet';
+      $('trayEmpty').style.display = n ? 'none' : '';
+      $('trayList').innerHTML = items.map(nm => { const d = INFO[nm]; return `<li style="--c:${d.c}"><img src="${d.img}" alt="" loading="lazy"><div><div class="nm">${esc(nm)}</div><div class="mt"><i></i>${d.lens}${d.alt ? ' · ' + d.alt.toLocaleString('en-US') + ' m' : ''}</div></div><button type="button" data-n="${esc(nm)}" aria-label="Remove ${esc(nm)}">×</button></li>`; }).join('');
+      const alts = items.map(x => INFO[x].alt).filter(Boolean), by = {}; items.forEach(x => by[INFO[x].lens] = (by[INFO[x].lens] || 0) + 1);
+      $('traySum').innerHTML = LENSES.filter(L => by[L.k]).map(L => `<span style="--c:${L.c}"><i></i>${L.k} <b>${by[L.k]}</b></span>`).join('') + (alts.length ? `<span>Up to <b>${Math.max(...alts).toLocaleString('en-US')} m</b></span>` : '');
+      send.href = link(items);
+    };
+    let tt = 0;
+    const pop = (nm) => { const d = INFO[nm]; toast.innerHTML = `<img src="${d.img}" alt=""><span>Added <b>${esc(nm)}</b></span><button type="button">View trip</button>`; toast.querySelector('button').onclick = () => { toast.classList.remove('on'); openTray(true); };
+      toast.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => toast.classList.remove('on'), 3200); };
+    let prev = new Set(tripGet());
+    addEventListener('tt-trip', () => { const now = tripGet(), added = now.find(x => !prev.has(x)); prev = new Set(now); paint(); if (added && INFO[added] && !root.classList.contains('tray-open')) pop(added); });
+    addEventListener('storage', (e) => { if (e.key === 'tt-trip') { prev = new Set(tripGet()); paint(); } }); // another tab
+    btn.addEventListener('click', () => openTray(!root.classList.contains('tray-open')));
+    $('trayX').addEventListener('click', () => openTray(false)); $('trayScrim').addEventListener('click', () => openTray(false));
+    addEventListener('keydown', (e) => { if (e.key === 'Escape' && root.classList.contains('tray-open')) { e.stopImmediatePropagation(); openTray(false); } }, true);
+    $('trayList').addEventListener('click', (e) => { const b = e.target.closest('button[data-n]'); if (!b) return; tripSet(tripGet().filter(x => x !== b.dataset.n)); });
+    $('trayClear').addEventListener('click', () => { tripSet([]); });
+    note.addEventListener('input', () => { try { localStorage.setItem('tt-trip-note', note.value); } catch {} send.href = link(list()); });
+    paint();
+  }
   // scroll: the camera flies into the Annapurna Sanctuary (ABC), then the scene breaks into splats over section 2
   const pin = $('introPin'), ui = host.querySelector('.intro-ui');
   const FOG0 = new THREE.Color(0x0b0b0b), FOG1 = new THREE.Color(0xa7a8a3);
@@ -2900,6 +3058,7 @@ async function initIntro() {
   $('lensSkip').addEventListener('click', (e) => { e.preventDefault(); toNext(); });
   document.querySelectorAll('[data-lens]').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); if (scrollY > introLen() + 2) scrollTo(0, introLen()); window.__goLens(+a.dataset.lens); }));
   addEventListener('wheel', (e) => {
+    if (/tray-open|mission-open/.test(document.documentElement.className)) return; // the trip tray and the mission note scroll on their own
     if (roam.on) { e.preventDefault(); roam.g.dist = clamp(roam.g.dist * Math.exp(e.deltaY * .0013), RB.d0, RB.d1); roamHit('zoom'); return; }
     // a new gesture: after a pause, or (trackpads) a push that rises well above the decaying momentum of the last one
     const end = introLen(), now = performance.now(), abs = Math.abs(e.deltaY);
