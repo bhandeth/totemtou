@@ -7,6 +7,7 @@
 <meta name="description" content="Totemtou is a culture-led journey company in the Himalayas. Every trail has a story. We help you hear it.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" href="assets/victory-striker.otf" as="font" type="font/otf" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 @font-face{font-family:"Victory Striker";src:url("assets/victory-striker.otf") format("opentype");font-display:swap}
@@ -712,9 +713,71 @@ html.mission-open .mission{transform:none}
 @media (max-width:560px){.mission{grid-template-columns:1fr}.mission figure{height:170px}.mission h3{font-size:28px}.mission .mb{padding:20px}}
 .tray-why{margin:10px 0 4px;padding:12px 14px;border-left:2px solid var(--f-yellow);background:#131313;font-size:13px;line-height:1.55;color:var(--g7)}
 .tray.empty .tray-why{display:none}
+
+/* ================= boot: the wordmark fills with black as the valley loads, then the black takes the screen and opens onto the hero ================= */
+html.booting,html.booting body{overflow:hidden}
+#boot{position:fixed;inset:0;z-index:200;background:var(--paper);display:grid;place-items:center;overflow:hidden;transition:opacity .7s ease .15s}
+#boot.done{opacity:0;pointer-events:none}
+#boot .wm{width:min(78vw,980px);height:auto;overflow:visible;opacity:0;transition:opacity .5s}
+#boot.ready .wm{opacity:1}
+#boot .wm text{font-family:var(--wordmark);font-size:200px;letter-spacing:6px}
+#boot .wm .ol{fill:none;stroke:var(--ink);stroke-width:2.2}
+#boot .wv{animation:bwave 2.4s linear infinite}
+#boot .wv.b{animation-duration:3.6s;animation-direction:reverse;opacity:.55}
+@keyframes bwave{to{transform:translateX(-400px)}}
+#boot .pc{position:absolute;left:50%;bottom:9vh;transform:translateX(-50%);font:400 11px/1 var(--mono);letter-spacing:.28em;text-transform:uppercase;color:#6b6a66;white-space:nowrap;transition:opacity .3s}
+#boot .flood{position:absolute;left:0;right:0;bottom:0;height:0;background:var(--ink);visibility:hidden}
+#boot.flooding .flood{visibility:visible}
+#boot .flood svg{position:absolute;left:0;bottom:100%;width:200%;height:34px;animation:bflood 1.6s linear infinite}
+@keyframes bflood{to{transform:translateX(-50%)}}
+#boot.flooding .pc{opacity:0}
+#boot.flooding .flood{height:110vh;transition:height 1.05s cubic-bezier(.55,0,.25,1)}
+@media (prefers-reduced-motion:reduce){#boot .wv,#boot .flood svg{animation:none}}
 </style>
 </head>
 <body>
+<!-- boot: the wordmark fills with black liquid as the valley loads (window.__boot(p), p 0 → 1, from the scripts below) -->
+<div id="boot" aria-hidden="true">
+  <svg class="wm" viewBox="0 0 1000 260" role="img" aria-label="Totemtou">
+    <defs><clipPath id="bootClip"><text x="500" y="200" text-anchor="middle">TOTEMTOU</text></clipPath></defs>
+    <g clip-path="url(#bootClip)">
+      <g id="bootLevel" transform="translate(0 260)">
+        <path class="wv b" d="M0,0.0 L20,4.3 L40,8.2 L60,11.3 L80,13.3 L100,14.0 L120,13.3 L140,11.3 L160,8.2 L180,4.3 L200,0.0 L220,-4.3 L240,-8.2 L260,-11.3 L280,-13.3 L300,-14.0 L320,-13.3 L340,-11.3 L360,-8.2 L380,-4.3 L400,-0.0 L420,4.3 L440,8.2 L460,11.3 L480,13.3 L500,14.0 L520,13.3 L540,11.3 L560,8.2 L580,4.3 L600,0.0 L620,-4.3 L640,-8.2 L660,-11.3 L680,-13.3 L700,-14.0 L720,-13.3 L740,-11.3 L760,-8.2 L780,-4.3 L800,-0.0 L820,4.3 L840,8.2 L860,11.3 L880,13.3 L900,14.0 L920,13.3 L940,11.3 L960,8.2 L980,4.3 L1000,0.0 L1020,-4.3 L1040,-8.2 L1060,-11.3 L1080,-13.3 L1100,-14.0 L1120,-13.3 L1140,-11.3 L1160,-8.2 L1180,-4.3 L1200,-0.0 L1220,4.3 L1240,8.2 L1260,11.3 L1280,13.3 L1300,14.0 L1320,13.3 L1340,11.3 L1360,8.2 L1380,4.3 L1400,0.0 L1420,-4.3 L1440,-8.2 L1460,-11.3 L1480,-13.3 L1500,-14.0 L1520,-13.3 L1540,-11.3 L1560,-8.2 L1580,-4.3 L1600,-0.0 L1620,4.3 L1640,8.2 L1660,11.3 L1680,13.3 L1700,14.0 L1720,13.3 L1740,11.3 L1760,8.2 L1780,4.3 L1800,0.0 L1820,-4.3 L1840,-8.2 L1860,-11.3 L1880,-13.3 L1900,-14.0 L1920,-13.3 L1940,-11.3 L1960,-8.2 L1980,-4.3 L2000,-0.0 L2000,400 L0,400 Z" transform="translate(0 -6)" fill="#080808"/>
+        <path class="wv" d="M0,0.0 L20,4.3 L40,8.2 L60,11.3 L80,13.3 L100,14.0 L120,13.3 L140,11.3 L160,8.2 L180,4.3 L200,0.0 L220,-4.3 L240,-8.2 L260,-11.3 L280,-13.3 L300,-14.0 L320,-13.3 L340,-11.3 L360,-8.2 L380,-4.3 L400,-0.0 L420,4.3 L440,8.2 L460,11.3 L480,13.3 L500,14.0 L520,13.3 L540,11.3 L560,8.2 L580,4.3 L600,0.0 L620,-4.3 L640,-8.2 L660,-11.3 L680,-13.3 L700,-14.0 L720,-13.3 L740,-11.3 L760,-8.2 L780,-4.3 L800,-0.0 L820,4.3 L840,8.2 L860,11.3 L880,13.3 L900,14.0 L920,13.3 L940,11.3 L960,8.2 L980,4.3 L1000,0.0 L1020,-4.3 L1040,-8.2 L1060,-11.3 L1080,-13.3 L1100,-14.0 L1120,-13.3 L1140,-11.3 L1160,-8.2 L1180,-4.3 L1200,-0.0 L1220,4.3 L1240,8.2 L1260,11.3 L1280,13.3 L1300,14.0 L1320,13.3 L1340,11.3 L1360,8.2 L1380,4.3 L1400,0.0 L1420,-4.3 L1440,-8.2 L1460,-11.3 L1480,-13.3 L1500,-14.0 L1520,-13.3 L1540,-11.3 L1560,-8.2 L1580,-4.3 L1600,-0.0 L1620,4.3 L1640,8.2 L1660,11.3 L1680,13.3 L1700,14.0 L1720,13.3 L1740,11.3 L1760,8.2 L1780,4.3 L1800,0.0 L1820,-4.3 L1840,-8.2 L1860,-11.3 L1880,-13.3 L1900,-14.0 L1920,-13.3 L1940,-11.3 L1960,-8.2 L1980,-4.3 L2000,-0.0 L2000,400 L0,400 Z" fill="#080808"/>
+      </g>
+    </g>
+    <text class="ol" x="500" y="200" text-anchor="middle">TOTEMTOU</text>
+  </svg>
+  <div class="pc" id="bootPc">Loading the valley</div>
+  <div class="flood"><svg viewBox="0 0 2000 34" preserveAspectRatio="none"><path d="M0,17.0 L20,22.8 L40,27.1 L60,29.0 L80,27.9 L100,24.1 L120,18.5 L140,12.6 L160,7.8 L180,5.2 L200,5.6 L220,8.8 L240,14.0 L260,20.0 L280,25.2 L300,28.4 L320,28.8 L340,26.2 L360,21.4 L380,15.5 L400,9.9 L420,6.1 L440,5.0 L460,6.9 L480,11.2 L500,17.0 L520,22.8 L540,27.1 L560,29.0 L580,27.9 L600,24.1 L620,18.5 L640,12.6 L660,7.8 L680,5.2 L700,5.6 L720,8.8 L740,14.0 L760,20.0 L780,25.2 L800,28.4 L820,28.8 L840,26.2 L860,21.4 L880,15.5 L900,9.9 L920,6.1 L940,5.0 L960,6.9 L980,11.2 L1000,17.0 L1020,22.8 L1040,27.1 L1060,29.0 L1080,27.9 L1100,24.1 L1120,18.5 L1140,12.6 L1160,7.8 L1180,5.2 L1200,5.6 L1220,8.8 L1240,14.0 L1260,20.0 L1280,25.2 L1300,28.4 L1320,28.8 L1340,26.2 L1360,21.4 L1380,15.5 L1400,9.9 L1420,6.1 L1440,5.0 L1460,6.9 L1480,11.2 L1500,17.0 L1520,22.8 L1540,27.1 L1560,29.0 L1580,27.9 L1600,24.1 L1620,18.5 L1640,12.6 L1660,7.8 L1680,5.2 L1700,5.6 L1720,8.8 L1740,14.0 L1760,20.0 L1780,25.2 L1800,28.4 L1820,28.8 L1840,26.2 L1860,21.4 L1880,15.5 L1900,9.9 L1920,6.1 L1940,5.0 L1960,6.9 L1980,11.2 L2000,17.0 L2000,34 L0,34 Z" fill="#080808"/></svg></div>
+</div>
+<script>
+(function () { // the loader runs before everything else; the page reports progress with window.__boot(p)
+  var root = document.documentElement, boot = document.getElementById('boot'), lvl = document.getElementById('bootLevel'), pc = document.getElementById('bootPc');
+  root.classList.add('booting');
+  var target = .06, shown = 0, t0 = performance.now(), last = t0, fin = false, MIN = 1600;
+  var TOP = 52, BOT = 210; // the liquid's surface: empty (below the letters) → full (above them)
+  window.__boot = function (p) { target = Math.max(target, Math.min(1, p)); };
+  (document.fonts && document.fonts.load ? Promise.race([document.fonts.load('200px "Victory Striker"'), new Promise(function (r) { setTimeout(r, 1500); })]) : Promise.resolve())
+    .then(function () { boot.classList.add('ready'); window.__boot(.14); });
+  setTimeout(function () { window.__boot(1); }, 12000); // never hold the site hostage
+  function frame(now) {
+    var el = now - t0, cap = el < MIN ? .92 * el / MIN : 1; // a minimum run so the fill reads
+    var goal = Math.min(target, cap) + (target < 1 ? Math.min(.05, el / 60000) : 0); // a slow creep while waiting
+    var dt = Math.min(1, (now - last) / 1000); last = now;
+    shown += (goal - shown) * (1 - Math.pow(.03, dt)); if (target >= 1 && cap >= 1 && shown > .985) shown = 1; // eased per second, not per frame: background tabs get few frames
+    lvl.setAttribute('transform', 'translate(0 ' + (BOT - (BOT - TOP) * shown + 14).toFixed(1) + ')');
+    pc.textContent = shown < 1 ? 'Loading the valley · ' + Math.round(shown * 100) + '%' : 'Ready';
+    if (shown >= 1 && !fin) { fin = true;
+      setTimeout(function () { boot.classList.add('flooding'); }, 250);
+      setTimeout(function () { root.classList.remove('booting'); boot.classList.add('done'); }, 1250);
+      setTimeout(function () { boot.remove(); }, 2300);
+      return; }
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
 
 <header class="nav" id="nav">
   <div class="flags" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
@@ -2772,6 +2835,7 @@ async function initIntro() {
   const cv = $('introMap'), EXAG = 1.5, CELL = 2;
   const VIEW = { pos: [20, 380, 400], target: [30, 0, -40], fov: 40 }; // the whole valley, Tatopani (front) to Jhong (back), Dhaulagiri left, Annapurna right
   const [dem, reel] = await Promise.all([fetch('assets/mustang-dem.json?v=pokhara2').then(r => r.json()), fetch('assets/hero-reel.json', { cache: 'no-cache' }).then(r => r.json()).catch(() => ({ clips: [] }))]);
+  window.__boot?.(.45);
   const PINM = await fetch('assets/mustang/pins/pins.json?v=pokhara1').then(r => r.json()).catch(() => ({})); // pin name → { img, vid | big }
   const { cols, rows } = dem, [N, S, Wl, El] = dem.bbox;
   const bin = atob(dem.data), bytes = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
@@ -3278,6 +3342,8 @@ async function initIntro() {
     }
   }
   requestAnimationFrame(tick);
+  window.__boot?.(.8); vids.forEach(v => v.addEventListener('playing', () => window.__boot?.(1), { once: true })); if (!clips.length) window.__boot?.(1);
+  setTimeout(() => window.__boot?.(1), 4000); // a slow film doesn't hold the map back
   cv.classList.add('on'); show(0);
   $('toJourneys').addEventListener('click', (e) => { e.preventDefault(); STAGE ? goTo(introLen()) : $('journeys').scrollIntoView({ behavior: 'smooth' }); });
 }
@@ -3393,7 +3459,7 @@ function initSetBather() {
 
 /* =================================================================== go */
 renderCards();
-if (SETHOME || SETEND || SETBATHER) $('intro')?.remove(); else initIntro();
+if (SETHOME || SETEND || SETBATHER) { $('intro')?.remove(); window.__boot?.(1); } else initIntro().catch(() => window.__boot?.(1));
 if (STAGE) await switchTrip(0, true);
 if (PLACE) initPlacer();
 if (SETHOME) initSetHome();
