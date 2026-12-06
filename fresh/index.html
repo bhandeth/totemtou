@@ -736,8 +736,8 @@ html.mission-open .mission{transform:none}
 
 <!-- the trip: places added from the pin cards -->
 <div class="tray-scrim" id="trayScrim"></div>
-<aside class="tray empty" id="tray" aria-label="Your trip" aria-hidden="true">
-  <div class="tray-hd"><div><div class="k">Your trip</div><h3 id="trayTitle">Nothing yet</h3></div><button type="button" class="tray-x" id="trayX" aria-label="Close">×</button></div>
+<aside class="tray empty" id="tray" aria-label="Your expedition planner" aria-hidden="true">
+  <div class="tray-hd"><div><div class="k">Your</div><h3 id="trayTitle">Expedition Planner</h3></div><button type="button" class="tray-x" id="trayX" aria-label="Close">×</button></div>
   <div class="tray-sum" id="traySum"></div>
   <div class="tray-body">
     <p class="tray-why">These are moments that happened once. We&rsquo;ll read what drew you to each and turn it into a mission for your group on the trail.</p>
@@ -2955,14 +2955,15 @@ async function initIntro() {
     try { note.value = localStorage.getItem('tt-trip-note') || ''; } catch {}
     const list = () => tripGet().filter(n => INFO[n]).sort((a, b) => INFO[a].lat - INFO[b].lat); // route order: Pokhara north to Mustang
     const openTray = (v) => { root.classList.toggle('tray-open', v); tray.setAttribute('aria-hidden', !v); btn.setAttribute('aria-expanded', v); if (v) { toast.classList.remove('on'); lpins.forEach(q => q.th?.hot && q.th.close()); $('trayX').focus({ preventScroll: true }); } };
-    const link = (items) => { const lines = items.map((n, i) => `${i + 1}. ${n} (${INFO[n].lens}${INFO[n].alt ? ', ' + INFO[n].alt.toLocaleString('en-US') + ' m' : ''})`);
-      return 'https://wa.me/918851831103?text=' + encodeURIComponent(`Hi Totemtou! I'd like to plan a trip around these places:\n${lines.join('\n')}${note.value.trim() ? '\n\n' + note.value.trim() : ''}`); };
+    // every WhatsApp hand-off carries the trip: the moments picked (the intentions to build missions around), in route order, and the note
+    const link = (items, lead) => { const lines = items.map((n, i) => `${i + 1}. ${n} (${INFO[n].lens}${INFO[n].alt ? ', ' + INFO[n].alt.toLocaleString('en-US') + ' m' : ''})`);
+      const head = lead ? `Hi Totemtou! ${lead}` : `Hi Totemtou! I'm planning an expedition.`;
+      return 'https://wa.me/918851831103?text=' + encodeURIComponent(`${head}\n\nThe moments I picked on your map, the intentions I'd like our missions built around:\n${lines.join('\n')}${note.value.trim() ? '\n\nA note from me: ' + note.value.trim() : ''}`); };
     let last = -1;
     const paint = () => {
       const items = list(), n = items.length;
       $('tripCount').textContent = n; btn.classList.toggle('has', n > 0); tray.classList.toggle('empty', !n);
       if (last >= 0 && n > last) { btn.classList.remove('bump'); btn.offsetWidth; btn.classList.add('bump'); } last = n;
-      $('trayTitle').textContent = n ? `${n} place${n > 1 ? 's' : ''}` : 'Nothing yet';
       $('trayEmpty').style.display = n ? 'none' : '';
       $('trayList').innerHTML = items.map(nm => { const d = INFO[nm]; return `<li style="--c:${d.c}"><img src="${d.img}" alt="" loading="lazy"><div><div class="nm">${esc(nm)}</div><div class="mt"><i></i>${d.lens}${d.alt ? ' · ' + d.alt.toLocaleString('en-US') + ' m' : ''}</div></div><button type="button" data-n="${esc(nm)}" aria-label="Remove ${esc(nm)}">×</button></li>`; }).join('');
       const alts = items.map(x => INFO[x].alt).filter(Boolean), by = {}; items.forEach(x => by[INFO[x].lens] = (by[INFO[x].lens] || 0) + 1);
@@ -2980,6 +2981,15 @@ async function initIntro() {
     addEventListener('keydown', (e) => { if (e.key === 'Escape' && root.classList.contains('tray-open')) { e.stopImmediatePropagation(); openTray(false); } }, true);
     $('trayList').addEventListener('click', (e) => { const b = e.target.closest('button[data-n]'); if (!b) return; tripSet(tripGet().filter(x => x !== b.dataset.n)); });
     $('trayClear').addEventListener('click', () => { tripSet([]); });
+    // with a trip underway, the other ways to reach us send it too: WhatsApp links, Plan a journey, and each journey's Request itinerary
+    document.addEventListener('click', (e) => {
+      const a = e.target.closest?.('a'); if (!a || e.defaultPrevented || a.id === 'traySend') return;
+      const items = list(); if (!items.length) return;
+      const jc = a.closest('.jc'), isWa = /wa\.me\/918851831103/.test(a.href), isPlan = a.matches('.nav .btn, .nav-r .btn');
+      if (!isWa && !isPlan && !(jc && a.closest('.acts'))) return;
+      const lead = jc ? `Could you send me the itinerary for ${jc.querySelector('h3')?.textContent || 'this journey'}?` : '';
+      e.preventDefault(); window.open(link(items, lead), '_blank', 'noopener');
+    }, true);
     note.addEventListener('input', () => { try { localStorage.setItem('tt-trip-note', note.value); } catch {} send.href = link(list()); });
     paint();
   }
