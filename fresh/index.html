@@ -468,6 +468,7 @@ html.placing{overflow:hidden}
 .lens-rail button:hover{color:var(--paper)}
 .lens-skip{position:absolute;left:var(--gutter);bottom:56px;font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--g6);border-bottom:1px solid var(--g4);padding-bottom:3px}
 .lens-skip:hover{color:var(--paper);border-color:var(--f-yellow)}
+@media (max-height:760px){.lens-skip{display:none}} /* short screens: the lens card reaches down to it */
 #lensPins{position:absolute;inset:0;pointer-events:none;z-index:2}
 #lensPins.open{z-index:6}
 /* ================= free roam: the lens map opened up, game style ================= */
@@ -2766,7 +2767,7 @@ async function initIntro() {
     { n: 'IV', k: 'Sacred', c: 'var(--f-yellow)', title: 'The lens of <br>the sacred', media: 'assets/mustang/lens-sacred.webp',
       body: 'Monasteries, yajna and old ritual: the chortens and 108 spouts of Muktinath, prayer flags over every pass, and rare limited editions with Palga Rinpoche.',
       pins: [['Muktinath', 28.8281, 83.8564, 3575], ['Kutsab Ternga Monastery', 28.7633, 83.7111, 2888], ['Thini prayer flags', 28.7730, 83.7509, 3728],
-        ['Flags under Nilgiri', 28.7825, 83.7238, 2744], ['Ranipauwa chortens', 28.8277, 83.8556, 3556]], end: 'Choose how you want to see the Himalayas.' },
+        ['Flags under Nilgiri', 28.7825, 83.7238, 2744], ['Ranipauwa chortens', 28.8277, 83.8556, 3556]] },
   ];
   LENSES.forEach((L) => { const h = L.pins.map(q => q[3]); L.at = L.pins[0].slice(1, 3); L.place = `${L.pins.length} places, Pokhara to Mustang`; L.alt = `${Math.min(...h).toLocaleString('en-US')}–${Math.max(...h).toLocaleString('en-US')} m`; });
   // the trail: a faint full line, a bright line that grows lens to lens, and a walker at its head
@@ -2867,17 +2868,30 @@ async function initIntro() {
   const introLen = () => innerHeight * (INTRO_ZOOM + INTRO_W) / 100; // = stageY(0)
   // Stops: the hero; one per lens (scroll 1 lifts the copy and film away and flies to the first lens, each next scroll to the next lens);
   // the last scroll dives through the cloud to the trip selector. Each leg plays as one move from a single gesture.
-  const LIFT_VH = 40, LENS_VH = 60, LIFT_MS = 900, LENS_MS = 1200, DIVE_MS = 1300;
+  const LIFT_VH = 40, LENS_VH = 60, LIFT_MS = 750, LENS_MS = 800, DIVE_MS = 1300; // one gesture = one lens, kept short so the next flick isn't lost
   const yLens = (i) => innerHeight * (LIFT_VH + LENS_VH * i) / 100, yDive = () => yLens(LENSES.length - 1);
   let anim = null, lastY = scrollY, dir = 1, idle = 0, lastWheel = 0, lastAbs = 0, animEnd = 0;
   const stops = () => STAGE ? [0, ...LENSES.map((_, i) => yLens(i)), introLen()] : [0, ...LENSES.map((_, i) => yLens(i))]; // no stage: the last lens is the intro's end
   const segs = () => { const S = stops(); return S.slice(1).map((b, i) => [S[i], b, i === 0 ? LIFT_MS : i === S.length - 2 ? DIVE_MS : LENS_MS]); };
+  // the sections after the intro snap too, one gesture each: every section's top, and for a tall one a stop each screen down it
+  const pageStops = () => {
+    const max = document.documentElement.scrollHeight - innerHeight, out = [];
+    for (const el of document.querySelectorAll('body > section, body > footer')) {
+      if (getComputedStyle(el).display === 'none') continue;
+      const top = el.getBoundingClientRect().top + scrollY, h = el.offsetHeight;
+      out.push(top);
+      for (let y = top + innerHeight * .85; y < top + h - innerHeight; y += innerHeight * .85) out.push(y);
+      if (h > innerHeight * 1.3) out.push(top + h - innerHeight); // only if there's a real screen's worth more to see
+    }
+    out.push(max);
+    return out.map(v => Math.min(max, Math.round(v))).filter(v => v > introLen() + 2).sort((a, b) => a - b).filter((v, i, A) => !i || v - A[i - 1] > innerHeight * .3);
+  };
   const goTo = (y) => {
-    const y0 = scrollY, lo = Math.min(y0, y), hi = Math.max(y0, y);
-    const ms = segs().reduce((m, [a, b, d]) => m + Math.max(0, Math.min(hi, b) - Math.max(lo, a)) / (b - a) * d, 0), s0 = performance.now(); if (ms < 30) return;
-    anim = { y };
-    const ease = (k) => k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
-    const step = (n) => { if (!anim) return; const k = clamp((n - s0) / ms); scrollTo(0, y0 + (y - y0) * ease(k)); if (k < 1) requestAnimationFrame(step); else { anim = null; animEnd = performance.now(); } };
+    const y0 = scrollY, lo = Math.min(y0, y), hi = Math.max(y0, y), end = introLen(), page = Math.max(0, hi - Math.max(lo, end)); // page: the part below the intro
+    const ms = segs().reduce((m, [a, b, d]) => m + Math.max(0, Math.min(hi, b) - Math.max(lo, a)) / (b - a) * d, 0) + (page ? 450 + Math.min(1.5, page / innerHeight) * 350 : 0), s0 = performance.now(); if (ms < 30) return;
+    const re = !!anim, me = anim = { y }; // re: retargeted mid-move, so start at speed (ease out) instead of from rest
+    const ease = re ? (k) => 1 - Math.pow(1 - k, 3) : (k) => k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+    const step = (n) => { if (anim !== me) return; const k = clamp((n - s0) / ms); scrollTo(0, y0 + (y - y0) * ease(k)); if (k < 1) requestAnimationFrame(step); else { anim = null; animEnd = performance.now(); } };
     requestAnimationFrame(step);
   };
   window.__goLens = (i) => (roam.on && roamExit(), goTo(i < 0 ? 0 : i >= LENSES.length ? introLen() : yLens(i)));
@@ -2889,14 +2903,15 @@ async function initIntro() {
     if (roam.on) { e.preventDefault(); roam.g.dist = clamp(roam.g.dist * Math.exp(e.deltaY * .0013), RB.d0, RB.d1); roamHit('zoom'); return; }
     // a new gesture: after a pause, or (trackpads) a push that rises well above the decaying momentum of the last one
     const end = introLen(), now = performance.now(), abs = Math.abs(e.deltaY);
-    const fresh = now - lastWheel > 220 || (now - animEnd > 120 && abs > lastAbs * 1.5 + 6);
+    const fresh = now - lastWheel > 160 || (abs > lastAbs * 1.25 + 3 && abs > 10);
     lastWheel = now; lastAbs = abs;
-    if (scrollY > end + 2 || (scrollY >= end - 2 && e.deltaY > 0)) return; // section 2 and below: the page scrolls on into the trail as normal
+    if (STAGE && (scrollY > end + 2 || (scrollY >= end - 2 && e.deltaY > 0))) return; // section 2 and below: the page scrolls on into the trail as normal
+    if (e.ctrlKey) return; // pinch zoom
     e.preventDefault();
-    if (anim || !fresh || Math.abs(e.deltaY) < 2) return;
-    const S = stops();
-    const to = e.deltaY > 0 ? S.find(v => v > scrollY + 2) : [...S].reverse().find(v => v < scrollY - 2);
-    if (to != null) goTo(to);
+    if (!fresh || abs < 2 || (anim && now - anim.t < 180)) return; // a new flick mid-move carries on to the stop after (not the tail of the same one)
+    const S = STAGE ? stops() : [...stops(), ...pageStops()], from = anim ? anim.y : scrollY;
+    const to = e.deltaY > 0 ? S.find(v => v > from + 2) : [...S].reverse().find(v => v < from - 2);
+    if (to != null) { goTo(to); anim && (anim.t = now); }
   }, { passive: false });
   addEventListener('scroll', () => { // touch, keys, scrollbar: once the scroll rests between stops, carry on to the next one the way it was going
     if (scrollY !== lastY) dir = scrollY > lastY ? 1 : -1; lastY = scrollY; clearTimeout(idle);
