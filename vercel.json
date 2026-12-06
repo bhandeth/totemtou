@@ -8,6 +8,18 @@
   ],
   "rewrites": [
     {
+      "source": "/",
+      "destination": "/fresh/index.html"
+    },
+    {
+      "source": "/index.html",
+      "destination": "/fresh/index.html"
+    },
+    {
+      "source": "/assets/:path*",
+      "destination": "/fresh/assets/:path*"
+    },
+    {
       "source": "/the-maiden-voyage/",
       "destination": "https://vikasnagpal.com/rinpoche/"
     },
