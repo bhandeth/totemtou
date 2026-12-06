@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hero Reel Grade</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:"Biloner";src:url("../../assets/biloner.otf") format("opentype");font-display:swap}
+:root{
+  --ink:#080808;--g1:#0f0f0f;--g2:#161616;--g3:#202020;--g4:#2e2e2e;--g5:#575757;--g6:#8f8f8f;--g7:#c9c9c6;--paper:#ecebe6;
+  --blue:#2c6fd6;--red:#d63a2f;--green:#2f9a5c;--yellow:#f3c431;
+  --display:"Biloner","Inter Tight",system-ui,sans-serif;--sans:"Inter Tight",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace;
+  --gutter:clamp(16px,3vw,40px);
+}
+*{box-sizing:border-box;margin:0}
+html{color-scheme:dark}
+body{background:var(--ink);color:var(--paper);font-family:var(--sans);line-height:1.45;padding-bottom:120px}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+.top{position:sticky;top:0;z-index:20;background:rgba(8,8,8,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--g3);padding:16px var(--gutter);display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center}
+.top h1{font-family:var(--display);font-weight:400;font-size:30px;line-height:1;letter-spacing:.02em}
+.top h1 small{display:block;font:400 11px/1.4 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--g6);margin-top:6px}
+.tools{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center;margin-left:auto}
+.seg{display:inline-flex;border:1px solid var(--g4);border-radius:4px;overflow:hidden}
+.seg button{background:none;border:0;padding:8px 12px;font:500 11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--g6)}
+.seg button.on{background:var(--paper);color:var(--ink)}
+.lab{font:400 10px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--g6);display:flex;align-items:center;gap:10px}
+.lab output{color:var(--paper);min-width:40px;text-align:right}
+input[type=range]{-webkit-appearance:none;appearance:none;width:150px;height:22px;background:none}
+input[type=range]::-webkit-slider-runnable-track{height:2px;background:linear-gradient(90deg,var(--yellow) var(--p,66%),var(--g4) var(--p,66%))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;border-radius:50%;background:var(--paper);margin-top:-6px;border:0}
+input[type=range]::-moz-range-track{height:2px;background:var(--g4)}
+input[type=range]::-moz-range-progress{height:2px;background:var(--yellow)}
+input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:var(--paper);border:0}
+.hint{padding:14px var(--gutter) 0;color:var(--g6);font-size:14px;max-width:900px}
+.hint b{color:var(--paper);font-weight:500}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:22px;padding:22px var(--gutter)}
+.card{background:var(--g1);border:1px solid var(--g3);border-radius:8px;overflow:hidden;display:flex;flex-direction:column;transition:opacity .25s,border-color .25s}
+.card.off{opacity:.42}
+.card.off .vw{filter:grayscale(1)}
+.grid.hide-off .card.off{display:none}
+.vw{position:relative;aspect-ratio:1.12/1;background:#000;overflow:hidden;cursor:ew-resize;user-select:none;touch-action:pan-y}
+.vw video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.vw .aft{clip-path:inset(0 0 0 var(--x,50%))}
+.vw .bar{position:absolute;top:0;bottom:0;left:var(--x,50%);width:2px;margin-left:-1px;background:var(--paper);box-shadow:0 0 10px rgba(0,0,0,.6)}
+.vw .bar::after{content:"⟷";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:28px;height:28px;border-radius:50%;background:var(--paper);color:var(--ink);display:grid;place-items:center;font-size:13px}
+.vw .tg{position:absolute;top:10px;font:500 10px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;background:rgba(8,8,8,.72);padding:5px 7px;border-radius:2px}
+.vw .tg.b{left:10px;color:var(--g7)}
+.vw .tg.a{right:10px;color:var(--yellow)}
+.vw .t{position:absolute;right:10px;bottom:10px;font:400 10px/1 var(--mono);letter-spacing:.1em;background:rgba(8,8,8,.72);padding:5px 7px;border-radius:2px;color:var(--g7)}
+.vw .n{position:absolute;left:10px;bottom:10px;font:500 11px/1 var(--mono);background:var(--paper);color:var(--ink);padding:5px 7px;border-radius:2px}
+body.m-before .vw .aft,body.m-before .vw .bar,body.m-before .vw .tg.a{display:none}
+body.m-after .vw .aft{clip-path:none}
+body.m-after .vw .bar,body.m-after .vw .tg.b{display:none}
+body.m-before .vw,body.m-after .vw{cursor:default}
+.meta{padding:14px 16px 16px;display:grid;gap:12px}
+.row{display:flex;gap:10px;align-items:center;justify-content:space-between}
+.fn{font:400 11px/1.3 var(--mono);color:var(--g6);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fn em{font-style:normal;color:var(--g7)}
+input.place{width:100%;background:var(--g2);border:1px solid var(--g3);border-radius:4px;padding:9px 10px;font-size:14px}
+input.place:focus{outline:none;border-color:var(--g5)}
+select{background:var(--g2);border:1px solid var(--g3);border-radius:4px;padding:8px 8px;font:400 12px var(--mono);color:var(--g7)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{font:400 10px/1 var(--mono);letter-spacing:.06em;color:var(--g6);border:1px solid var(--g3);border-radius:2px;padding:5px 6px}
+.chips span b{color:var(--g7);font-weight:500}
+.k{display:flex;align-items:center;gap:12px}
+.k input{flex:1;width:auto}
+.k output{font:500 12px var(--mono);min-width:44px;text-align:right}
+.k button{background:none;border:0;color:var(--g6);font:400 10px var(--mono);letter-spacing:.12em;text-transform:uppercase;padding:4px}
+.k button:hover{color:var(--paper)}
+.keep{border:1px solid var(--g4);background:none;border-radius:4px;padding:8px 12px;font:500 11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--g7);white-space:nowrap}
+.keep:hover{border-color:var(--red);color:var(--paper)}
+.card.off .keep{border-color:var(--green);color:var(--paper)}
+.mv{display:flex;align-items:center;gap:4px}
+.drag{cursor:grab;border:1px solid var(--g4);background:none;border-radius:4px;width:30px;height:30px;display:grid;place-items:center;color:var(--g6);font-size:15px;line-height:1;touch-action:none}
+.drag:active{cursor:grabbing}
+.mv .st{border:1px solid var(--g4);background:none;border-radius:4px;width:30px;height:30px;color:var(--g6);font-size:13px}
+.drag:hover,.mv .st:hover{border-color:var(--g6);color:var(--paper)}
+.card.dragging{opacity:.35;border-style:dashed;border-color:var(--yellow)}
+.card.moved{animation:moved .6s}
+@keyframes moved{0%{border-color:var(--yellow)}100%{border-color:var(--g3)}}
+.live{font:400 10px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--g6);background:none;border:0;border-bottom:1px solid var(--g4);padding:2px 0}
+.live:hover{color:var(--paper);border-color:var(--yellow)}
+.dirty{font:400 11px/1.4 var(--mono);color:var(--g6)}
+.dirty b{color:var(--yellow);font-weight:500}
+.save{background:none;border:1px solid var(--yellow);color:var(--paper);border-radius:4px;padding:12px 16px;font:600 11px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase}
+.save:disabled{border-color:var(--g4);color:var(--g5);cursor:default}
+.foot{position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(8,8,8,.94);backdrop-filter:blur(10px);border-top:1px solid var(--g3);padding:14px var(--gutter);display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center}
+.sum{font:400 12px/1.4 var(--mono);letter-spacing:.08em;color:var(--g6)}
+.sum b{color:var(--paper);font-weight:500}
+.foot .go{margin-left:auto;display:flex;gap:10px;align-items:center}
+.ghost{background:none;border:1px solid var(--g4);border-radius:4px;padding:12px 16px;font:500 11px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--g7)}
+.ghost:hover{border-color:var(--g6);color:var(--paper)}
+.fin{background:var(--paper);color:var(--ink);border:0;border-radius:4px;padding:13px 18px;font:600 12px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;display:flex;gap:10px;align-items:center}
+.fin span{background:var(--red);color:var(--paper);padding:4px 7px;border-radius:2px}
+.fin:disabled{opacity:.5;cursor:default}
+.prog{flex-basis:100%;display:none;gap:10px;align-items:center;font:400 12px var(--mono);color:var(--g7)}
+.prog.on{display:flex}
+.prog i{flex:1;height:3px;background:var(--g3);position:relative;overflow:hidden;border-radius:2px}
+.prog i b{position:absolute;inset:0 auto 0 0;width:var(--w,0%);background:var(--yellow);transition:width .3s}
+.prog a{color:var(--yellow)}
+.err{color:var(--red)}
+@media (max-width:720px){.tools{margin-left:0}.grid{grid-template-columns:1fr}.foot .go{margin-left:0;width:100%}.fin{flex:1;justify-content:center}}
+</style>
+</head>
+<body class="m-split">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="filters"></defs></svg>
+
+<header class="top">
+  <h1>Hero reel<small>Colour and selection · Nov 2026 recce</small></h1>
+  <div class="tools">
+    <div class="seg" id="mode" role="group" aria-label="Compare">
+      <button data-m="split" class="on">Split</button><button data-m="before">Before</button><button data-m="after">After</button>
+    </div>
+    <label class="lab">Grade strength, all clips <input type="range" id="strength" min="0" max="150" value="100"><output id="strengthO">100%</output></label>
+    <button class="live" id="loadLive" type="button" title="Throw away the edits in this browser and show what the site plays now">Load the live hero</button>
+    <div class="seg" id="show" role="group" aria-label="Show">
+      <button data-s="all" class="on">All</button><button data-s="kept">Kept only</button>
+    </div>
+  </div>
+</header>
+<p class="hint"><b>Order:</b> drag a card by its ⠿ handle, or use ↑ ↓, then <b>Save order</b>: it goes live at once, no re-encoding. Captions save the same way. Drag across a film to wipe between <b>before</b> (tone-mapped only) and <b>after</b> (the colour correction). Set each clip's intensity from 0% (untouched) to 150%; the strength slider above scales them all. <b>Remove</b> takes a clip out of the hero. Your choices are kept in this browser until you finalise.</p>
+
+<main class="grid" id="grid"></main>
+
+<footer class="foot">
+  <div><div class="sum" id="sum"></div><div class="dirty" id="dirty"></div></div>
+  <div class="go">
+    <button class="ghost" id="reset" type="button">Reset all</button>
+    <button class="save" id="saveOrder" type="button">Save order</button>
+    <button class="fin" id="fin" type="button">Finalise hero reel <span id="finN">0</span></button>
+  </div>
+  <div class="prog" id="prog"><span id="progT">Baking…</span><i><b></b></i><span id="progN"></span></div>
+</footer>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const WAYS = ['Lens of the land', 'Lens of the camera', 'Lens of the body', 'Lens of the sacred'];
+const KEY = 'tt-hero-grade-v1';
+let clips = [], st = {}, strength = 1, order = [], live = null;
+const byId = (id) => clips.find(c => c.id === id);
+
+const load = () => { try { return JSON.parse(localStorage.getItem(KEY) || 'null'); } catch { return null; } };
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify({ st, strength, order })); } catch {} dirty(); };
+
+// the grade at intensity k: the same maths the server bakes with ffmpeg (gains → gamma → contrast → saturation)
+function eff(a, k) { const m = (v) => 1 + (v - 1) * k; return { gr: m(a.gr), gg: m(a.gg), gb: m(a.gb), e: m(a.gamma), c: m(a.contrast), s: m(a.sat) }; }
+function setFilter(c) {
+  const g = eff(c.auto, st[c.id].k * strength), f = $('f-' + c.id);
+  f.querySelector('.gain').setAttribute('values', `${g.gr} 0 0 0 0  0 ${g.gg} 0 0 0  0 0 ${g.gb} 0 0  0 0 0 1 0`);
+  f.querySelectorAll('.gam').forEach(n => n.setAttribute('exponent', g.e));
+  f.querySelectorAll('.con').forEach(n => { n.setAttribute('slope', g.c); n.setAttribute('intercept', .5 - .5 * g.c); });
+  f.querySelector('.sat').setAttribute('values', g.s);
+}
+function chips(a) {
+  const pct = (v) => `${v >= 1 ? '+' : ''}${Math.round((v - 1) * 100)}%`;
+  const wb = a.gr - a.gb; const t = Math.abs(wb) < .02 ? 'neutral' : wb > 0 ? 'warmer' : 'cooler';
+  return `<span>Exposure <b>${a.gamma < .995 ? 'up' : a.gamma > 1.005 ? 'down' : 'kept'} (γ ${a.gamma.toFixed(2)})</b></span><span>Contrast <b>${pct(a.contrast)}</b></span><span>Saturation <b>${pct(a.sat)}</b></span><span>White balance <b>${t}</b></span>`;
+}
+const fmt = (s) => `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, '0')}`;
+
+function build() {
+  const defs = $('filters'), grid = $('grid');
+  defs.innerHTML = clips.map(c => `<filter id="f-${c.id}" color-interpolation-filters="sRGB" x="0" y="0" width="1" height="1">
+    <feColorMatrix class="gain" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 1 0"/>
+    <feComponentTransfer><feFuncR class="gam" type="gamma" amplitude="1" exponent="1" offset="0"/><feFuncG class="gam" type="gamma" amplitude="1" exponent="1" offset="0"/><feFuncB class="gam" type="gamma" amplitude="1" exponent="1" offset="0"/></feComponentTransfer>
+    <feComponentTransfer><feFuncR class="con" type="linear" slope="1" intercept="0"/><feFuncG class="con" type="linear" slope="1" intercept="0"/><feFuncB class="con" type="linear" slope="1" intercept="0"/></feComponentTransfer>
+    <feColorMatrix class="sat" type="saturate" values="1"/></filter>`).join('');
+  grid.innerHTML = order.map(byId).map((c, i) => `<article class="card" id="c-${c.id}" data-id="${c.id}">
+    <div class="vw" style="--x:50%"><video class="bef" data-src="${c.master}" muted loop playsinline preload="none"></video><video class="aft" data-src="${c.master}" muted loop playsinline preload="none" style="filter:url(#f-${c.id})"></video>
+      <i class="bar"></i><span class="tg b">Before</span><span class="tg a">After</span><span class="n">${String(i + 1).padStart(2, '0')}</span><span class="t">${c.dur.toFixed(1)} s</span></div>
+    <div class="meta">
+      <div class="row"><div class="mv"><button class="drag" type="button" aria-label="Drag to reorder" title="Drag to reorder">⠿</button><button class="st up" type="button" aria-label="Move earlier">↑</button><button class="st dn" type="button" aria-label="Move later">↓</button></div><div class="fn" title="${c.file} · ${c.start}–${c.end} s"><em>${c.file.slice(11)}</em> · ${c.start}–${c.end} s${c.note ? ' · ' + c.note : ''}</div><button class="keep" type="button">Remove</button></div>
+      <input class="place" type="text" aria-label="Caption shown on the hero" placeholder="Caption on the hero card">
+      <div class="row"><input class="jr place" type="text" aria-label="Journey line" style="flex:1"><select class="way" aria-label="Lens">${WAYS.map(w => `<option>${w}</option>`).join('')}</select></div>
+      <div class="chips">${chips(c.auto)}</div>
+      <div class="k"><span class="lab">Intensity</span><input type="range" min="0" max="150" step="5" aria-label="Colour correction intensity"><output></output><button type="button" class="r1">100%</button><button type="button" class="r0">Off</button></div>
+    </div></article>`).join('');
+  clips.forEach(c => wire(c));
+  number();
+}
+
+let dragId = null;
+// order: the cards' order on the page is the reel's order
+function readOrder() { order = [...$('grid').children].map(el => el.dataset.id); number(); save(); summary(); }
+function number() { [...$('grid').children].forEach((el, i) => { el.querySelector('.n').textContent = String(i + 1).padStart(2, '0'); }); }
+function move(id, d) {
+  const i = order.indexOf(id), j = i + d; if (j < 0 || j >= order.length) return;
+  order.splice(i, 1); order.splice(j, 0, id);
+  const el = $('c-' + id), g = $('grid'); d < 0 ? g.insertBefore(el, el.previousElementSibling) : g.insertBefore(el.nextElementSibling, el);
+  el.classList.remove('moved'); el.offsetWidth; el.classList.add('moved'); number(); save(); summary();
+}
+// what differs from the live hero (decisions.json): order and captions can be saved as they are; grades and newly kept clips need a bake
+function dirty() {
+  const out = $('dirty'), sb = $('saveOrder'); if (!out) return;
+  if (!live) { out.textContent = 'Not finalised yet'; sb.disabled = true; return; }
+  const lk = live.clips.filter(c => c.keep), kept = order.filter(id => st[id].keep), ls = +live.strength || 1;
+  const baked = new Set(lk.map(c => c.id)), needBake = kept.filter(id => !baked.has(id));
+  const gradeChanged = kept.filter(id => baked.has(id) && Math.abs(st[id].k * strength - (lk.find(c => c.id === id).k ?? 1) * ls) > 1e-6);
+  const orderChanged = kept.filter(id => baked.has(id)).join() !== lk.map(c => c.id).filter(id => kept.includes(id)).join() || kept.length !== lk.length;
+  const capChanged = kept.some(id => { const l = lk.find(c => c.id === id); return l && ['place', 'journey', 'way'].some(k => (l[k] || '') !== (st[id][k] || '')); });
+  const bits = [];
+  if (orderChanged) bits.push('<b>order changed</b>'); if (capChanged) bits.push('<b>captions changed</b>');
+  if (gradeChanged.length || needBake.length) bits.push(`<b>${gradeChanged.length + needBake.length} need Finalise</b> (grade or newly kept)`);
+  out.innerHTML = bits.length ? 'Not live yet: ' + bits.join(' · ') : 'Matches the live hero';
+  sb.disabled = !(orderChanged || capChanged) || needBake.length > 0;
+  sb.title = needBake.length ? 'Some kept clips have not been baked yet: use Finalise' : '';
+}
+function paint(c) {
+  const el = $('c-' + c.id), s = st[c.id], r = el.querySelector('.k input');
+  el.classList.toggle('off', !s.keep); el.querySelector('.keep').textContent = s.keep ? 'Remove' : 'Restore';
+  r.value = Math.round(s.k * 100); r.style.setProperty('--p', `${s.k / 1.5 * 100}%`); el.querySelector('.k output').textContent = `${Math.round(s.k * 100)}%`;
+  setFilter(c);
+}
+
+function wire(c) {
+  const el = $('c-' + c.id), s = st[c.id], vw = el.querySelector('.vw'), [b, a] = vw.querySelectorAll('video');
+  el.querySelector('input.place:not(.jr)').value = s.place; el.querySelector('.jr').value = s.journey; el.querySelector('.way').value = s.way;
+  el.querySelector('input.place:not(.jr)').addEventListener('input', (e) => { s.place = e.target.value; save(); });
+  el.querySelector('.jr').addEventListener('input', (e) => { s.journey = e.target.value; save(); });
+  el.querySelector('.way').addEventListener('change', (e) => { s.way = e.target.value; save(); });
+  el.querySelector('.k input').addEventListener('input', (e) => { s.k = e.target.value / 100; paint(c); save(); });
+  el.querySelector('.r1').addEventListener('click', () => { s.k = 1; paint(c); save(); });
+  el.querySelector('.r0').addEventListener('click', () => { s.k = 0; paint(c); save(); });
+  el.querySelector('.keep').addEventListener('click', () => { s.keep = !s.keep; paint(c); save(); summary(); });
+  el.querySelector('.up').addEventListener('click', () => move(c.id, -1));
+  el.querySelector('.dn').addEventListener('click', () => move(c.id, 1));
+  const h = el.querySelector('.drag');
+  h.addEventListener('pointerdown', () => { el.draggable = true; });
+  el.addEventListener('dragstart', (e) => { if (!el.draggable) return e.preventDefault(); dragId = c.id; el.classList.add('dragging'); e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', c.id); });
+  el.addEventListener('dragend', () => { el.draggable = false; el.classList.remove('dragging'); dragId = null; readOrder(); });
+  el.addEventListener('dragover', (e) => { if (!dragId || dragId === c.id) return; e.preventDefault(); const r = el.getBoundingClientRect(), d = $('c-' + dragId), after = (e.clientX - r.left) > r.width / 2;
+    if (after ? el.nextSibling !== d : el.previousSibling !== d) el.parentNode.insertBefore(d, after ? el.nextSibling : el); });
+  el.addEventListener('drop', (e) => e.preventDefault());
+  // wipe: drag (or move the mouse) across the film
+  const at = (x) => { const r = vw.getBoundingClientRect(); vw.style.setProperty('--x', `${Math.max(0, Math.min(100, (x - r.left) / r.width * 100)).toFixed(1)}%`); };
+  let down = false;
+  vw.addEventListener('pointerdown', (e) => { down = true; at(e.clientX); vw.setPointerCapture?.(e.pointerId); });
+  vw.addEventListener('pointermove', (e) => { if (down || e.pointerType === 'mouse') at(e.clientX); });
+  vw.addEventListener('pointerup', () => { down = false; });
+  // the two copies play in step
+  c.vids = [b, a];
+  a.addEventListener('timeupdate', () => { if (Math.abs(b.currentTime - a.currentTime) > .08) b.currentTime = a.currentTime; });
+  paint(c);
+}
+
+// play only what's on screen
+const io = new IntersectionObserver((es) => es.forEach(e => {
+  const c = clips.find(x => x.id === e.target.dataset.id); if (!c) return;
+  c.vids.forEach(v => { if (e.isIntersecting && !v.src) { v.src = v.dataset.src; v.preload = 'auto'; } e.isIntersecting ? v.play().catch(() => {}) : v.pause(); }); // films load only when their card comes into view
+}), { rootMargin: '120px' });
+
+function summary() {
+  const kept = clips.filter(c => st[c.id].keep), t = kept.reduce((a, c) => a + c.dur, 0);
+  $('sum').innerHTML = `<b>${kept.length}</b> of ${clips.length} clips in the hero · <b>${fmt(t)}</b> of film · removed ${clips.length - kept.length}`;
+  $('finN').textContent = kept.length; $('fin').disabled = !kept.length;
+}
+
+$('mode').addEventListener('click', (e) => { const m = e.target.dataset.m; if (!m) return; document.body.className = 'm-' + m; [...$('mode').children].forEach(b => b.classList.toggle('on', b.dataset.m === m)); });
+$('show').addEventListener('click', (e) => { const s = e.target.dataset.s; if (!s) return; $('grid').classList.toggle('hide-off', s === 'kept'); [...$('show').children].forEach(b => b.classList.toggle('on', b.dataset.s === s)); });
+const sR = $('strength');
+sR.addEventListener('input', () => { strength = sR.value / 100; $('strengthO').textContent = sR.value + '%'; sR.style.setProperty('--p', `${sR.value / 1.5}%`); clips.forEach(setFilter); save(); });
+$('reset').addEventListener('click', () => { if (!confirm('Reset every clip to the auto grade at 100%, kept, with the suggested captions?')) return; init(true); });
+
+$('saveOrder').addEventListener('click', async () => {
+  const ids = order.filter(id => st[id].keep), sb = $('saveOrder');
+  sb.disabled = true; sb.textContent = 'Saving…';
+  try {
+    const r = await fetch('/api/order', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ids, clips: ids.map(id => ({ id, place: st[id].place, journey: st[id].journey, way: st[id].way })) }) });
+    const j = await r.json(); if (!r.ok) throw new Error(j.error || r.statusText);
+    await fetchLive(); sb.textContent = 'Saved ✓'; setTimeout(() => { sb.textContent = 'Save order'; dirty(); }, 1600);
+  } catch (e) { sb.textContent = 'Save order'; alert('Could not save the order: ' + e.message); dirty(); }
+});
+$('loadLive').addEventListener('click', async () => {
+  if (!confirm('Discard the edits in this browser and load what the hero plays now?')) return;
+  try { localStorage.removeItem(KEY); } catch {} await fetchLive(); init(false, true);
+});
+async function fetchLive() { live = await fetch('decisions.json', { cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null); }
+$('fin').addEventListener('click', async () => {
+  const kept = clips.filter(c => st[c.id].keep);
+  if (!confirm(`Bake ${kept.length} clips with their grades and replace the hero reel? The current hero-reel.json is backed up first.`)) return;
+  $('fin').disabled = true; $('prog').classList.add('on'); $('progT').textContent = 'Baking…'; $('progT').className = '';
+  const body = { strength, clips: order.map(id => ({ id, ...st[id] })) };
+  try {
+    const r = await fetch('/api/finalise', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+    if (!r.ok) throw new Error((await r.json()).error || r.statusText);
+  } catch (e) { $('progT').textContent = 'Could not start: ' + e.message + ' (is server.py running?)'; $('progT').className = 'err'; $('fin').disabled = false; return; }
+  const poll = async () => {
+    const s = await fetch('/api/status').then(r => r.json()).catch(() => null); if (!s) return setTimeout(poll, 1000);
+    $('prog').querySelector('b').parentElement.style.setProperty('--w', `${s.total ? s.done / s.total * 100 : 0}%`); $('prog').querySelector('b').style.width = `${s.total ? s.done / s.total * 100 : 0}%`;
+    $('progN').textContent = `${s.done} / ${s.total}${s.current ? ' · ' + s.current : ''}`;
+    if (s.state === 'baking') return setTimeout(poll, 800);
+    if (s.state === 'error') { $('progT').textContent = 'Failed: ' + s.error; $('progT').className = 'err'; $('fin').disabled = false; return; }
+    $('progT').innerHTML = `Done. The hero now plays ${s.total} clips. <a href="/" target="_blank" rel="noopener">Open the site ↗</a>`; $('fin').disabled = false; await fetchLive(); dirty();
+  };
+  poll();
+});
+
+async function init(reset, fromLive) {
+  if (!clips.length) { clips = await fetch('clips.json', { cache: 'no-store' }).then(r => r.json()); await fetchLive(); }
+  // start from the live hero (decisions.json), then this browser's unsaved edits on top
+  const base = live ? { strength: +live.strength || 1, order: live.clips.map(c => c.id), st: Object.fromEntries(live.clips.map(c => [c.id, { keep: !!c.keep, k: c.k ?? 1, place: c.place, journey: c.journey, way: c.way }])) } : null;
+  const prev = reset ? null : (fromLive ? base : (load() || base));
+  strength = prev?.strength ?? 1; sR.value = Math.round(strength * 100); $('strengthO').textContent = sR.value + '%'; sR.style.setProperty('--p', `${sR.value / 1.5}%`);
+  st = {}; clips.forEach(c => { st[c.id] = Object.assign({ keep: true, k: 1, place: c.place || '', journey: c.journey || '', way: c.way || WAYS[0] }, prev?.st?.[c.id] || {}); });
+  const known = (prev?.order || []).filter(id => byId(id)); order = [...known, ...clips.map(c => c.id).filter(id => !known.includes(id))]; // new clips land at the end
+  build(); summary(); save();
+  document.querySelectorAll('.card').forEach(el => io.observe(el));
+}
+init();
+</script>
+</body>
+</html>

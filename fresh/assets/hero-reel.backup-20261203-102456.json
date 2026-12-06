@@ -1,0 +1,86 @@
+{
+ "note": "Films for the brand hero. Each clip is drawn on the Lower Mustang map with a dotted line to where it was shot. Clips are 7 s cuts from the Nov 2026 Mustang recce (tone-mapped from iPhone HDR), GPS from the phones. Add entries with: src (webm/mp4), lat/lon of the shot, place, alt (optional), journey, way (lens: land / camera / body / sacred). The previous ABC reel is in hero-reel.backup-before-mustang.json.",
+ "clips": [
+  {
+   "src": "assets/mustang/bonfire-ridge.webm",
+   "lat": 28.76,
+   "lon": 83.6664,
+   "place": "The ridge above Marpha",
+   "alt": "3,900 m",
+   "journey": "Lower Mustang · Day 3",
+   "way": "Lens of the body"
+  },
+  {
+   "src": "assets/mustang/cliff-road.webm",
+   "lat": 28.575,
+   "lon": 83.643,
+   "place": "The cliff road, Kali Gandaki gorge",
+   "alt": "1,900 m",
+   "journey": "Lower Mustang · Day 1",
+   "way": "Lens of the camera"
+  },
+  {
+   "src": "assets/mustang/gorge-waterfall.webm",
+   "lat": 28.5731,
+   "lon": 83.6429,
+   "place": "Waterfalls on the gorge wall",
+   "alt": "1,820 m",
+   "journey": "Lower Mustang · Day 1",
+   "way": "Lens of the land"
+  },
+  {
+   "src": "assets/mustang/kalopani-meadow.webm",
+   "lat": 28.6492,
+   "lon": 83.5928,
+   "place": "Below Dhaulagiri, Kalopani",
+   "alt": "2,510 m",
+   "journey": "Lower Mustang · Day 1",
+   "way": "Lens of the camera"
+  },
+  {
+   "src": "assets/mustang/jomsom-drums.webm",
+   "lat": 28.7829,
+   "lon": 83.7249,
+   "place": "A drum circle in Jomsom",
+   "alt": "2,735 m",
+   "journey": "Lower Mustang · Day 1",
+   "way": "Lens of the body"
+  },
+  {
+   "src": "assets/mustang/kagbeni-plateau.webm",
+   "lat": 28.8421,
+   "lon": 83.7935,
+   "place": "The desert plateau above Kagbeni",
+   "alt": "3,045 m",
+   "journey": "Lower Mustang · Day 2",
+   "way": "Lens of the land"
+  },
+  {
+   "src": "assets/mustang/ranipauwa.webm",
+   "lat": 28.8282,
+   "lon": 83.8561,
+   "place": "Ranipauwa, below Muktinath",
+   "alt": "3,575 m",
+   "journey": "Lower Mustang · Day 2",
+   "way": "Lens of the sacred"
+  },
+  {
+   "src": "assets/mustang/muktinath-ridge.webm",
+   "lat": 28.8333,
+   "lon": 83.8637,
+   "place": "Golden hour above Muktinath",
+   "alt": "3,730 m",
+   "journey": "Lower Mustang · Day 2",
+   "way": "Lens of the camera"
+  },
+  {
+   "src": "assets/mustang/thini-flags.webm",
+   "lat": 28.7729,
+   "lon": 83.7509,
+   "place": "Prayer flags at the Thini watchtower",
+   "alt": "3,720 m",
+   "journey": "Lower Mustang · Day 3",
+   "way": "Lens of the sacred"
+  }
+ ]
+}

@@ -1,0 +1,275 @@
+{
+ "note": "Films for the brand hero, chosen, ordered and colour-graded in tools/hero-grade (decisions.json keeps each clip's intensity). Cut from the Nov 2026 Pokhara + Lower Mustang recce, tone-mapped from iPhone/Meta HDR. Each clip plays for its own length (dur, seconds); lat/lon draw the dotted line to where it was shot.",
+ "clips": [
+  {
+   "src": "assets/mustang/hero/h10-img_6046.webm",
+   "lat": 28.8281,
+   "lon": 83.8563,
+   "place": "Lunch in a Muktinath tea house",
+   "alt": "3,574 m",
+   "journey": "Lower Mustang · Day 2",
+   "way": "Lens of the body",
+   "dur": 7.95
+  },
+  {
+   "src": "assets/mustang/hero/h08-img_6031.webm",
+   "lat": 28.8392,
+   "lon": 83.8076,
+   "place": "Riding on toward Muktinath",
+   "alt": "3,218 m",
+   "journey": "Lower Mustang · Day 2",
+   "way": "Lens of the body",
+   "dur": 4.59
+  },
+  {
+   "src": "assets/mustang/hero/h19-img_6279-3.webm",
+   "lat": 28.76,
+   "lon": 83.6664,
+   "place": "Lighting the fire at 3,900 m",
+   "alt": "3,902 m",
+   "journey": "Lower Mustang · Day 3",
+   "way": "Lens of the body",
+   "dur": 11.22
+  },
+  {
+   "src": "assets/mustang/hero/h07-img_5998.webm",
+   "lat": 28.8422,
+   "lon": 83.7935,
+   "place": "Dirt bikes on the desert plateau",
+   "alt": "3,042 m",
+   "journey": "Lower Mustang · Day 2",
+   "way": "Lens of the body",
+   "dur": 18.47
+  },
+  {
+   "src": "assets/mustang/hero/h14-video-8912-2.webm",
+   "lat": 28.8309833333333,
+   "lon": 83.8310083333333,
+   "place": "Fixing the generator by headlamp",
+   "alt": "3,393 m",
+   "journey": "Lower Mustang · Day 2",
+   "way": "Lens of the body",
+   "dur": 7.95
+  },
+  {
+   "src": "assets/mustang/hero/h16-video-9168.webm",
+   "lat": 28.7597694444444,
+   "lon": 83.6654138888889,
+   "place": "Up to the ridge above Marpha",
+   "alt": "3,898 m",
+   "journey": "Lower Mustang · Day 3",
+   "way": "Lens of the body",
+   "dur": 17.95
+  },
+  {
+   "src": "assets/mustang/hero/h24-video-10195.webm",
+   "lat": 28.3006,
+   "lon": 83.8847,
+   "place": "Prepping dinner at camp",
+   "alt": "1,490 m",
+   "journey": "Pokhara · the hill camp",
+   "way": "Lens of the body",
+   "dur": 9.95
+  },
+  {
+   "src": "assets/mustang/hero/h06-video-9181-2.webm",
+   "lat": 28.783,
+   "lon": 83.725,
+   "place": "A new friend on a Jomsom rooftop",
+   "alt": "2,745 m",
+   "journey": "Lower Mustang · Day 1",
+   "way": "Lens of the body",
+   "dur": 6.95
+  },
+  {
+   "src": "assets/mustang/hero/h05-video-9181.webm",
+   "lat": 28.783,
+   "lon": 83.725,
+   "place": "Checking in, Jomsom",
+   "alt": "2,745 m",
+   "journey": "Lower Mustang · Day 1",
+   "way": "Lens of the body",
+   "dur": 10.95
+  },
+  {
+   "src": "assets/mustang/hero/h13-video-8789.webm",
+   "lat": 28.8333,
+   "lon": 83.8634,
+   "place": "Dust and a low sun on the plateau",
+   "alt": "3,736 m",
+   "journey": "Lower Mustang · Day 2",
+   "way": "Lens of the camera",
+   "dur": 4.05
+  },
+  {
+   "src": "assets/mustang/hero/h01-img_5869.webm",
+   "lat": 28.2216,
+   "lon": 83.9528,
+   "place": "A DJ set in a Pokhara garden",
+   "alt": "823 m",
+   "journey": "Pokhara · the first night",
+   "way": "Lens of the body",
+   "dur": 11.95
+  },
+  {
+   "src": "assets/mustang/hero/h02-img_5854.webm",
+   "lat": 28.0107,
+   "lon": 83.7805,
+   "place": "Hens at a roadside stop on the drive up",
+   "alt": "748 m",
+   "journey": "Pokhara · the first night",
+   "way": "Lens of the land",
+   "dur": 12.81
+  },
+  {
+   "src": "assets/mustang/hero/h04-img_5932.webm",
+   "lat": 28.783,
+   "lon": 83.725,
+   "place": "Jomsom, with Nilgiri behind",
+   "alt": "2,744 m",
+   "journey": "Lower Mustang · Day 1",
+   "way": "Lens of the camera",
+   "dur": 5.95
+  },
+  {
+   "src": "assets/mustang/hero/h09-img_6043.webm",
+   "lat": 28.8281,
+   "lon": 83.8564,
+   "place": "Prayer flags at Ranipauwa",
+   "alt": "3,578 m",
+   "journey": "Lower Mustang · Day 2",
+   "way": "Lens of the sacred",
+   "dur": 4.95
+  },
+  {
+   "src": "assets/mustang/hero/h27-img_6463.webm",
+   "lat": 28.3007,
+   "lon": 83.8848,
+   "place": "Cows in the shed, hill camp",
+   "alt": "1,490 m",
+   "journey": "Pokhara · the hill camp",
+   "way": "Lens of the land",
+   "dur": 7.83
+  },
+  {
+   "src": "assets/mustang/hero/h11-img_6341-2.webm",
+   "lat": 28.8277,
+   "lon": 83.8547,
+   "place": "A rooftop café in Ranipauwa",
+   "alt": "3,568 m",
+   "journey": "Lower Mustang · Day 2",
+   "way": "Lens of the camera",
+   "dur": 7.95
+  },
+  {
+   "src": "assets/mustang/hero/h12-img_6354-2.webm",
+   "lat": 28.8334,
+   "lon": 83.8637,
+   "place": "High above Muktinath",
+   "alt": "3,732 m",
+   "journey": "Lower Mustang · Day 2",
+   "way": "Lens of the land",
+   "dur": 19.95
+  },
+  {
+   "src": "assets/mustang/hero/h15-img_6163-2.webm",
+   "lat": 28.7675,
+   "lon": 83.7596,
+   "place": "Up the forest track to the watchtower",
+   "alt": "3,648 m",
+   "journey": "Lower Mustang · Day 3",
+   "way": "Lens of the land",
+   "dur": 5.95
+  },
+  {
+   "src": "assets/mustang/hero/h17-video-9883.webm",
+   "lat": 28.7599916666667,
+   "lon": 83.6664194444444,
+   "place": "Gathering wood for the fire",
+   "alt": "3,907 m",
+   "journey": "Lower Mustang · Day 3",
+   "way": "Lens of the body",
+   "dur": 13.95
+  },
+  {
+   "src": "assets/mustang/hero/h18-video-9883-2.webm",
+   "lat": 28.7599916666667,
+   "lon": 83.6664194444444,
+   "place": "Wood for the ridge bonfire",
+   "alt": "3,907 m",
+   "journey": "Lower Mustang · Day 3",
+   "way": "Lens of the body",
+   "dur": 3.95
+  },
+  {
+   "src": "assets/mustang/hero/h20-img_6283-3.webm",
+   "lat": 28.760025,
+   "lon": 83.6663972222222,
+   "place": "Alpenglow on Nilgiri",
+   "alt": "3,903 m",
+   "journey": "Lower Mustang · Day 3",
+   "way": "Lens of the camera",
+   "dur": 13.35
+  },
+  {
+   "src": "assets/mustang/hero/h21-video-9754.webm",
+   "lat": 28.76,
+   "lon": 83.6664,
+   "place": "The ridge bonfire at dusk",
+   "alt": "3,907 m",
+   "journey": "Lower Mustang · Day 3",
+   "way": "Lens of the body",
+   "dur": 18.99
+  },
+  {
+   "src": "assets/mustang/hero/h22-video-10198.webm",
+   "lat": 28.3006,
+   "lon": 83.8847,
+   "place": "The stone path up to the homestay",
+   "alt": "1,490 m",
+   "journey": "Pokhara · the hill camp",
+   "way": "Lens of the land",
+   "dur": 11.95
+  },
+  {
+   "src": "assets/mustang/hero/h23-img_6417.webm",
+   "lat": 28.3008,
+   "lon": 83.8847,
+   "place": "Cooking at the hill camp",
+   "alt": "1,492 m",
+   "journey": "Pokhara · the hill camp",
+   "way": "Lens of the body",
+   "dur": 4.95
+  },
+  {
+   "src": "assets/mustang/hero/h25-img_6418.webm",
+   "lat": 28.3006,
+   "lon": 83.8847,
+   "place": "The homestay terrace",
+   "alt": "1,490 m",
+   "journey": "Pokhara · the hill camp",
+   "way": "Lens of the land",
+   "dur": 9.95
+  },
+  {
+   "src": "assets/mustang/hero/h26-img_6424.webm",
+   "lat": 28.3006,
+   "lon": 83.8847,
+   "place": "Afternoon at the homestay",
+   "alt": "1,495 m",
+   "journey": "Pokhara · the hill camp",
+   "way": "Lens of the land",
+   "dur": 2.49
+  },
+  {
+   "src": "assets/mustang/hero/h03-img_5878.webm",
+   "lat": 28.2235,
+   "lon": 83.9516,
+   "place": "Ducks in the garden, Pokhara",
+   "alt": "805 m",
+   "journey": "Pokhara · rest day",
+   "way": "Lens of the land",
+   "dur": 14.95
+  }
+ ]
+}

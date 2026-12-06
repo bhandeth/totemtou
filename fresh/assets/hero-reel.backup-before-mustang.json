@@ -1,0 +1,13 @@
+{
+ "note": "Films for the brand hero. Each clip is drawn on the Nepal map with a dotted line to where it was shot. Add Mulde, Upper Mustang, Pokhara, Chitwan… by adding entries: src (webm/mp4 link), lat/lon of the shot, place, alt (optional), journey, way (lens: land / camera / body / sacred).",
+ "clips": [
+  { "src": "assets/abc-finale-720.webm", "lat": 28.5308, "lon": 83.8779, "place": "Annapurna Base Camp", "alt": "4,130 m", "journey": "Annapurna Base Camp · Day 4", "way": "Lens of the land" },
+  { "src": "https://storage.zopuai.com/video-conversions/converted-1782696017710-VYZH.webm", "lat": 28.5265, "lon": 83.9076, "place": "Machhapuchhre Base Camp", "alt": "3,700 m", "journey": "Annapurna Base Camp · Day 4", "way": "Lens of the land" },
+  { "src": "https://storage.zopuai.com/video-conversions/converted-1782692143722-UEIU.webm", "lat": 28.4976, "lon": 83.8983, "place": "Deurali", "alt": "3,200 m", "journey": "Annapurna Base Camp · Day 3", "way": "Lens of the land" },
+  { "src": "https://storage.zopuai.com/video-conversions/converted-1782688487532-LKG8.webm", "lat": 28.4450, "lon": 83.8470, "place": "The forest above Sinuwa", "alt": "2,360 m", "journey": "Annapurna Base Camp · Day 2", "way": "Lens of the land" },
+  { "src": "https://storage.zopuai.com/video-conversions/converted-1782685402970-96QT.webm", "lat": 28.4185, "lon": 83.8183, "place": "Chhomrong", "alt": "2,170 m", "journey": "Annapurna Base Camp · Day 1", "way": "Lens of the land" },
+  { "src": "https://storage.zopuai.com/video-conversions/converted-1782699155840-1M22.webm", "lat": 28.4060, "lon": 83.8260, "place": "Jhinu hot springs", "alt": "1,780 m", "journey": "Annapurna Base Camp · Day 6", "way": "Lens of the body" },
+  { "src": "https://storage.zopuai.com/video-conversions/converted-1782701121991-L5RT.webm", "lat": 28.2150, "lon": 83.9450, "place": "Phewa Lake, Pokhara", "alt": "822 m", "journey": "Annapurna Base Camp · Day 7", "way": "Lens of the body" },
+  { "src": "https://storage.zopuai.com/video-conversions/converted-1782696013768-NZX6.webm", "lat": 28.5300, "lon": 83.8800, "place": "The Annapurna Sanctuary", "alt": "4,130 m", "journey": "Annapurna Base Camp · Day 4", "way": "Lens of the land" }
+ ]
+}

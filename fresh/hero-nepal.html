@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nepal hero preview</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#080808;--paper:#ecebe6;--g5:#575757;--g6:#8f8f8f;--flag:#f3c431;--mono:"JetBrains Mono",ui-monospace,monospace}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;background:var(--ink);color:var(--paper);font-family:"Inter Tight",system-ui,sans-serif;overflow:hidden}
+canvas{display:block;width:100vw;height:100vh}
+#labels{position:fixed;inset:0;pointer-events:none}
+.lb{position:absolute;left:0;top:0;transform:translate(-50%,-100%);display:flex;flex-direction:column;align-items:center;white-space:nowrap;transition:opacity .4s}
+.lb .t{font:400 10px/1.3 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--paper);text-shadow:0 1px 6px #000}
+.lb .t em{font-style:normal;color:var(--g6);margin-left:6px}
+.lb .s{width:1px;height:14px;background:rgba(236,235,230,.45);margin-top:3px}
+.lb.place .t{color:#cfcfc9;font-size:9px}
+.lb.trek .t{background:rgba(8,8,8,.75);border:1px solid var(--flag);padding:4px 7px;border-radius:3px}
+.lb.trek .t b{color:var(--flag);font-weight:400;margin-right:6px}
+.lb.trek .s{background:var(--flag);height:18px}
+.lb.trek .d{width:7px;height:7px;border-radius:50%;background:var(--flag);box-shadow:0 0 0 4px rgba(243,196,49,.25);margin-top:-1px}
+.vignette{position:fixed;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(8,8,8,.75) 0%,rgba(8,8,8,0) 22%,rgba(8,8,8,0) 62%,rgba(8,8,8,.85) 100%)}
+.tag{position:fixed;left:16px;bottom:16px;font:400 10px/1.5 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--g6);max-width:520px}
+.tag b{color:var(--flag);font-weight:400}
+.setv{position:fixed;right:16px;bottom:16px;width:320px;background:rgba(10,10,10,.9);border:1px solid #2e2e2e;border-radius:12px;padding:14px 16px;backdrop-filter:blur(8px);font-size:12px;color:#cfcfc9}
+.setv b{font-weight:500;font-size:14px;color:var(--paper)}
+.setv p{color:var(--g6);margin:4px 0 12px}
+.setv label{display:flex;align-items:center;gap:10px;font:400 10px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--g6)}
+.setv input{flex:1;accent-color:var(--flag)}
+.setv .row{display:flex;gap:6px;margin-top:12px}
+.setv button{font:500 11px/1 "Inter Tight";color:var(--paper);background:#161616;border:1px solid #2e2e2e;border-radius:999px;padding:8px 12px;cursor:pointer}
+.setv button.pri{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+.setv code{display:block;margin-top:10px;font:400 9px/1.4 var(--mono);color:var(--flag);word-break:break-all}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div class="vignette"></div>
+<div id="labels"></div>
+<div class="tag"><b>Preview</b> · new hero background · Nepal, Dhorpatan → Everest · AWS Terrain Tiles (zoom 9, ~0.9 km grid) · relief ×<span id="ex"></span></div>
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+const P = new URLSearchParams(location.search);
+const EXAG = +(P.get('ex') || 2.6);       // vertical exaggeration: the Himalaya need it at this scale
+const CELL = +(P.get('cell') || 2.2);     // low-poly facet size, in DEM cells (~0.9 km each)
+document.getElementById('ex').textContent = EXAG;
+const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+
+/* ---------- elevation */
+const dem = await fetch('assets/nepal-dem.json').then(r => r.json());
+const { cols, rows } = dem, [N, S, W, E] = dem.bbox;
+const bin = atob(dem.data), bytes = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+const raw = new Float32Array(new Int16Array(bytes.buffer)).map(v => Math.max(0, v));
+const sm = new Float32Array(raw.length); // one light smoothing pass
+for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) { let s = 0, n = 0; for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) { const xx = x + dx, yy = y + dy; if (xx < 0 || yy < 0 || xx >= cols || yy >= rows) continue; s += raw[yy * cols + xx]; n++; } sm[y * cols + x] = s / n; }
+const sample = (gx, gy) => { gx = clamp(gx, 0, cols - 1.001); gy = clamp(gy, 0, rows - 1.001); const x0 = Math.floor(gx), y0 = Math.floor(gy), fx = gx - x0, fy = gy - y0, i = y0 * cols + x0; return (sm[i] * (1 - fx) + sm[i + 1] * fx) * (1 - fy) + (sm[i + cols] * (1 - fx) + sm[i + cols + 1] * fx) * fy; };
+const mpc = ((E - W) * 111320 * Math.cos((N + S) / 2 * Math.PI / 180)) / (cols - 1);
+const V = EXAG / mpc;
+const toGrid = (lat, lon) => [(lon - W) / (E - W) * (cols - 1), (N - lat) / (N - S) * (rows - 1)];
+const gw = (gx) => gx - cols / 2, gz = (gy) => gy - rows / 2, yOf = (m) => m * V;
+
+/* ---------- scene */
+const canvas = document.getElementById('c');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
+const scene = new THREE.Scene(); scene.background = new THREE.Color(0x080808);
+scene.fog = new THREE.Fog(0x0b0b0b, 120, 420);
+const camera = new THREE.PerspectiveCamera(+(P.get('fov') || 40), 1, .5, 2000);
+scene.add(new THREE.HemisphereLight(0xdedcd5, 0x0b0b0b, .5));
+const sun = new THREE.DirectionalLight(0xfff4e2, 2.7); sun.position.set(-160, 120, 140); sun.castShadow = true;
+sun.shadow.mapSize.set(4096, 4096); Object.assign(sun.shadow.camera, { left: -260, right: 260, top: 160, bottom: -160, near: 10, far: 700 }); sun.shadow.bias = -.0005; sun.shadow.normalBias = .3;
+scene.add(sun); const rim = new THREE.DirectionalLight(0x9fb8ff, .35); rim.position.set(160, 60, -160); scene.add(rim);
+
+/* ---------- low-poly terrain (same style as the trek maps) */
+const C = (h) => new THREE.Color(h);
+function tint(m) {
+  // zones as they read from the air: forest to ~3,000 m, brown-grey alpine and plateau above, snow from ~5,100 m
+  if (m < 900) return C('#0e2018').lerp(C('#12281d'), m / 900);
+  if (m < 3000) return C('#12281d').lerp(C('#1f3d2b'), (m - 900) / 2100);
+  if (m < 5100) return C('#25221f').lerp(C('#6f685e'), Math.pow((m - 3000) / 2100, 1.2));
+  return C('#b4b0a6').lerp(C('#f4f2ec'), clamp((m - 5100) / 1500));
+}
+let seed = 11; const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+const nx = Math.ceil((cols - 1) / CELL), nz = Math.ceil((rows - 1) / CELL), Pt = [];
+for (let j = 0; j <= nz; j++) for (let i = 0; i <= nx; i++) {
+  let gx = Math.min(i * CELL, cols - 1), gy = Math.min(j * CELL, rows - 1);
+  if (i && j && i < nx && j < nz) { gx += (rnd() - .5) * CELL * .7; gy += (rnd() - .5) * CELL * .7; }
+  const m = sample(gx, gy); Pt.push({ gx, gy, m, y: yOf(m) });
+}
+const at = (i, j) => Pt[j * (nx + 1) + i], pos = [], col = [];
+const tri = (a, b, c) => { const t = tint((a.m + b.m + c.m) / 3 + (rnd() - .5) * 180); for (const p of [a, b, c]) { pos.push(gw(p.gx), p.y, gz(p.gy)); col.push(t.r, t.g, t.b); } };
+for (let j = 0; j < nz; j++) for (let i = 0; i < nx; i++) { const a = at(i, j), b = at(i + 1, j), c = at(i, j + 1), d = at(i + 1, j + 1); if ((i + j) % 2) { tri(a, c, b); tri(b, c, d); } else { tri(a, c, d); tri(a, d, b); } }
+const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); geo.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); geo.computeVertexNormals();
+const land = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ vertexColors: true, flatShading: true, roughness: .85 }));
+land.castShadow = land.receiveShadow = true; scene.add(land);
+const surf = (lat, lon, lift = 0) => { const [gx, gy] = toGrid(lat, lon); return new THREE.Vector3(gw(gx), yOf(sample(gx, gy)) + lift, gz(gy)); };
+
+/* ---------- labels */
+const PEAKS = [['Dhaulagiri I', '8,167', 28.6967, 83.4875], ['Annapurna I', '8,091', 28.5958, 83.8199], ['Annapurna South', '7,219', 28.5184, 83.8063], ['Machhapuchhre', '6,993', 28.4947, 83.9494],
+  ['Lamjung Himal', '6,983', 28.4667, 84.1833], ['Manaslu', '8,163', 28.5497, 84.5597], ['Himalchuli', '7,893', 28.4356, 84.6378], ['Ngadi Chuli', '7,871', 28.5033, 84.5675], ['Shishapangma', '8,027', 28.3525, 85.7797], ['Cho Oyu', '8,188', 28.0942, 86.6608], ['Everest', '8,849', 27.9881, 86.925]];
+const PLACES = [['Pokhara', 28.2096, 83.9856], ['Upper Mustang', 29.1828, 83.9581], ['Kathmandu', 27.7172, 85.324], ['Manang', 28.6667, 84.0167], ['Jomsom', 28.7804, 83.7232], ['Besisahar', 28.2297, 84.3772], ['Manaslu Conservation Area', 28.62, 84.78]];
+const TREKS = [['01', 'Annapurna Base Camp', 28.5308, 83.8779], ['02', 'Mulde Viewpoint', 28.4205, 83.7330]];
+const lbWrap = document.getElementById('labels'), labels = [];
+const mk = (cls, html, p) => { const el = document.createElement('div'); el.className = 'lb ' + cls; el.innerHTML = html; lbWrap.appendChild(el); labels.push({ el, p }); };
+PEAKS.forEach(([n, h, la, lo]) => { const [gx, gy] = toGrid(la, lo); let best = -1, bx = gx, by = gy; for (let y = Math.round(gy) - 5; y <= Math.round(gy) + 5; y++) for (let x = Math.round(gx) - 5; x <= Math.round(gx) + 5; x++) { const v = sample(x, y); if (v > best) { best = v; bx = x; by = y; } } mk('peak', `<div class="t">${n}<em>${h} m</em></div><div class="s"></div>`, new THREE.Vector3(gw(bx), yOf(best) + 1.5, gz(by))); });
+PLACES.forEach(([n, la, lo]) => mk('place', `<div class="t">${n}</div><div class="s"></div>`, surf(la, lo, 1)));
+TREKS.forEach(([no, n, la, lo]) => mk('trek', `<div class="t"><b>${no}</b>${n}</div><div class="s"></div><div class="d"></div>`, surf(la, lo, .6)));
+
+/* ---------- camera: behind Pokhara, looking north over the Annapurna wall to Mustang */
+const look = surf(28.6, Number(P.get('lon') || 84.2)); look.y = yOf(1700); // Pokhara low in frame, the Annapurna wall across the middle, Mustang and the horizon at the top
+const home = surf(27.78, Number(P.get('lon') || 84.2)); home.y = yOf(Number(P.get('alt') || 21000));
+// the default view: one saved with ?set (this browser), else BAKED, else the computed one above
+const BAKED = { pos: [-51.78, 53.23, 111.85], target: [-71.26, 4.92, -0.5], fov: 40 }; // the approved hero view (set with ?set)
+const VIEW_KEY = 'tt-hero-view';
+let saved = BAKED; try { saved = JSON.parse(localStorage.getItem(VIEW_KEY)) || BAKED; } catch {}
+if (saved && !P.has('lon')) { home.set(...saved.pos); look.set(...saved.target); camera.fov = saved.fov; }
+camera.position.copy(home); camera.lookAt(look);
+const SET = P.has('set') || P.has('orbit');
+const controls = SET ? new OrbitControls(camera, canvas) : null;
+if (controls) { Object.assign(controls, { enableDamping: true, dampingFactor: .08, screenSpacePanning: false, maxPolarAngle: 1.5 }); controls.target.copy(look); controls.update(); }
+if (SET) { // a small panel to frame the hero and save it
+  const box = document.createElement('div'); box.className = 'setv';
+  box.innerHTML = `<b>Set the hero view</b><p>Drag to orbit · scroll to zoom · right-drag to pan</p>
+    <label>Lens <input type="range" min="20" max="70" step="1" value="${camera.fov}"><span>${camera.fov}°</span></label>
+    <div class="row"><button class="pri" data-a="save">Save as default</button><button data-a="reset">Reset</button><button data-a="preview">Preview ↗</button></div><code></code>`;
+  document.body.appendChild(box);
+  const lens = box.querySelector('input'), code = box.querySelector('code');
+  lens.oninput = () => { camera.fov = +lens.value; camera.updateProjectionMatrix(); box.querySelector('label span').textContent = lens.value + '°'; };
+  const view = () => ({ pos: camera.position.toArray().map(v => +v.toFixed(2)), target: controls.target.toArray().map(v => +v.toFixed(2)), fov: camera.fov });
+  box.addEventListener('click', (e) => {
+    const a = e.target.dataset.a; if (!a) return;
+    if (a === 'save') { const v = view(); try { localStorage.setItem(VIEW_KEY, JSON.stringify(v)); } catch {} code.textContent = 'Saved · ' + JSON.stringify(v); }
+    if (a === 'reset') { try { localStorage.removeItem(VIEW_KEY); } catch {} location.search = '?set'; }
+    if (a === 'preview') window.open(location.pathname, '_blank');
+  });
+}
+const mouse = { x: 0, y: 0 }; addEventListener('pointermove', (e) => { mouse.x = e.clientX / innerWidth - .5; mouse.y = e.clientY / innerHeight - .5; });
+const proj = new THREE.Vector3(), t0 = performance.now(); let mx = 0, my = 0;
+function resize() { renderer.setSize(innerWidth, innerHeight, false); camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); }
+addEventListener('resize', resize); resize();
+renderer.setAnimationLoop((now) => {
+  const t = (now - t0) / 1000;
+  if (controls) controls.update(); else { // slow drone drift + a touch of mouse parallax
+    mx += (mouse.x - mx) * .04; my += (mouse.y - my) * .04;
+    const sway = Math.sin(t / 14) * 10 + mx * 14;
+    camera.position.set(home.x + sway, home.y + Math.sin(t / 19) * 2 - my * 6, home.z + Math.cos(t / 23) * 4);
+    camera.lookAt(look.x + sway * .35, look.y, look.z);
+  }
+  renderer.render(scene, camera);
+  const Wd = innerWidth, H = innerHeight;
+  labels.forEach(({ el, p }) => { proj.copy(p).project(camera); const ok = proj.z < 1 && Math.abs(proj.x) < 1.05 && proj.y < .95 && proj.y > -1; el.style.opacity = ok ? 1 : 0; if (ok) el.style.transform = `translate(${((proj.x * .5 + .5) * Wd).toFixed(1)}px, ${((-proj.y * .5 + .5) * H).toFixed(1)}px) translate(-50%, -100%)`; });
+});
+window.__h = { camera, look, home, surf, yOf, controls };
+</script>
+</body>
+</html>

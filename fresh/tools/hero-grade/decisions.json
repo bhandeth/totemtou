@@ -1,0 +1,221 @@
+{
+ "strength": 1,
+ "clips": [
+  {
+   "id": "h10-img_6046",
+   "keep": true,
+   "k": 1,
+   "place": "Lunch in a Muktinath tea house",
+   "journey": "Lower Mustang \u00b7 Day 2",
+   "way": "Lens of the body"
+  },
+  {
+   "id": "h08-img_6031",
+   "keep": true,
+   "k": 1,
+   "place": "Riding on toward Muktinath",
+   "journey": "Lower Mustang \u00b7 Day 2",
+   "way": "Lens of the body"
+  },
+  {
+   "id": "h19-img_6279-3",
+   "keep": true,
+   "k": 1,
+   "place": "Lighting the fire at 3,900 m",
+   "journey": "Lower Mustang \u00b7 Day 3",
+   "way": "Lens of the body"
+  },
+  {
+   "id": "h07-img_5998",
+   "keep": true,
+   "k": 1,
+   "place": "Dirt bikes on the desert plateau",
+   "journey": "Lower Mustang \u00b7 Day 2",
+   "way": "Lens of the body"
+  },
+  {
+   "id": "h14-video-8912-2",
+   "keep": true,
+   "k": 1,
+   "place": "Fixing the generator by headlamp",
+   "journey": "Lower Mustang \u00b7 Day 2",
+   "way": "Lens of the body"
+  },
+  {
+   "id": "h16-video-9168",
+   "keep": true,
+   "k": 1,
+   "place": "Up to the ridge above Marpha",
+   "journey": "Lower Mustang \u00b7 Day 3",
+   "way": "Lens of the body"
+  },
+  {
+   "id": "h24-video-10195",
+   "keep": true,
+   "k": 1.15,
+   "place": "Prepping dinner at camp",
+   "journey": "Pokhara \u00b7 the hill camp",
+   "way": "Lens of the body"
+  },
+  {
+   "id": "h06-video-9181-2",
+   "keep": true,
+   "k": 1,
+   "place": "A new friend on a Jomsom rooftop",
+   "journey": "Lower Mustang \u00b7 Day 1",
+   "way": "Lens of the body"
+  },
+  {
+   "id": "h05-video-9181",
+   "keep": true,
+   "k": 1,
+   "place": "Checking in, Jomsom",
+   "journey": "Lower Mustang \u00b7 Day 1",
+   "way": "Lens of the body"
+  },
+  {
+   "id": "h13-video-8789",
+   "keep": true,
+   "k": 1,
+   "place": "Dust and a low sun on the plateau",
+   "journey": "Lower Mustang \u00b7 Day 2",
+   "way": "Lens of the camera"
+  },
+  {
+   "id": "h01-img_5869",
+   "keep": true,
+   "k": 1,
+   "place": "A DJ set in a Pokhara garden",
+   "journey": "Pokhara \u00b7 the first night",
+   "way": "Lens of the body"
+  },
+  {
+   "id": "h02-img_5854",
+   "keep": true,
+   "k": 1,
+   "place": "Hens at a roadside stop on the drive up",
+   "journey": "Pokhara \u00b7 the first night",
+   "way": "Lens of the land"
+  },
+  {
+   "id": "h04-img_5932",
+   "keep": true,
+   "k": 1,
+   "place": "Jomsom, with Nilgiri behind",
+   "journey": "Lower Mustang \u00b7 Day 1",
+   "way": "Lens of the camera"
+  },
+  {
+   "id": "h09-img_6043",
+   "keep": true,
+   "k": 1,
+   "place": "Prayer flags at Ranipauwa",
+   "journey": "Lower Mustang \u00b7 Day 2",
+   "way": "Lens of the sacred"
+  },
+  {
+   "id": "h27-img_6463",
+   "keep": true,
+   "k": 1,
+   "place": "Cows in the shed, hill camp",
+   "journey": "Pokhara \u00b7 the hill camp",
+   "way": "Lens of the land"
+  },
+  {
+   "id": "h11-img_6341-2",
+   "keep": true,
+   "k": 1,
+   "place": "A rooftop caf\u00e9 in Ranipauwa",
+   "journey": "Lower Mustang \u00b7 Day 2",
+   "way": "Lens of the camera"
+  },
+  {
+   "id": "h12-img_6354-2",
+   "keep": true,
+   "k": 1.05,
+   "place": "High above Muktinath",
+   "journey": "Lower Mustang \u00b7 Day 2",
+   "way": "Lens of the land"
+  },
+  {
+   "id": "h15-img_6163-2",
+   "keep": true,
+   "k": 1,
+   "place": "Up the forest track to the watchtower",
+   "journey": "Lower Mustang \u00b7 Day 3",
+   "way": "Lens of the land"
+  },
+  {
+   "id": "h17-video-9883",
+   "keep": true,
+   "k": 1,
+   "place": "Gathering wood for the fire",
+   "journey": "Lower Mustang \u00b7 Day 3",
+   "way": "Lens of the body"
+  },
+  {
+   "id": "h18-video-9883-2",
+   "keep": true,
+   "k": 1,
+   "place": "Wood for the ridge bonfire",
+   "journey": "Lower Mustang \u00b7 Day 3",
+   "way": "Lens of the body"
+  },
+  {
+   "id": "h20-img_6283-3",
+   "keep": true,
+   "k": 1,
+   "place": "Alpenglow on Nilgiri",
+   "journey": "Lower Mustang \u00b7 Day 3",
+   "way": "Lens of the camera"
+  },
+  {
+   "id": "h21-video-9754",
+   "keep": true,
+   "k": 1,
+   "place": "The ridge bonfire at dusk",
+   "journey": "Lower Mustang \u00b7 Day 3",
+   "way": "Lens of the body"
+  },
+  {
+   "id": "h22-video-10198",
+   "keep": true,
+   "k": 1,
+   "place": "The stone path up to the homestay",
+   "journey": "Pokhara \u00b7 the hill camp",
+   "way": "Lens of the land"
+  },
+  {
+   "id": "h23-img_6417",
+   "keep": true,
+   "k": 1,
+   "place": "Cooking at the hill camp",
+   "journey": "Pokhara \u00b7 the hill camp",
+   "way": "Lens of the body"
+  },
+  {
+   "id": "h25-img_6418",
+   "keep": true,
+   "k": 1,
+   "place": "The homestay terrace",
+   "journey": "Pokhara \u00b7 the hill camp",
+   "way": "Lens of the land"
+  },
+  {
+   "id": "h26-img_6424",
+   "keep": true,
+   "k": 1,
+   "place": "Afternoon at the homestay",
+   "journey": "Pokhara \u00b7 the hill camp",
+   "way": "Lens of the land"
+  },
+  {
+   "id": "h03-img_5878",
+   "keep": true,
+   "k": 1,
+   "place": "Ducks in the garden, Pokhara",
+   "journey": "Pokhara \u00b7 rest day",
+   "way": "Lens of the land"
+  }
+ ]
+}

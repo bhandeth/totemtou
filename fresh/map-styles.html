@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Map style lab</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#080808;--ink:#e9e7e1;--g6:#8b8a85;--line:#262626;--flag:#f3c431}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;background:var(--bg);color:var(--ink);font-family:"Inter Tight",system-ui,sans-serif;overflow:hidden}
+canvas{display:block;width:100vw;height:100vh}
+.bar{position:fixed;left:16px;right:16px;top:16px;display:flex;gap:6px;flex-wrap:wrap;z-index:2}
+.bar button{font:500 12px/1 "Inter Tight";letter-spacing:.02em;color:var(--g6);background:rgba(12,12,12,.8);border:1px solid var(--line);padding:9px 12px;border-radius:999px;cursor:pointer;backdrop-filter:blur(6px)}
+.bar button:hover{color:var(--ink)}
+.bar button.on{color:#0b0b0b;background:var(--ink);border-color:var(--ink)}
+.note{position:fixed;left:16px;bottom:16px;max-width:420px;z-index:2;background:rgba(10,10,10,.82);border:1px solid var(--line);border-radius:10px;padding:14px 16px;backdrop-filter:blur(6px)}
+.note h2{font:400 22px/1.1 "Inter Tight";margin-bottom:6px}
+.note p{font-size:13px;line-height:1.5;color:var(--g6)}
+.note .k{font:400 10px/1 "JetBrains Mono";letter-spacing:.14em;text-transform:uppercase;color:var(--flag);margin-bottom:8px}
+.busy{position:fixed;inset:0;display:grid;place-items:center;font:400 11px "JetBrains Mono";letter-spacing:.14em;color:var(--g6);pointer-events:none;opacity:0;transition:opacity .2s}
+.busy.show{opacity:1}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div class="bar" id="bar"></div>
+<div class="note"><div class="k" id="nk"></div><h2 id="nt"></h2><p id="nd"></p></div>
+<div class="busy" id="busy">BUILDING…</div>
+<script type="importmap">
+{"imports":{
+  "three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/",
+  "d3-contour":"https://cdn.jsdelivr.net/npm/d3-contour@4.0.2/+esm"
+}}
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { contours } from 'd3-contour';
+
+const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+const FLOOR = 1000, STEP = 200;
+const FLAG_HEX = ['#2c6fd6', '#f3f1ea', '#d63a2f', '#2f9a5c', '#f3c431'];
+const STOPS = [[28.4096, 83.8241], [28.4185, 83.8183], [28.4353, 83.8385], [28.4570, 83.8569], [28.4699, 83.8699], [28.4848, 83.8887], [28.4976, 83.8983], [28.5265, 83.9076], [28.5308, 83.8779]];
+const HOME = { target: [-27.5, 27.8, -10.2], az: .332, el: .561, dist: 319 };
+
+/* ---------- DEM (same loader as the landing page) */
+async function loadDEM(url) {
+  const dem = await fetch(url).then(r => r.json());
+  const bin = atob(dem.data), bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  const raw = new Float32Array(new Int16Array(bytes.buffer));
+  for (let i = 0; i < raw.length; i++) if (raw[i] < FLOOR) raw[i] = FLOOR;
+  const { cols, rows } = dem;
+  let a = Float32Array.from(raw), b = new Float32Array(raw.length);
+  for (let p = 0; p < 2; p++) {
+    for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) {
+      let s = 0, n = 0;
+      for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
+        const xx = x + dx, yy = y + dy; if (xx < 0 || yy < 0 || xx >= cols || yy >= rows) continue; s += a[yy * cols + xx]; n++;
+      }
+      b[y * cols + x] = s / n;
+    }
+    [a, b] = [b, a];
+  }
+  const [N, S, W, E] = dem.bbox;
+  const sample = (arr, gx, gy) => {
+    gx = clamp(gx, 0, cols - 1.001); gy = clamp(gy, 0, rows - 1.001);
+    const x0 = Math.floor(gx), y0 = Math.floor(gy), fx = gx - x0, fy = gy - y0, i = y0 * cols + x0;
+    return (arr[i] * (1 - fx) + arr[i + 1] * fx) * (1 - fy) + (arr[i + cols] * (1 - fx) + arr[i + cols + 1] * fx) * fy;
+  };
+  const mpc = ((E - W) * 111320 * Math.cos((N + S) / 2 * Math.PI / 180)) / (cols - 1);
+  return { cols, rows, raw, smooth: a, sample, V: 1.35 / mpc, toGrid: (lat, lon) => [(lon - W) / (E - W) * (cols - 1), (N - lat) / (N - S) * (rows - 1)] };
+}
+
+/* ---------- scene */
+const canvas = document.getElementById('c');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
+const scene = new THREE.Scene(); scene.background = new THREE.Color(0x080808);
+scene.fog = new THREE.Fog(0x080808, 700, 1600);
+const camera = new THREE.PerspectiveCamera(30, 1, 1, 3000);
+const controls = new OrbitControls(camera, canvas); controls.enableDamping = true;
+{
+  const t = new THREE.Vector3(...HOME.target), { az, el, dist } = HOME;
+  camera.position.copy(t).add(new THREE.Vector3(Math.cos(el) * Math.sin(az), Math.sin(el), Math.cos(el) * Math.cos(az)).multiplyScalar(dist));
+  controls.target.copy(t);
+}
+const hemi = new THREE.HemisphereLight(0xdedcd5, 0x0b0b0b, .55); scene.add(hemi);
+const sun = new THREE.DirectionalLight(0xfffaf0, 2.6); sun.position.set(-170, 200, 150); sun.castShadow = true;
+sun.shadow.mapSize.set(4096, 4096);
+Object.assign(sun.shadow.camera, { left: -210, right: 210, top: 230, bottom: -230, near: 10, far: 800 });
+sun.shadow.bias = -.0006; sun.shadow.normalBias = .4; sun.shadow.radius = 4; scene.add(sun);
+const rim = new THREE.DirectionalLight(0x9fb8ff, .35); rim.position.set(160, 80, -160); scene.add(rim);
+const SUN_DIR = sun.position.clone().normalize();
+
+const flagTex = (() => {
+  const c = document.createElement('canvas'); c.width = 160; c.height = 4; const x = c.getContext('2d');
+  FLAG_HEX.forEach((col, i) => { x.fillStyle = col; x.fillRect(i * 32, 0, 32, 4); });
+  const t = new THREE.CanvasTexture(c); t.wrapS = THREE.RepeatWrapping; t.colorSpace = THREE.SRGBColorSpace; t.repeat.set(70, 1); t.magFilter = THREE.NearestFilter; return t;
+})();
+
+const dem = await loadDEM('assets/abc-dem.json');
+const { cols, rows, V, sample } = dem;
+const gw = gx => gx - cols / 2, gz = gy => gy - rows / 2, yOf = m => (m - FLOOR) * V;
+const BASE = STEP * V * .5;             // smooth surfaces sit mid-way up the papercut steps, so the camera framing matches
+const surfY = (gx, gy) => yOf(sample(dem.smooth, gx, gy)) + BASE;
+
+/* hypsometric palette shared by the solid styles: forest green low, charcoal → bone with height, white snow */
+const C = (h) => new THREE.Color(h);
+function tint(m, snowLine = 4800) {
+  if (m < 1500) return C('#12261c');
+  if (m < 2300) return C('#12261c').lerp(C('#1c3a28'), (m - 1500) / 800);
+  if (m < snowLine) return C('#1a1a19').lerp(C('#8f8c84'), Math.pow((m - 2300) / (snowLine - 2300), 1.4));
+  return C('#b9b6ad').lerp(C('#f1efe9'), clamp((m - snowLine) / 1600));
+}
+const shade = (gx, gy) => { // lambert from the sun, for styles that do their own lighting (dots, lines)
+  const e = 1.5, dx = (sample(dem.smooth, gx + e, gy) - sample(dem.smooth, gx - e, gy)) * V / (2 * e), dz = (sample(dem.smooth, gx, gy + e) - sample(dem.smooth, gx, gy - e)) * V / (2 * e);
+  const n = new THREE.Vector3(-dx, 1, -dz).normalize(); return clamp(n.dot(SUN_DIR) * .85 + .25);
+};
+
+/* smooth heightfield mesh with a cut edge (border pulled to the board, like a carved block) */
+function heightMesh(step = 1, edge = true) {
+  const sx = Math.floor((cols - 1) / step), sz = Math.floor((rows - 1) / step);
+  const g = new THREE.PlaneGeometry((cols - 1), (rows - 1), sx, sz); g.rotateX(-Math.PI / 2);
+  const p = g.attributes.position, col = [];
+  for (let i = 0; i < p.count; i++) {
+    const gx = p.getX(i) + (cols - 1) / 2, gy = p.getZ(i) + (rows - 1) / 2, ix = i % (sx + 1), iz = Math.floor(i / (sx + 1));
+    const m = sample(dem.smooth, gx, gy);
+    p.setY(i, edge && (ix === 0 || iz === 0 || ix === sx || iz === sz) ? 0 : yOf(m) + BASE);
+    const c = tint(m); col.push(c.r, c.g, c.b);
+  }
+  g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
+  g.computeVertexNormals(); g.translate(-.5, 0, -.5); return g;
+}
+
+/* ---------- styles */
+const STYLES = {
+  papercut: {
+    name: 'Papercut (current)', k: 'Now',
+    d: 'Extruded 200 m contour layers. Reads clearly from far away, but the hard steps give it the voxel, Minecraft feel up close.',
+    build(g) {
+      const toPath = (ring, P) => { const p = new P(); p.setFromPoints(ring.slice(0, -1).map(([x, y]) => new THREE.Vector2(gw(x - .5), -gz(y - .5)))); return p; };
+      const ringArea = r => { let a = 0; for (let i = 0; i < r.length - 1; i++) a += r[i][0] * r[i + 1][1] - r[i + 1][0] * r[i][1]; return a / 2; };
+      const levels = []; for (let L = FLOOR; L < 8400; L += STEP) levels.push(L);
+      contours().size([cols, rows]).thresholds(levels)(dem.smooth).forEach((mp, li) => {
+        const shapes = [];
+        for (const poly of mp.coordinates) {
+          if (Math.abs(ringArea(poly[0])) < (li === 0 ? 0 : 2.5)) continue;
+          const s = toPath(poly[0], THREE.Shape);
+          for (let h = 1; h < poly.length; h++) if (Math.abs(ringArea(poly[h])) >= 2.5) s.holes.push(toPath(poly[h], THREE.Path));
+          shapes.push(s);
+        }
+        if (!shapes.length) return;
+        const geo = new THREE.ExtrudeGeometry(shapes, { depth: STEP * V * .92, bevelEnabled: false, curveSegments: 1 }); geo.rotateX(-Math.PI / 2);
+        const L = mp.value, c = L < 2200 ? C(L < 1400 ? '#10201a' : L < 1800 ? '#152a1f' : '#1b3526') : C('#121212').lerp(C('#dcdad2'), Math.pow(clamp((L - 2200) / 5400), 2.3));
+        const m = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color: c, roughness: .92, flatShading: true }));
+        m.castShadow = m.receiveShadow = true; m.position.y = yOf(L); g.add(m);
+      });
+      return (gx, gy) => yOf(sample(dem.smooth, gx, gy)) + STEP * V;
+    }
+  },
+
+  lowpoly: {
+    name: 'Low poly', k: 'Option A',
+    d: 'Faceted triangles, flat shaded, coloured by altitude. Crafted and modern, closer to an origami or paper-sculpture feel than voxels.',
+    build(g) {
+      const S = 4.5, nx = Math.ceil((cols - 1) / S), nz = Math.ceil((rows - 1) / S), rnd = mulberry(7), P = [];
+      for (let j = 0; j <= nz; j++) for (let i = 0; i <= nx; i++) {
+        const edge = i === 0 || j === 0 || i === nx || j === nz;
+        let gx = Math.min(i * S, cols - 1), gy = Math.min(j * S, rows - 1);
+        if (!edge) { gx += (rnd() - .5) * S * .7; gy += (rnd() - .5) * S * .7; }
+        const m = sample(dem.smooth, gx, gy);
+        P.push([gx, gy, m, edge]);
+      }
+      const pos = [], col = [], at = (i, j) => P[j * (nx + 1) + i];
+      const tri = (a, b, c) => {
+        const top = [a, b, c].some(p => !p[3]);
+        for (const p of [a, b, c]) pos.push(gw(p[0]), p[3] ? 0 : yOf(p[2]) + BASE, gz(p[1]));
+        const m = (a[2] + b[2] + c[2]) / 3, t = top ? tint(m + (rnd() - .5) * 160) : C('#0c0c0c');
+        for (let k = 0; k < 3; k++) col.push(t.r, t.g, t.b);
+      };
+      for (let j = 0; j < nz; j++) for (let i = 0; i < nx; i++) {
+        const a = at(i, j), b = at(i + 1, j), c = at(i, j + 1), d = at(i + 1, j + 1);
+        if ((i + j) % 2) { tri(a, c, b); tri(b, c, d); } else { tri(a, c, d); tri(a, d, b); }
+      }
+      const geo = new THREE.BufferGeometry();
+      geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); geo.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); geo.computeVertexNormals();
+      const m = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ vertexColors: true, flatShading: true, roughness: .85 }));
+      m.castShadow = m.receiveShadow = true; g.add(m);
+      return (gx, gy) => surfY(gx, gy) + 1.2;
+    }
+  },
+
+  clay: {
+    name: 'Plaster relief', k: 'Option B',
+    d: 'One smooth carved surface in matte stone, charcoal valleys rising to bone-white peaks, lit by a low sun. Feels like an architect’s model or a museum relief.',
+    build(g) {
+      const geo = heightMesh(1);
+      const col = geo.attributes.color; // plaster: near-monochrome, a whisper of green in the valleys
+      for (let i = 0; i < col.count; i++) {
+        const y = geo.attributes.position.getY(i), m = (y - BASE) / V + FLOOR;
+        const c = C('#3a3936').lerp(C('#d8d5cd'), Math.pow(clamp((m - 1800) / 5000), .8)); if (m < 2300) c.lerp(C('#1f3a2b'), clamp((2300 - m) / 700) * .9);
+        col.setXYZ(i, c.r, c.g, c.b);
+      }
+      const m = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 1 }));
+      m.castShadow = m.receiveShadow = true; g.add(m);
+      sun.intensity = 2.2; hemi.intensity = .35;
+      return (gx, gy) => surfY(gx, gy) + .5;
+    },
+    exit() { sun.intensity = 2.6; hemi.intensity = .55; }
+  },
+
+  engraved: {
+    name: 'Engraved relief', k: 'Option C',
+    d: 'The smooth surface with fine 100 m contour lines etched into it, heavier every 500 m. Keeps the cartographic “map” language without the steps.',
+    build(g) {
+      const geo = heightMesh(1);
+      const mat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .95 });
+      mat.onBeforeCompile = (sh) => {
+        sh.uniforms.uV = { value: V }; sh.uniforms.uBase = { value: BASE };
+        sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying float vH;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvH = position.y;');
+        sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying float vH; uniform float uV; uniform float uBase;')
+          .replace('#include <color_fragment>', `#include <color_fragment>
+            float m = (vH - uBase) / uV;
+            float a = m / 100.0, fa = abs(fract(a - .5) - .5) / fwidth(a);
+            float b = m / 500.0, fb = abs(fract(b - .5) - .5) / fwidth(b);
+            float l1 = 1. - min(fa, 1.), l2 = 1. - min(fb / 1.6, 1.);
+            vec3 ink = m > 4800. ? vec3(.35) : vec3(.92, .9, .85);
+            diffuseColor.rgb = mix(diffuseColor.rgb, ink, max(l1 * .22, l2 * .6) * step(1.0, vH));`);
+      };
+      const m = new THREE.Mesh(geo, mat); m.castShadow = m.receiveShadow = true; g.add(m);
+      return (gx, gy) => surfY(gx, gy) + .5;
+    }
+  },
+
+  lines: {
+    name: 'Contour lines', k: 'Option D',
+    d: 'No surface at all: 40 m contour lines floating on black, brighter with height and every 400 m. Very graphic and editorial, like a topo map that stands up.',
+    build(g) {
+      g.add(occluder());
+      const levels = []; for (let L = 1040; L < 8400; L += 40) levels.push(L);
+      const pos = [], col = [];
+      contours().size([cols, rows]).thresholds(levels)(dem.smooth).forEach(mp => {
+        const L = mp.value, idx = L % 400 === 0, y = yOf(L) + BASE + .08;
+        const c = L < 2300 ? C('#3f9a68') : C('#7a7871').lerp(C('#ffffff'), clamp((L - 2300) / 3000));
+        c.multiplyScalar(idx ? 1.4 : .85);
+        for (const poly of mp.coordinates) for (const ring of poly) for (let i = 0; i < ring.length - 1; i++) {
+          pos.push(gw(ring[i][0] - .5), y, gz(ring[i][1] - .5), gw(ring[i + 1][0] - .5), y, gz(ring[i + 1][1] - .5));
+          col.push(c.r, c.g, c.b, c.r, c.g, c.b);
+        }
+      });
+      const lg = new THREE.BufferGeometry(); lg.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); lg.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
+      g.add(new THREE.LineSegments(lg, new THREE.LineBasicMaterial({ vertexColors: true, toneMapped: false })));
+      return (gx, gy) => surfY(gx, gy) + .6;
+    }
+  },
+
+  ridges: {
+    name: 'Ridgelines', k: 'Option E',
+    d: 'Parallel scan lines draped over the terrain, lit by the sun. The “Unknown Pleasures” look: minimal, musical, very recognisable.',
+    build(g) {
+      g.add(occluder());
+      const pos = [], col = [];
+      for (let gy = 1; gy < rows - 1; gy += 2.4) {
+        let prev = null;
+        for (let gx = 1; gx < cols - 1; gx += .5) {
+          const m = sample(dem.smooth, gx, gy), p = [gw(gx), surfY(gx, gy) + .12, gz(gy)];
+          const s = shade(gx, gy), c = (m < 2300 ? C('#3f9a68') : C('#f1efe9')).multiplyScalar(.18 + s * .95);
+          if (prev) { pos.push(...prev[0], ...p); col.push(...prev[1], c.r, c.g, c.b); }
+          prev = [p, [c.r, c.g, c.b]];
+        }
+      }
+      const lg = new THREE.BufferGeometry(); lg.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); lg.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
+      g.add(new THREE.LineSegments(lg, new THREE.LineBasicMaterial({ vertexColors: true, toneMapped: false })));
+      return (gx, gy) => surfY(gx, gy) + .6;
+    }
+  },
+
+  dots: {
+    name: 'Dot matrix', k: 'Option F',
+    d: 'A halftone field of points that catch the sun. Light, airy and digital; the trail and flags pop hardest against it.',
+    build(g) {
+      g.add(occluder(0x050505));
+      const pos = [], col = [];
+      for (let gy = 1; gy < rows - 1; gy += 1.6) for (let gx = 1; gx < cols - 1; gx += 1.6) {
+        const m = sample(dem.smooth, gx, gy), s = shade(gx, gy);
+        const c = (m < 2300 ? C('#3f9a68') : C('#f1efe9')).multiplyScalar(.2 + s * 1.25);
+        pos.push(gw(gx), surfY(gx, gy) + .25, gz(gy)); col.push(c.r, c.g, c.b);
+      }
+      const pg = new THREE.BufferGeometry(); pg.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); pg.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
+      g.add(new THREE.Points(pg, new THREE.PointsMaterial({ vertexColors: true, size: 1.1, sizeAttenuation: true, toneMapped: false })));
+      return (gx, gy) => surfY(gx, gy) + .7;
+    }
+  },
+};
+
+function occluder(color = 0x070707) {
+  const m = new THREE.Mesh(heightMesh(2), new THREE.MeshBasicMaterial({ color, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 }));
+  return m;
+}
+function mulberry(a) { return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+
+const board = new THREE.Mesh(new THREE.BoxGeometry(cols + 10, 3, rows + 10), new THREE.MeshStandardMaterial({ color: 0x0c0c0c, roughness: 1 }));
+board.position.y = -1.6; board.receiveShadow = true; scene.add(board);
+
+/* route + flags, laid on whichever surface the style returns */
+function addRoute(g, top) {
+  const planar = new THREE.SplineCurve(STOPS.map(([la, lo]) => new THREE.Vector2(...dem.toGrid(la, lo))));
+  const pts = []; for (let i = 0; i <= 600; i++) { const p = planar.getPoint(i / 600); pts.push(new THREE.Vector3(gw(p.x), top(p.x, p.y) + .5, gz(p.y))); }
+  const curve = new THREE.CatmullRomCurve3(pts);
+  g.add(new THREE.Mesh(new THREE.TubeGeometry(curve, 1200, .55, 6, false), new THREE.MeshBasicMaterial({ map: flagTex, toneMapped: false })));
+  STOPS.forEach(([la, lo], i) => {
+    const [gx, gy] = dem.toGrid(la, lo), b = new THREE.Vector3(gw(gx), top(gx, gy), gz(gy)), h = [0, 1, 4, 6, 8].includes(i) ? 9 : 5;
+    const pole = new THREE.Mesh(new THREE.CylinderGeometry(.12, .12, h, 6), new THREE.MeshBasicMaterial({ color: 0xdedcd5 })); pole.position.copy(b).add(new THREE.Vector3(0, h / 2, 0));
+    const flag = new THREE.Mesh(new THREE.PlaneGeometry(2.6, 1.6), new THREE.MeshBasicMaterial({ color: FLAG_HEX[i % 5], side: THREE.DoubleSide, toneMapped: false })); flag.position.copy(b).add(new THREE.Vector3(1.3, h - .8, 0));
+    g.add(pole, flag);
+  });
+}
+
+/* ---------- switcher */
+const bar = document.getElementById('bar'), busy = document.getElementById('busy');
+let cur = null, curKey = null;
+const built = {};
+function show(key) {
+  if (curKey === key) return;
+  if (cur) { cur.visible = false; STYLES[curKey].exit?.(); }
+  busy.classList.add('show');
+  requestAnimationFrame(() => setTimeout(() => {
+    if (!built[key]) { const g = new THREE.Group(); const top = STYLES[key].build(g); addRoute(g, top); scene.add(g); built[key] = g; }
+    else STYLES[key].build && key === 'clay' && (sun.intensity = 2.2, hemi.intensity = .35);
+    cur = built[key]; cur.visible = true; curKey = key;
+    board.visible = key !== 'lines' && key !== 'ridges' && key !== 'dots';
+    document.getElementById('nk').textContent = STYLES[key].k; document.getElementById('nt').textContent = STYLES[key].name; document.getElementById('nd').textContent = STYLES[key].d;
+    [...bar.children].forEach(b => b.classList.toggle('on', b.dataset.k === key));
+    history.replaceState(null, '', '?s=' + key); busy.classList.remove('show');
+  }, 20));
+}
+Object.entries(STYLES).forEach(([k, s]) => { const b = document.createElement('button'); b.textContent = s.name; b.dataset.k = k; b.onclick = () => show(k); bar.appendChild(b); });
+show(new URLSearchParams(location.search).get('s') in STYLES ? new URLSearchParams(location.search).get('s') : 'lowpoly');
+
+function resize() { renderer.setSize(innerWidth, innerHeight, false); camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); }
+addEventListener('resize', resize); resize();
+renderer.setAnimationLoop(() => { controls.update(); renderer.render(scene, camera); });
+window.__lab = { show, camera, controls };
+</script>
+</body>
+</html>
