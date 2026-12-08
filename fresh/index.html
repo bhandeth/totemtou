@@ -44,6 +44,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .logo-mark i:nth-child(1){background:var(--f-blue)}.logo-mark i:nth-child(2){background:var(--f-white)}.logo-mark i:nth-child(3){background:var(--f-red)}.logo-mark i:nth-child(4){background:var(--f-green)}.logo-mark i:nth-child(5){background:var(--f-yellow)}
 .nav-links{display:flex;gap:30px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--g7)}
 .nav-links a:hover{color:var(--paper)}
+@media (max-width:1100px){.nav-links{display:none}}
 .btn{display:inline-flex;align-items:stretch;height:54px;border-radius:2px;font-size:14px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;white-space:nowrap;transition:background .16s cubic-bezier(.2,.7,.2,1),color .16s,box-shadow .16s}
 .btn > span{display:inline-flex;align-items:center;padding:0 20px}
 .btn:focus-visible{outline:2px solid var(--f-yellow);outline-offset:3px}
@@ -384,8 +385,9 @@ footer .links{display:flex;gap:24px;flex-wrap:wrap}
   .camp-caption{display:none}
   .camp-panel{left:var(--gutter);right:var(--gutter);width:auto;top:auto;bottom:22px;transform:none}
   .camp-panel h2{font-size:34px;margin:8px 0 6px}
-  .jc{grid-template-columns:84px 1fr;gap:14px;padding:12px;margin-top:10px}
-  .jc p,.jc .reg{display:none}
+  .jc{grid-template-columns:1fr;gap:16px;padding:12px;margin-top:10px}
+  .jc .thumb{aspect-ratio:16/9}
+  .jc p{font-size:14px;margin-top:2px}
   .jc h3{font-size:24px;margin:0 0 4px}
   .jc .meta{margin-top:4px;font-size:10px}
   .jc .acts{margin-top:8px}
@@ -395,6 +397,7 @@ footer .links{display:flex;gap:24px;flex-wrap:wrap}
   .host-grid,.promises,.next-grid{grid-template-columns:1fr}
   .host{min-height:0}.host h3{margin-top:24px}
   .days{grid-template-columns:1fr 1fr}
+  .cta-flags{top:26px;height:70px}
   #map{touch-action:pan-y}
   .day-panel{left:var(--gutter);right:var(--gutter);width:auto;bottom:120px;background:linear-gradient(180deg,rgba(8,8,8,0),rgba(8,8,8,.85) 30%);padding-top:30px}
   .dp-num{font-size:64px}.dp-title{font-size:28px}
@@ -522,8 +525,8 @@ html.placing{overflow:hidden}
 .intro-pin.roam .lpin .ico svg{width:16px;height:16px}
 .intro-pin.roam .lpin.hot .ico{transform:scale(1.2);background:var(--c);color:var(--ink)}
 .intro-pin.roam .lthumb:not(.hot){visibility:hidden}
-@media (max-width:760px){
-  .roam-go{bottom:auto;top:160px;padding:10px 12px}
+@media (max-width:760px),(max-width:1100px) and (orientation:portrait){
+  .roam-go{bottom:auto;top:116px;right:auto;left:var(--gutter);padding:10px 12px}
   .roam-x{top:84px}
   .roam-lenses{top:150px;transform:none}
   .roam-lenses button{width:42px;height:42px}
@@ -551,7 +554,7 @@ html.placing{overflow:hidden}
 .lthumb .cap button{margin-top:12px;display:inline-flex;align-items:center;gap:8px;border:0;border-radius:2px;background:var(--paper);color:var(--ink);font:500 12px/1 var(--sans,inherit);letter-spacing:.04em;padding:9px 12px;cursor:pointer}
 .lthumb .cap button i{font-style:normal;font-weight:700}
 .lthumb.added .cap button{background:var(--c);color:var(--ink)}
-@media (max-width:760px){.lthumb{--big:200px;--k:.23}}
+@media (max-width:760px),(max-width:1100px) and (orientation:portrait){.lthumb{--big:200px;--k:.23}}
 .lpin{position:absolute;left:0;top:0;display:flex;flex-direction:column;align-items:center;gap:8px;opacity:0;white-space:nowrap}
 .lpin b{display:block;width:10px;height:10px;border-radius:50%;background:var(--c);box-shadow:0 0 14px 3px var(--c);animation:lpulse 2.2s ease-out infinite}
 .lpin.main b{width:16px;height:16px;box-shadow:0 0 26px 8px var(--c)}
@@ -560,10 +563,10 @@ html.placing{overflow:hidden}
 .lpin.below span{order:1}
 .lpin.bare span{visibility:hidden}
 @keyframes lpulse{0%{outline:1px solid var(--c);outline-offset:0}100%{outline:1px solid transparent;outline-offset:16px}}
-@media (max-width:760px){
-  .lens-cards{top:auto;bottom:24px;width:calc((100vw - 2 * var(--gutter)) / .8);height:0}
+@media (max-width:760px),(max-width:1100px) and (orientation:portrait){
+  .lens-cards{top:auto;bottom:24px;width:min(calc((100vw - 2 * var(--gutter)) / .8),760px);height:0}
   .lens-card{top:auto;bottom:0;padding:12px 12px 20px}
-  .lens-card .lm{width:min(100%,calc(100vh - 560px));margin:0 auto 16px}
+  .lens-card .lm{width:100%;aspect-ratio:16/9;max-height:15vh;margin:0 0 12px}
   .lens-card h2{font-size:32px;margin:8px 0 10px}
   .lens-card h2 br{display:none}
   .lens-card p{font-size:14px;line-height:1.5}
@@ -628,7 +631,7 @@ html.placing{overflow:hidden}
 @keyframes fill{to{width:100%}}
 .intro-cue{position:absolute;left:var(--gutter);bottom:30px;font-family:var(--mono);font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--g6);display:flex;flex-direction:column;align-items:flex-start;gap:10px}
 .intro-cue i{width:1px;height:28px;background:linear-gradient(var(--g6),transparent)}
-@media (max-width:760px){
+@media (max-width:760px),(max-width:1100px) and (orientation:portrait){
   .intro-copy{left:var(--gutter);right:var(--gutter);top:100px;bottom:auto;max-width:none}
   .intro-copy h1{font-size:clamp(44px,12vw,64px)}
   .intro-sub{font-size:15px}
@@ -733,6 +736,30 @@ html.booting,html.booting body{overflow:hidden}
 #boot.flooding .pc{opacity:0}
 #boot.flooding .flood{height:110vh;transition:height 1.05s cubic-bezier(.55,0,.25,1)}
 @media (prefers-reduced-motion:reduce){#boot .wv,#boot .flood svg{animation:none}}
+
+/* ================= phones held sideways (short landscape): hero, lenses and Free Roam squeezed into ~400px of height ================= */
+@media (max-height:500px) and (orientation:landscape){
+  .intro-pin{min-height:0}
+  .nav-in{padding-top:10px;padding-bottom:10px}
+  .nav .btn,.trip-btn{height:40px;font-size:12px}.nav .btn > span{padding:0 12px}.nav .btn .cell{width:40px;padding:0}.trip-btn{padding:0 12px}.trip-btn span{display:none}
+  .intro-copy{bottom:calc(18px / .8);max-width:calc(44vw / .8)}
+  .intro-copy h1{font-size:40px}
+  .intro-sub{margin-top:12px;font-size:14px;line-height:1.45}
+  .intro-ways,.intro-cue,#introLabels{display:none}
+  .intro-cta{margin-top:16px}.intro-cta .btn{height:44px;font-size:12px}.intro-cta .btn > span{padding:0 14px}.intro-cta .btn .cell{width:44px}
+  .reel{height:calc((100vh - 84px) / .8);bottom:calc(14px / .8);width:calc(44vw / .8)}
+  .reel-place{font-size:16px}.reel-journey{display:none}
+  .lens-cards{top:84px;width:calc(42vw / .8)}
+  .lens-card{padding:12px 12px 16px}
+  .lens-card .lm{display:none}
+  .lens-card h2{font-size:26px;margin:6px 0 8px}.lens-card h2 br{display:none}
+  .lens-card p{font-size:13px;line-height:1.45}
+  .lens-card .lp{margin-top:10px;padding-top:8px}
+  .roam-go{bottom:16px;padding:9px 12px}
+  .roam-x{top:66px}
+  .roam-lenses{top:66px;transform:none;gap:6px}.roam-lenses button{width:38px;height:38px}
+  .roam-hud{bottom:14px}.roam-title{gap:10px}.roam-title h3{font-size:34px}.compass{width:48px;height:48px}.roam-keys{margin-top:8px}
+}
 </style>
 </head>
 <body>
@@ -3094,7 +3121,7 @@ async function initIntro() {
   const PS = .55; // the swap to section 2, at the dive's top speed, inside the cloud
   // each lens's camera: above and in front of its spot (the map's south), the spot set right of the card on wide screens, high on phones
   // every lens shares one view of the whole of Lower Mustang, Ghasa (front) to Muktinath (back), set right of the card on wide screens
-  const LV = at3(28.70, 83.75), lensPose = () => ({ pos: LV.clone().add(tall ? new THREE.Vector3(-10, 760, 300) : new THREE.Vector3(15, 330, 140)), lk: LV.clone().add(tall ? new THREE.Vector3(-15, -50, 110) : new THREE.Vector3(-55, 0, 12)) });
+  const LV = at3(28.70, 83.75), lensPose = () => ({ pos: LV.clone().add(tall ? new THREE.Vector3(-10, 980, 520) : new THREE.Vector3(15, 330, 140)), lk: LV.clone().add(tall ? new THREE.Vector3(-15, -50, 250) : new THREE.Vector3(-55, 0, 12)) });
   const camP = new THREE.Vector3(), camL = new THREE.Vector3();
   let offX = 0, offY = 0, tall = false; const spot = { x: 0, y: 0 }; // offX/Y: the view offset, eased each frame so the shot spot lands on `spot`
   const introLen = () => innerHeight * (INTRO_ZOOM + INTRO_W) / 100; // = stageY(0)
@@ -3287,7 +3314,7 @@ async function initIntro() {
     if (away >= .99 !== !!host.__paused) { host.__paused = away >= .99; vids.forEach(v => host.__paused ? v.pause() : v.classList.contains('on') && v.play().catch(() => {})); }
     // into the cloud: haze closes in as the dive picks up, the bank streams past, section 2 is on the other side
     const inCloud = smooth(.2, PS, P);
-    sc.fog.color.copy(FOG0).lerp(FOG1, inCloud); sc.fog.near = 420 - 410 * inCloud; sc.fog.far = 1100 - 1020 * inCloud;
+    sc.fog.color.copy(FOG0).lerp(FOG1, inCloud); const fogX = tall ? lift * 700 : 0; sc.fog.near = 420 + fogX - 410 * inCloud; sc.fog.far = 1100 + fogX - 1020 * inCloud /* tall screens: the lens camera stands further back */;
     pin.style.opacity = P < PS ? '1' : '0'; pin.classList.toggle('done', P >= PS);
     clouds(P, t);
     if (P >= .3) window.__stageIntro?.(); // the trek map builds unseen, under the intro
@@ -3299,8 +3326,8 @@ async function initIntro() {
     const on = Math.round(lf); railEls.forEach((b, j) => b.classList.toggle('on', j === on));
     const taken = []; // label boxes placed this frame (main pin first), so close pins don't print over each other
     const rOf = (e) => { const r = e.getBoundingClientRect(); return { x0: r.left - 10, x1: r.right + 10, y0: r.top - 10, y1: r.bottom + 10 }; };
-    const obst = lv > .3 ? [rOf(cardsEls[Math.min(cardsEls.length - 1, Math.max(0, on))]), rOf(lensRail), { x0: 0, x1: W, y0: 0, y1: 88 }] : [];
-    const CS = W < 760 ? 46 : 62, BIG = W < 760 ? 200 : 240, cards = [];
+    const obst = lv > .3 ? [rOf(cardsEls[Math.min(cardsEls.length - 1, Math.max(0, on))]), rOf(lensRail), rOf(roamGo), { x0: 0, x1: W, y0: 0, y1: 88 }] : [];
+    const small = W < 760 || (tall && W <= 1100), CS = small ? 46 : 62, BIG = small ? 200 : 240, cards = []; // phones and portrait tablets share the stacked layout
     const clash = (b) => b.x0 < 8 || b.x1 > W - 8 || b.y0 < 8 || b.y1 > H - 8 || [...cards, ...obst].some(t => b.x0 < t.x1 && b.x1 > t.x0 && b.y0 < t.y1 && b.y1 > t.y0);
     roamGo.classList.toggle('on', lv > .5 && P < .01 && !roam.on);
     lpins.forEach(({ el, p, i, th }) => { let w = (1 - smooth(.25, .7, Math.abs(lf - i))) * lv; if (roam.k > .01) w = w * (1 - roam.k) + roam.k * (roam.off.has(i) ? 0 : 1); const q = w < .01 ? null : toScreen(p); if (th) el.classList.toggle('hot', th.hot);
@@ -3317,7 +3344,7 @@ async function initIntro() {
             if (!pl) { const ex = 46, ey = -52; pl = { ex, ey, sx: 1, sy: -1, b: { x0: q.x + ex, x1: q.x + ex + CS, y0: q.y + ey - CS, y1: q.y + ey } }; }
           } else pl.b = { x0: q.x + pl.ex - (pl.sx < 0 ? CS : 0), x1: q.x + pl.ex + (pl.sx > 0 ? CS : 0), y0: q.y + pl.ey - (pl.sy < 0 ? CS : 0), y1: q.y + pl.ey + (pl.sy > 0 ? CS : 0) };
           if (w > .5) cards.push(pl.b);
-          if (th.hot && W < 760) { // phones: the open card sits centred over the map, clear of the lens card
+          if (th.hot && small) { // phones and portrait tablets: the open card sits centred over the map, clear of the lens card
             Object.assign(th.fig.style, { left: `${((W - BIG) / 2 - q.x).toFixed(1)}px`, top: `${(96 - q.y).toFixed(1)}px`, transformOrigin: '50% 50%' }); th.moved = 1;
           } else if (th.moved || !th.pl || th.pl.ex !== pl.ex || th.pl.ey !== pl.ey) { th.moved = 0; // lead and frame: anchored at the corner the lead reaches, so the frame grows away from the pin
             th.lead.style.width = `${Math.hypot(pl.ex, pl.ey).toFixed(1)}px`; th.lead.style.transform = `rotate(${(Math.atan2(pl.ey, pl.ex) * 180 / Math.PI).toFixed(1)}deg)`;
