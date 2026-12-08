@@ -2918,12 +2918,13 @@ async function initIntro() {
   const clips = reel.clips || [], card = $('reel'), vids = [...card.querySelectorAll('video')], pipsEl = card.querySelector('.reel-pips');
   const line = $('shotLine'), path = line.querySelector('.sl'), dot = line.querySelector('.sd'), ring = line.querySelector('.sd-ring');
   const HOLD = 6500; let ci = -1, front = 0, timer = 0, shot = null;
+  const phoneReel = matchMedia('(max-width:760px),(max-height:500px)').matches; // phones get the 540p cuts in hero/m/ (~40% of the 720p size)
   clips.forEach((c, i) => { c.p = c.lat < N && c.lat > S && c.lon > Wl && c.lon < El ? at3(c.lat, c.lon, .4) : null; /* off this map (Pokhara): film only, no line */ const pip = document.createElement('i'); pip.innerHTML = '<b></b>'; pip.onclick = () => show(i); pipsEl.appendChild(pip); });
   function show(i) {
     if (!clips.length) { card.style.display = 'none'; return; }
     ci = (i + clips.length) % clips.length; const c = clips[ci];
     const hold = c.dur ? Math.max(3000, Math.min(20000, c.dur * 1000 - 150)) : HOLD; // each film plays for its own length (dur, from the grading tool)
-    const v = vids[1 - front]; v.src = c.src; v.currentTime = 0;
+    const v = vids[1 - front]; v.src = phoneReel ? c.src.replace('/hero/', '/hero/m/') : c.src; v.currentTime = 0;
     const swap = () => { // caption, film and line change together, once the new film is actually playing
       if (clips[ci] !== c) return;
       vids[front].classList.remove('on'); v.classList.add('on'); front = 1 - front;
