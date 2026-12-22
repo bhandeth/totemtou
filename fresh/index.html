@@ -760,6 +760,132 @@ html.booting,html.booting body{overflow:hidden}
   .roam-lenses{top:66px;transform:none;gap:6px}.roam-lenses button{width:38px;height:38px}
   .roam-hud{bottom:14px}.roam-title{gap:10px}.roam-title h3{font-size:34px}.compass{width:48px;height:48px}.roam-keys{margin-top:8px}
 }
+
+/* ================= phones: films and swipe rails instead of the 3D map (initPhone). Sections drop the 80% zoom here, so sizes are real px ================= */
+.ph-hero,.ph-way{display:none}
+.phone{scroll-behavior:smooth;--gutter:20px}
+.phone #intro,.phone #clouds{display:none!important}
+.phone .ph-hero,.phone .ph-way{display:block}
+.phone body > section,.phone body > footer{zoom:1}
+.phone .kicker{font-size:10.5px;letter-spacing:.22em;gap:12px;margin-bottom:18px}
+.phone .h2{font-size:clamp(38px,11vw,46px);line-height:1}
+.phone .lede{font-size:16px;line-height:1.55}
+/* the hero: the film runs edge to edge under the nav and fades into the headline */
+.phone .ph-hero{position:relative;height:100vh;height:100svh;min-height:540px;display:flex;flex-direction:column;padding:0;overflow:hidden;background:var(--ink)}
+.ph-film{position:relative;flex:1 1 auto;min-height:42%;overflow:hidden;background:#0d0d0d;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:pointer}
+.ph-film video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .9s ease}
+.ph-film video.on{opacity:1}
+.ph-film::before,.ph-film::after{content:"";position:absolute;left:0;right:0;z-index:1;pointer-events:none}
+.ph-film::before{top:0;height:calc(var(--navh,68px) + 96px);background:linear-gradient(rgba(8,8,8,.78),rgba(8,8,8,.42) 62%,rgba(8,8,8,0))}
+.ph-film::after{bottom:0;height:58%;background:linear-gradient(rgba(8,8,8,0),rgba(8,8,8,.5) 50%,var(--ink))}
+.ph-pips{position:absolute;z-index:2;left:var(--gutter);right:var(--gutter);top:calc(var(--navh,68px) + 4px);display:flex;gap:3px}
+.ph-pips i{flex:1;height:2px;border-radius:1px;background:rgba(236,235,230,.22);overflow:hidden}
+.ph-pips i b{display:block;height:100%;width:0;background:var(--paper)}
+.ph-pips i.done b{width:100%}
+.ph-pips i.on b{animation:fill linear forwards}
+/* the film's byline sits up with the progress bars, story-style, so nothing stands between the film and the headline */
+.ph-cap{position:absolute;z-index:2;left:var(--gutter);right:var(--gutter);top:calc(var(--navh,68px) + 16px);display:flex;gap:9px;align-items:center;pointer-events:none;text-shadow:0 1px 10px rgba(0,0,0,.55);transition:opacity .3s ease}
+.ph-cap.out{opacity:0}
+.ph-cap > i{width:7px;height:7px;border-radius:50%;background:var(--c,var(--f-yellow));box-shadow:0 0 0 3px rgba(8,8,8,.25)}
+.ph-sub{font:400 10px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:rgba(236,235,230,.88)}
+.ph-copy{position:relative;z-index:2;padding:4px var(--gutter) calc(20px + env(safe-area-inset-bottom))}
+.ph-copy h1{font-family:var(--display);font-weight:400;font-size:clamp(38px,11.6vw,56px);line-height:.96}
+.ph-copy > p{margin-top:12px;font-size:15px;line-height:1.5;color:var(--g7);font-weight:300}
+.ph-ways,.ph-lbar{display:flex;gap:6px}
+.ph-ways{margin-top:16px;flex-wrap:wrap}
+.ph-ways a,.ph-lbar a{display:inline-flex;align-items:center;justify-content:center;gap:7px;height:32px;padding:0 11px;border:1px solid var(--g4);border-radius:16px;font:400 10px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--g7);white-space:nowrap;transition:border-color .3s,color .3s,background .3s}
+.ph-ways a i,.ph-lbar a i{width:6px;height:6px;border-radius:50%;background:var(--c)}
+.ph-cta{margin-top:18px}
+.ph-cta .btn{display:flex;height:50px;font-size:13px}.ph-cta .btn > span:first-child{flex:1;justify-content:center}.ph-cta .btn .cell{width:50px}
+/* the way we see: a chapter per lens, each with a swipe rail of its moments */
+.phone .ph-way{padding:76px 0 8px;border-top:1px solid var(--g3)}
+.ph-head{padding:0 var(--gutter)}
+.ph-head .lede{margin-top:16px}
+.ph-lbar{position:sticky;top:calc(var(--navh,68px) - 1px);z-index:20;margin-top:30px;padding:10px var(--gutter);background:rgba(8,8,8,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--g3);overflow-x:auto;scrollbar-width:none}
+.ph-lbar::-webkit-scrollbar{display:none}
+.ph-lbar a{flex:1 0 auto}
+.ph-lbar a.on{border-color:var(--c);color:var(--paper);background:rgba(236,235,230,.06)}
+.ph-lens{padding-top:34px;scroll-margin-top:calc(var(--navh,68px) + 52px)}
+.ph-lens + .ph-lens{padding-top:58px}
+.ph-cover{position:relative;margin:0;aspect-ratio:5/4;overflow:hidden;background:#111}
+.ph-cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ph-cover::after{content:"";position:absolute;inset:auto 0 0;height:70%;background:linear-gradient(rgba(8,8,8,0),rgba(8,8,8,.55) 55%,var(--ink));pointer-events:none}
+.ph-cover figcaption{position:absolute;z-index:1;left:var(--gutter);right:var(--gutter);bottom:0}
+.ph-k{display:flex;align-items:center;gap:10px;font:400 10px/1 var(--mono);letter-spacing:.22em;text-transform:uppercase;color:var(--paper)}
+.ph-k b{display:inline-grid;place-items:center;min-width:26px;height:22px;padding:0 5px;border-radius:2px;background:var(--c);color:var(--ink);font:500 11px/1 var(--mono);letter-spacing:.06em}
+.ph-cover h3{margin-top:10px;font-family:var(--display);font-weight:400;font-size:clamp(32px,9.4vw,42px);line-height:1}
+.ph-lt{padding:14px var(--gutter) 0}
+.ph-lt p{font-size:15px;line-height:1.55;color:var(--g7);font-weight:300}
+.ph-meta{display:flex;justify-content:space-between;gap:12px;margin-top:14px;padding-top:11px;border-top:1px solid var(--g3);font:400 10px/1.3 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--g6)}
+.ph-rail,.phone .promises,.phone .jgrid{display:flex;gap:12px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding:0 var(--gutter);padding:0 var(--gutter);scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.ph-rail::-webkit-scrollbar,.phone .promises::-webkit-scrollbar,.phone .jgrid::-webkit-scrollbar{display:none}
+.ph-rail::after,.phone .promises::after,.phone .jgrid::after{content:"";flex:0 0 calc(var(--gutter) - 12px)} /* end space: a scroller's right padding is dropped */
+.ph-rail{margin-top:22px}
+.ph-m{flex:0 0 min(74vw,330px);margin:0;scroll-snap-align:start}
+.ph-mm{position:relative;aspect-ratio:4/5;overflow:hidden;border-radius:4px;background:#121212;transition:opacity .45s}
+.ph-m:not(.on) .ph-mm{opacity:.5}
+.ph-mm img,.ph-mm video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ph-mm video{opacity:0;transition:opacity .5s}
+.ph-m.live video{opacity:1}
+.ph-i{position:absolute;left:10px;top:10px;z-index:1;padding:5px 6px;border-radius:2px;background:rgba(8,8,8,.55);font:400 10px/1 var(--mono);letter-spacing:.14em;color:var(--paper)}
+.ph-m figcaption{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding-top:12px}
+.ph-m figcaption b{display:block;font-weight:500;font-size:15px;line-height:1.3}
+.ph-m figcaption span{display:inline-flex;align-items:center;gap:6px;margin-top:6px;font:400 10px/1 var(--mono);letter-spacing:.14em;color:var(--g6)}
+.ph-m figcaption span i{width:6px;height:6px;border-radius:50%;background:var(--c)}
+.ph-add{flex:none;display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 12px;border:1px solid var(--g5);border-radius:17px;font:600 10px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--paper);transition:background .25s,border-color .25s,color .25s}
+.ph-add i{font-style:normal;font-size:14px;line-height:1;color:var(--c)}
+.ph-m.added .ph-add{background:var(--c);border-color:var(--c);color:var(--ink)}
+.ph-m.added .ph-add i{color:var(--ink)}
+.ph-foot{display:flex;align-items:center;gap:14px;padding:16px var(--gutter) 0;font:400 10px/1 var(--mono);letter-spacing:.14em;color:var(--g6)}
+.ph-count b{color:var(--paper);font-weight:500}
+.ph-prog{position:relative;flex:1;height:2px;background:var(--g3);overflow:hidden}
+.ph-prog i{position:absolute;inset:0 auto 0 0;width:0;background:var(--c);transition:width .35s cubic-bezier(.2,.7,.2,1)}
+.ph-hint{text-transform:uppercase;transition:opacity .4s}
+.ph-hint i{font-style:normal;display:inline-block;animation:nudge 1.6s ease-in-out infinite}
+.ph-lens.swiped .ph-hint{opacity:0}
+@keyframes nudge{0%,100%{transform:none}50%{transform:translateX(4px)}}
+/* hosts, journeys, plan and the footer, retuned for a phone; the four promises and the two journeys swipe */
+.phone .hosts,.phone .next{padding:80px var(--gutter)}
+.phone .manifesto-grid{grid-template-columns:1fr;gap:16px}
+.phone .host-grid{grid-template-columns:1fr;margin-top:36px}
+.phone .host{min-height:0;padding:22px 20px 24px}
+.phone .host h3{font-size:30px;margin:14px 0 10px}
+.phone .host p{font-size:15px;line-height:1.55}
+.phone .promises{margin:36px calc(-1 * var(--gutter)) 0;gap:10px}
+.phone .promises div{flex:0 0 64vw;scroll-snap-align:start;gap:10px;padding:18px 16px 20px;border:1px solid var(--g3);border-top:3px solid var(--fc);background:#0c0c0c}
+.phone .promises div:nth-child(1){--fc:var(--f-blue)}.phone .promises div:nth-child(2){--fc:var(--f-red)}.phone .promises div:nth-child(3){--fc:var(--f-green)}.phone .promises div:nth-child(4){--fc:var(--f-yellow)}
+.phone .promises b{font-size:11px}
+.phone .promises span{font-size:15px;line-height:1.5;color:var(--g7)}
+.phone .trail-head{display:block}
+.phone .next .lede{margin-top:16px}
+.phone .jgrid{margin:32px calc(-1 * var(--gutter)) 0}
+.phone .jgrid .jc{flex:0 0 min(84vw,380px);scroll-snap-align:start;grid-template-columns:1fr;gap:14px;margin:0;padding:12px 12px 16px}
+.phone .jc .thumb{aspect-ratio:4/3}
+.phone .jc h3{font-size:30px;margin:4px 0 8px}
+.phone .jc p{font-size:15px;line-height:1.5}
+.phone .jc .meta{font-size:11px;margin-top:12px}
+.phone .jc .acts{margin-top:16px}
+.phone .jc .acts a{display:inline-block;padding:6px 0 4px;font-size:11.5px}
+.phone .cta{padding:124px var(--gutter) 88px}
+.phone .cta .h2{font-size:clamp(40px,11.6vw,50px)}
+.phone .cta .lede{margin:18px auto 28px}
+.phone .cta-flags{top:30px;height:64px}
+.phone .cta .btn{height:50px;font-size:13px}.phone .cta .btn .cell{width:50px}
+.phone footer{flex-direction:column;gap:16px;padding:30px var(--gutter) calc(34px + env(safe-area-inset-bottom));font-size:10px;line-height:1.6}
+.phone footer .links{gap:18px}
+/* a phone held sideways: the film fills the screen, the copy sits over its left side */
+@media (orientation:landscape){
+  .phone .ph-hero{min-height:0}
+  .phone .ph-film{position:absolute;inset:0}
+  .phone .ph-film::after{top:0;height:auto;background:linear-gradient(90deg,rgba(8,8,8,.9),rgba(8,8,8,.35) 55%,rgba(8,8,8,.05)),linear-gradient(rgba(8,8,8,0) 60%,rgba(8,8,8,.6))}
+  .phone .ph-copy{position:absolute;left:0;bottom:0;max-width:min(58%,520px);padding-bottom:16px}
+  .phone .ph-copy h1{font-size:34px}.phone .ph-copy > p{display:none}
+  .phone .ph-ways{margin-top:12px}.phone .ph-cta{margin-top:12px}.phone .ph-cta .btn{display:inline-flex;height:44px}.phone .ph-cta .btn .cell{width:44px}
+  .phone .ph-cover{aspect-ratio:auto;height:62vh}
+  .phone .ph-m{flex-basis:min(40vw,340px)}.phone .ph-mm{aspect-ratio:4/3}
+  .phone .promises div{flex-basis:min(42vw,320px)}
+  .phone .jgrid .jc{flex-basis:min(56vw,420px)}
+}
 </style>
 </head>
 <body>
@@ -782,6 +908,10 @@ html.booting,html.booting body{overflow:hidden}
 (function () { // the loader runs before everything else; the page reports progress with window.__boot(p)
   var root = document.documentElement, boot = document.getElementById('boot'), lvl = document.getElementById('bootLevel'), pc = document.getElementById('bootPc');
   root.classList.add('booting');
+  // phones (and phones held sideways) get their own layout: films and swipe rails instead of the 3D map (initPhone)
+  if (/[?&]phone\b/.test(location.search) || matchMedia('(max-width:760px), (max-height:500px) and (pointer:coarse)').matches) { root.classList.add('phone'); // ?phone: preview it on a laptop
+    var j = function (u, o, d) { return fetch(u, o).then(function (r) { return r.json(); }).catch(function () { return d; }); }; // start the phone's data now, not after the 3D library loads
+    window.__phData = Promise.all([j('assets/hero-reel.json', { cache: 'no-cache' }, { clips: [] }), j('assets/mustang/pins/pins.json?v=pokhara1', {}, {})]); }
   var target = .06, shown = 0, t0 = performance.now(), last = t0, fin = false, MIN = 1600;
   var TOP = 52, BOT = 210; // the liquid's surface: empty (below the letters) → full (above them)
   window.__boot = function (p) { target = Math.max(target, Math.min(1, p)); };
@@ -1278,6 +1408,7 @@ const SETBATHER = new URLSearchParams(location.search).has('setbather'); // ?set
 const SETEND = new URLSearchParams(location.search).has('setend'); // ?setend: frame the finale view at the end of the walk
 const STAGE = false; // sections 2–4 (trip map + walk, What it takes, the trail day by day). Off: the intro's last lens scrolls straight on to Your hosts
 if (!STAGE) document.documentElement.classList.add('no-stage');
+const PHONE = document.documentElement.classList.contains('phone'); // set by the loader script: films and swipe rails, no 3D map (initPhone)
 const HAS_INTRO = !!document.getElementById('intro') && !PLACE && !SETHOME && !SETEND;
 if (HAS_INTRO) document.documentElement.classList.add('has-intro');
 // with the intro above, the stage is already pinned under the intro's last screen while it dissolves; its own timeline starts LEAD px later
@@ -2711,6 +2842,7 @@ async function renderCards() {
         <div class="acts"><a href="${t.card.href}">${t.card.cta} →</a></div>
       </div>
     </article>`).join('');
+  if (PHONE) await new Promise(r => { const o = new IntersectionObserver(([e]) => { if (e.isIntersecting) { o.disconnect(); r(); } }, { rootMargin: '1200px 0px' }); o.observe(wrap); }); // phones: the terrain files wait until the journeys are near, so the films load first
   for (const t of JOURNEYS) {
     const raw = t.routeFromDem ? await fetch(t.dem).then(r => r.json()) : null;
     const dem = await loadDEM(t.dem);
@@ -2853,6 +2985,105 @@ async function initPlacer() {
 }
 
 
+/* =================================================================== the four lenses and the trip
+   Shared by the 3D intro (tablets and desktops) and the phone layout (initPhone). */
+// the way we see: four lenses, one scroll each. Behind the cards the whole of Lower Mustang stays in view (Tatopani to Muktinath);
+// each lens lights every place along the valley where we have lived it. Points and pictures come from the Nov 2026 recce:
+// GPS from the phones (glasses clips placed by the nearest phone shot in time); report in editor supreme/reports/mustang.
+// pins: [name, lat, lon, altitude]; the first one is the lens's lead place (bigger pin, named on the card).
+const LENSES = [
+  { n: 'I', k: 'Body', c: 'var(--f-red)', title: 'The lens of <br>the body', media: 'assets/mustang/lens-body.webp',
+    body: 'Breathwork and pacing at altitude, so the climb is something you feel rather than fight. Dal bhat by the river, a drum circle in Jomsom, and a fire on the ridge at 3,900 m as the wall turns gold.',
+    pins: [['Ridge bonfire, Marpha', 28.7600, 83.6664, 3902], ['Dal bhat by the river', 28.4985, 83.6545, 1245], ['Drum circle, Jomsom', 28.7829, 83.7249, 2735],
+      ['Tea-house lunch', 28.8281, 83.8563, 3574], ['Moonlit campfire', 28.8309, 83.8312, 3392], ['Up to 4,360 m', 28.8481, 83.8693, 4361],
+      ['Glow-stick garden party', 28.2214, 83.9528, 790], ['DJ set under red lights', 28.3005, 83.8847, 1496], ['Moka pot coffee, Pokhara', 28.2235, 83.9515, 806]] },
+  { n: 'II', k: 'Camera', c: 'var(--f-blue)', title: 'The lens of <br>the camera', media: 'assets/mustang/lens-camera.webp',
+    body: 'Photography and film editions. Dhaulagiri on one side of the river, Annapurna on the other, with hosts who know where the light lands and when: cliff roads, moonlit peaks and clouds that catch fire at sunset.',
+    pins: [['Fire cloud, Marpha ridge', 28.7600, 83.6664, 3906], ['Cliff road', 28.5750, 83.6430, 1904], ['Dhaulagiri, Kalopani', 28.6492, 83.5928, 2510],
+      ['Nilgiri by moonlight', 28.7825, 83.7238, 2744], ['Thini watchtower', 28.7729, 83.7509, 3722], ['Desert dust trails', 28.8422, 83.7926, 3043],
+      ['Golden hour, 4,360 m', 28.8481, 83.8693, 4361], ['Moonlit dirt bike', 28.8309, 83.8313, 3390],
+      ['Machhapuchhre by moonlight', 28.3012, 83.8848, 1490], ['Moonlit tents and fire', 28.3005, 83.8848, 1493], ['Sunset from the hill camp', 28.3006, 83.8847, 1488], ['A boat on Phewa', 28.2208, 83.9558, 799]] },
+  { n: 'III', k: 'Land', c: 'var(--f-green)', title: 'The lens of <br>the land', media: 'assets/mustang/lens-land.webp',
+    body: 'Flora, fauna and geology. Waterfalls down the gorge walls, fossil shaligram stones in the riverbed, the green fields of Kagbeni at the edge of the desert, and Thakali houses that have traded on this trail for centuries.',
+    pins: [['Kagbeni', 28.8397, 83.7878, 2963], ['Gorge waterfalls', 28.5731, 83.6429, 1824], ['Apple brandy, Tukuche', 28.7172, 83.6625, 2601],
+      ['Thakali house, Jomsom', 28.7829, 83.7250, 2733], ['Jomsom from above', 28.7676, 83.7271, 2919], ['Shaligram riverbed', 28.8043, 83.7657, 2801],
+      ['Desert plateau', 28.8421, 83.7935, 3047], ['Kushma suspension bridge', 28.2232, 83.6747, 884], ['Phewa lake at night', 28.2216, 83.9528, 783], ['Cows at the homestay', 28.3007, 83.8848, 1490]] },
+  { n: 'IV', k: 'Sacred', c: 'var(--f-yellow)', title: 'The lens of <br>the sacred', media: 'assets/mustang/lens-sacred.webp',
+    body: 'Monasteries, yajna and old ritual: the chortens and 108 spouts of Muktinath, prayer flags over every pass, and rare limited editions with Palga Rinpoche.',
+    pins: [['Muktinath', 28.8281, 83.8564, 3575], ['Kutsab Ternga Monastery', 28.7633, 83.7111, 2888], ['Thini prayer flags', 28.7730, 83.7509, 3728],
+      ['Flags under Nilgiri', 28.7825, 83.7238, 2744], ['Ranipauwa chortens', 28.8277, 83.8556, 3556]] },
+];
+LENSES.forEach((L) => { const h = L.pins.map(q => q[3]); L.at = L.pins[0].slice(1, 3); L.place = `${L.pins.length} places, Pokhara to Mustang`; L.alt = `${Math.min(...h).toLocaleString('en-US')}–${Math.max(...h).toLocaleString('en-US')} m`; });
+const LICO = { // one glyph per lens: the map's free-roam markers and the collapsed lens buttons
+  Body: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3c.6 3.2 4.6 5 4.6 9.6A4.6 4.6 0 0 1 7.4 12.6c0-2 .9-3.3 1.9-4.3.2 1.8 1.1 2.8 2.1 3.1C10.8 8.6 11 5.6 12 3z"/><path d="M6 20h12"/></svg>',
+  Camera: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 8h3.2L9 5.5h6L16.8 8H20v11H4z"/><circle cx="12" cy="13.2" r="3.4"/></svg>',
+  Land: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M2.5 19.5 9 8.5l4.2 6.6 2.6-3.6 5.7 8z"/><path d="m7.4 11.2 1.6 1.2 1.3-1"/></svg>',
+  Sacred: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 2.5v3.5"/><path d="M9.6 6h4.8"/><path d="M8 9.6C8 7.8 9.8 6.8 12 6.8s4 1 4 2.8"/><path d="M6.5 9.6h11l-1.3 3.6H7.8z"/><path d="M5 13.2h14V20H5z"/><path d="M10.5 20v-3.2h3V20"/></svg>',
+};
+// the trip list: places added from the pin cards, kept in this browser (tt-trip)
+const tripGet = () => { try { return JSON.parse(localStorage.getItem('tt-trip') || '[]'); } catch { return []; } };
+const tripSet = (a) => { try { localStorage.setItem('tt-trip', JSON.stringify(a)); } catch {} dispatchEvent(new CustomEvent('tt-trip', { detail: a })); };
+const lpins = []; // the 3D map's pins and their picture cards (none on phones)
+function missionGate(name, img) { // shown once per browser (tt-trip-intro): the moment can't be repeated; the intention behind it becomes a group mission
+  try { if (localStorage.getItem('tt-trip-intro')) return Promise.resolve(true); } catch { return Promise.resolve(true); }
+  const root = document.documentElement, sc = $('missionScrim');
+  $('missionImg').src = img; $('missionName').textContent = name;
+  root.classList.add('mission-open'); sc.setAttribute('aria-hidden', 'false'); lpins.forEach(q => q.th?.hot && q.th.close());
+  setTimeout(() => $('missionOk').focus({ preventScroll: true }), 50);
+  return new Promise((res) => {
+    const done = (ok) => { root.classList.remove('mission-open'); sc.setAttribute('aria-hidden', 'true'); sc.removeEventListener('click', out); removeEventListener('keydown', key, true);
+      $('missionOk').onclick = $('missionNo').onclick = null; if (ok) { try { localStorage.setItem('tt-trip-intro', '1'); } catch {} } res(ok); };
+    const out = (e) => { if (e.target === sc) done(false); }, key = (e) => { if (e.key === 'Escape') { e.stopImmediatePropagation(); done(false); } };
+    $('missionOk').onclick = () => done(true); $('missionNo').onclick = () => done(false);
+    sc.addEventListener('click', out); addEventListener('keydown', key, true);
+  });
+}
+function tripTray(PINM) { // nav count, the side tray (route order, lens, altitude), a toast on add, and a WhatsApp hand-off
+  const INFO = {}; LENSES.forEach(L => L.pins.forEach(([nm, la, lo, al]) => { if (PINM[nm] && !INFO[nm]) INFO[nm] = { lens: L.k, c: L.c, lat: la, alt: al, img: PINM[nm].img }; }));
+  const esc = (t) => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+  const root = document.documentElement, tray = $('tray'), btn = $('tripBtn'), note = $('trayNote'), send = $('traySend'), toast = $('tripToast');
+  try { note.value = localStorage.getItem('tt-trip-note') || ''; } catch {}
+  const list = () => tripGet().filter(n => INFO[n]).sort((a, b) => INFO[a].lat - INFO[b].lat); // route order: Pokhara north to Mustang
+  const openTray = (v) => { root.classList.toggle('tray-open', v); tray.setAttribute('aria-hidden', !v); btn.setAttribute('aria-expanded', v); if (v) { toast.classList.remove('on'); lpins.forEach(q => q.th?.hot && q.th.close()); $('trayX').focus({ preventScroll: true }); } };
+  // every WhatsApp hand-off carries the trip: the moments picked (the intentions to build missions around), in route order, and the note
+  const link = (items, lead) => { const lines = items.map((n, i) => `${i + 1}. ${n} (${INFO[n].lens}${INFO[n].alt ? ', ' + INFO[n].alt.toLocaleString('en-US') + ' m' : ''})`);
+    const head = lead ? `Hi Totemtou! ${lead}` : `Hi Totemtou! I'm planning an expedition.`;
+    return 'https://wa.me/918851831103?text=' + encodeURIComponent(`${head}\n\nThe moments I picked on your map, the intentions I'd like our missions built around:\n${lines.join('\n')}${note.value.trim() ? '\n\nA note from me: ' + note.value.trim() : ''}`); };
+  let last = -1;
+  const paint = () => {
+    const items = list(), n = items.length;
+    $('tripCount').textContent = n; btn.classList.toggle('has', n > 0); tray.classList.toggle('empty', !n);
+    if (last >= 0 && n > last) { btn.classList.remove('bump'); btn.offsetWidth; btn.classList.add('bump'); } last = n;
+    $('trayEmpty').style.display = n ? 'none' : '';
+    $('trayList').innerHTML = items.map(nm => { const d = INFO[nm]; return `<li style="--c:${d.c}"><img src="${d.img}" alt="" loading="lazy"><div><div class="nm">${esc(nm)}</div><div class="mt"><i></i>${d.lens}${d.alt ? ' · ' + d.alt.toLocaleString('en-US') + ' m' : ''}</div></div><button type="button" data-n="${esc(nm)}" aria-label="Remove ${esc(nm)}">×</button></li>`; }).join('');
+    const alts = items.map(x => INFO[x].alt).filter(Boolean), by = {}; items.forEach(x => by[INFO[x].lens] = (by[INFO[x].lens] || 0) + 1);
+    $('traySum').innerHTML = LENSES.filter(L => by[L.k]).map(L => `<span style="--c:${L.c}"><i></i>${L.k} <b>${by[L.k]}</b></span>`).join('') + (alts.length ? `<span>Up to <b>${Math.max(...alts).toLocaleString('en-US')} m</b></span>` : '');
+    send.href = link(items);
+  };
+  let tt = 0;
+  const pop = (nm) => { const d = INFO[nm]; toast.innerHTML = `<img src="${d.img}" alt=""><span>Added <b>${esc(nm)}</b></span><button type="button">View trip</button>`; toast.querySelector('button').onclick = () => { toast.classList.remove('on'); openTray(true); };
+    toast.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => toast.classList.remove('on'), 3200); };
+  let prev = new Set(tripGet());
+  addEventListener('tt-trip', () => { const now = tripGet(), added = now.find(x => !prev.has(x)); prev = new Set(now); paint(); if (added && INFO[added] && !root.classList.contains('tray-open')) pop(added); });
+  addEventListener('storage', (e) => { if (e.key === 'tt-trip') { prev = new Set(tripGet()); paint(); } }); // another tab
+  btn.addEventListener('click', () => openTray(!root.classList.contains('tray-open')));
+  $('trayX').addEventListener('click', () => openTray(false)); $('trayScrim').addEventListener('click', () => openTray(false));
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && root.classList.contains('tray-open')) { e.stopImmediatePropagation(); openTray(false); } }, true);
+  $('trayList').addEventListener('click', (e) => { const b = e.target.closest('button[data-n]'); if (!b) return; tripSet(tripGet().filter(x => x !== b.dataset.n)); });
+  $('trayClear').addEventListener('click', () => { tripSet([]); });
+  // with a trip underway, the other ways to reach us send it too: WhatsApp links, Plan a journey, and each journey's Request itinerary
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest?.('a'); if (!a || e.defaultPrevented || a.id === 'traySend') return;
+    const items = list(); if (!items.length) return;
+    const jc = a.closest('.jc'), isWa = /wa\.me\/918851831103/.test(a.href), isPlan = a.matches('.nav .btn, .nav-r .btn');
+    if (!isWa && !isPlan && !(jc && a.closest('.acts'))) return;
+    const lead = jc ? `Could you send me the itinerary for ${jc.querySelector('h3')?.textContent || 'this journey'}?` : '';
+    e.preventDefault(); window.open(link(items, lead), '_blank', 'noopener');
+  }, true);
+  note.addEventListener('input', () => { try { localStorage.setItem('tt-trip-note', note.value); } catch {} send.href = link(list()); });
+  paint();
+}
+
 /* =================================================================== intro: the brand over Nepal, and where our films were shot
    Map: assets/mustang-dem.json (AWS Terrain Tiles, zoom 12, ~150 m grid): Lower Mustang and the Annapurnas, low-poly like the trek maps,
    with a valley-floor trail traced Tatopani → Jhong (route).
@@ -2941,33 +3172,6 @@ async function initIntro() {
 
   const valley = at3(28.66, 83.72), look = new THREE.Vector3(...VIEW.target), home = new THREE.Vector3(...VIEW.pos), lean = new THREE.Vector3();
 
-  // the way we see: four lenses, one scroll each. Behind the cards the whole of Lower Mustang stays in view (Tatopani to Muktinath);
-  // each lens lights every place along the valley where we have lived it. Points and pictures come from the Nov 2026 recce:
-  // GPS from the phones (glasses clips placed by the nearest phone shot in time); report in editor supreme/reports/mustang.
-  // pins: [name, lat, lon, altitude]; the first one is the lens's lead place (bigger pin, named on the card).
-  const LENSES = [
-    { n: 'I', k: 'Body', c: 'var(--f-red)', title: 'The lens of <br>the body', media: 'assets/mustang/lens-body.webp',
-      body: 'Breathwork and pacing at altitude, so the climb is something you feel rather than fight. Dal bhat by the river, a drum circle in Jomsom, and a fire on the ridge at 3,900 m as the wall turns gold.',
-      pins: [['Ridge bonfire, Marpha', 28.7600, 83.6664, 3902], ['Dal bhat by the river', 28.4985, 83.6545, 1245], ['Drum circle, Jomsom', 28.7829, 83.7249, 2735],
-        ['Tea-house lunch', 28.8281, 83.8563, 3574], ['Moonlit campfire', 28.8309, 83.8312, 3392], ['Up to 4,360 m', 28.8481, 83.8693, 4361],
-        ['Glow-stick garden party', 28.2214, 83.9528, 790], ['DJ set under red lights', 28.3005, 83.8847, 1496], ['Moka pot coffee, Pokhara', 28.2235, 83.9515, 806]] },
-    { n: 'II', k: 'Camera', c: 'var(--f-blue)', title: 'The lens of <br>the camera', media: 'assets/mustang/lens-camera.webp',
-      body: 'Photography and film editions. Dhaulagiri on one side of the river, Annapurna on the other, with hosts who know where the light lands and when: cliff roads, moonlit peaks and clouds that catch fire at sunset.',
-      pins: [['Fire cloud, Marpha ridge', 28.7600, 83.6664, 3906], ['Cliff road', 28.5750, 83.6430, 1904], ['Dhaulagiri, Kalopani', 28.6492, 83.5928, 2510],
-        ['Nilgiri by moonlight', 28.7825, 83.7238, 2744], ['Thini watchtower', 28.7729, 83.7509, 3722], ['Desert dust trails', 28.8422, 83.7926, 3043],
-        ['Golden hour, 4,360 m', 28.8481, 83.8693, 4361], ['Moonlit dirt bike', 28.8309, 83.8313, 3390],
-        ['Machhapuchhre by moonlight', 28.3012, 83.8848, 1490], ['Moonlit tents and fire', 28.3005, 83.8848, 1493], ['Sunset from the hill camp', 28.3006, 83.8847, 1488], ['A boat on Phewa', 28.2208, 83.9558, 799]] },
-    { n: 'III', k: 'Land', c: 'var(--f-green)', title: 'The lens of <br>the land', media: 'assets/mustang/lens-land.webp',
-      body: 'Flora, fauna and geology. Waterfalls down the gorge walls, fossil shaligram stones in the riverbed, the green fields of Kagbeni at the edge of the desert, and Thakali houses that have traded on this trail for centuries.',
-      pins: [['Kagbeni', 28.8397, 83.7878, 2963], ['Gorge waterfalls', 28.5731, 83.6429, 1824], ['Apple brandy, Tukuche', 28.7172, 83.6625, 2601],
-        ['Thakali house, Jomsom', 28.7829, 83.7250, 2733], ['Jomsom from above', 28.7676, 83.7271, 2919], ['Shaligram riverbed', 28.8043, 83.7657, 2801],
-        ['Desert plateau', 28.8421, 83.7935, 3047], ['Kushma suspension bridge', 28.2232, 83.6747, 884], ['Phewa lake at night', 28.2216, 83.9528, 783], ['Cows at the homestay', 28.3007, 83.8848, 1490]] },
-    { n: 'IV', k: 'Sacred', c: 'var(--f-yellow)', title: 'The lens of <br>the sacred', media: 'assets/mustang/lens-sacred.webp',
-      body: 'Monasteries, yajna and old ritual: the chortens and 108 spouts of Muktinath, prayer flags over every pass, and rare limited editions with Palga Rinpoche.',
-      pins: [['Muktinath', 28.8281, 83.8564, 3575], ['Kutsab Ternga Monastery', 28.7633, 83.7111, 2888], ['Thini prayer flags', 28.7730, 83.7509, 3728],
-        ['Flags under Nilgiri', 28.7825, 83.7238, 2744], ['Ranipauwa chortens', 28.8277, 83.8556, 3556]] },
-  ];
-  LENSES.forEach((L) => { const h = L.pins.map(q => q[3]); L.at = L.pins[0].slice(1, 3); L.place = `${L.pins.length} places, Pokhara to Mustang`; L.alt = `${Math.min(...h).toLocaleString('en-US')}–${Math.max(...h).toLocaleString('en-US')} m`; });
   // the trail: a faint full line, a bright line that grows lens to lens, and a walker at its head
   const route = dem.route || [], curve = new THREE.CatmullRomCurve3(route.map(([la, lo]) => at3(la, lo, 1.2))), TS = route.length * 2, RS = 6;
   const tg = new THREE.TubeGeometry(curve, TS, .4, RS, false);
@@ -2981,31 +3185,8 @@ async function initIntro() {
   const lensUI = $('lensUI'), lensCards = $('lensCards'), lensRail = $('lensRail'), lensPins = $('lensPins');
   lensCards.innerHTML = LENSES.map((L, i) => `<article class="lens-card" style="--c:${L.c}"><div class="lm">${L.media ? (/\.(webm|mp4)$/.test(L.media) ? `<video src="${L.media}" muted loop playsinline autoplay></video>` : `<img src="${L.media}" alt="">`) : `<span>1:1 photo or film · ${L.k}</span>`}</div><div class="lk">${i + 1}/${LENSES.length}</div><h2>${L.title}</h2><p>${L.body}</p><div class="lp">${L.place}<span>${L.alt}</span></div>${L.end ? `<div class="lend">${L.end}</div>` : ''}</article>`).join('');
   lensRail.innerHTML = LENSES.map((L, i) => `<button style="--c:${L.c}" data-i="${i}" aria-label="Lens of the ${L.k.toLowerCase()}"><span>${L.k}</span><i></i></button>`).join('');
-  const cardsEls = [...lensCards.children], railEls = [...lensRail.children], lpins = [];
-  const LICO = { // one glyph per lens: the map's free-roam markers and the collapsed lens buttons
-    Body: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3c.6 3.2 4.6 5 4.6 9.6A4.6 4.6 0 0 1 7.4 12.6c0-2 .9-3.3 1.9-4.3.2 1.8 1.1 2.8 2.1 3.1C10.8 8.6 11 5.6 12 3z"/><path d="M6 20h12"/></svg>',
-    Camera: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 8h3.2L9 5.5h6L16.8 8H20v11H4z"/><circle cx="12" cy="13.2" r="3.4"/></svg>',
-    Land: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M2.5 19.5 9 8.5l4.2 6.6 2.6-3.6 5.7 8z"/><path d="m7.4 11.2 1.6 1.2 1.3-1"/></svg>',
-    Sacred: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 2.5v3.5"/><path d="M9.6 6h4.8"/><path d="M8 9.6C8 7.8 9.8 6.8 12 6.8s4 1 4 2.8"/><path d="M6.5 9.6h11l-1.3 3.6H7.8z"/><path d="M5 13.2h14V20H5z"/><path d="M10.5 20v-3.2h3V20"/></svg>',
-  };
-  // the trip list: places added from the pin cards, kept in this browser (tt-trip)
-  const tripGet = () => { try { return JSON.parse(localStorage.getItem('tt-trip') || '[]'); } catch { return []; } };
-  const tripSet = (a) => { try { localStorage.setItem('tt-trip', JSON.stringify(a)); } catch {} dispatchEvent(new CustomEvent('tt-trip', { detail: a })); };
+  const cardsEls = [...lensCards.children], railEls = [...lensRail.children];
   const coarse = matchMedia('(hover: none)').matches;
-  function missionGate(name, img) { // shown once per browser (tt-trip-intro): the moment can't be repeated; the intention behind it becomes a group mission
-    try { if (localStorage.getItem('tt-trip-intro')) return Promise.resolve(true); } catch { return Promise.resolve(true); }
-    const root = document.documentElement, sc = $('missionScrim');
-    $('missionImg').src = img; $('missionName').textContent = name;
-    root.classList.add('mission-open'); sc.setAttribute('aria-hidden', 'false'); lpins.forEach(q => q.th?.hot && q.th.close());
-    setTimeout(() => $('missionOk').focus({ preventScroll: true }), 50);
-    return new Promise((res) => {
-      const done = (ok) => { root.classList.remove('mission-open'); sc.setAttribute('aria-hidden', 'true'); sc.removeEventListener('click', out); removeEventListener('keydown', key, true);
-        $('missionOk').onclick = $('missionNo').onclick = null; if (ok) { try { localStorage.setItem('tt-trip-intro', '1'); } catch {} } res(ok); };
-      const out = (e) => { if (e.target === sc) done(false); }, key = (e) => { if (e.key === 'Escape') { e.stopImmediatePropagation(); done(false); } };
-      $('missionOk').onclick = () => done(true); $('missionNo').onclick = () => done(false);
-      sc.addEventListener('click', out); addEventListener('keydown', key, true);
-    });
-  }
   function roamIcon(ic, th) { // free roam: the lens icon opens its card big; the card stays open while the pointer travels onto it
     if (coarse) ic.addEventListener('click', (e) => { e.stopPropagation(); const was = th.hot; lpins.forEach(q => q.th?.hot && q.th.close()); th.open(!was); });
     else {
@@ -3039,52 +3220,7 @@ async function initIntro() {
       const m = PINM[name], th = m ? pinCard(name, alt, m, L.c) : null; if (th) { el.classList.add('carded'); roamIcon(el.querySelector('.ico'), th); } lpins.push({ el, p, i, th }); };
     L.pins.forEach(([nm, la, lo, al], k) => add(nm, at3(la, lo, 1.2), k === 0, al));
   });
-  tripTray();
-  function tripTray() { // nav count, the side tray (route order, lens, altitude), a toast on add, and a WhatsApp hand-off
-    const INFO = {}; LENSES.forEach(L => L.pins.forEach(([nm, la, lo, al]) => { if (PINM[nm] && !INFO[nm]) INFO[nm] = { lens: L.k, c: L.c, lat: la, alt: al, img: PINM[nm].img }; }));
-    const esc = (t) => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
-    const root = document.documentElement, tray = $('tray'), btn = $('tripBtn'), note = $('trayNote'), send = $('traySend'), toast = $('tripToast');
-    try { note.value = localStorage.getItem('tt-trip-note') || ''; } catch {}
-    const list = () => tripGet().filter(n => INFO[n]).sort((a, b) => INFO[a].lat - INFO[b].lat); // route order: Pokhara north to Mustang
-    const openTray = (v) => { root.classList.toggle('tray-open', v); tray.setAttribute('aria-hidden', !v); btn.setAttribute('aria-expanded', v); if (v) { toast.classList.remove('on'); lpins.forEach(q => q.th?.hot && q.th.close()); $('trayX').focus({ preventScroll: true }); } };
-    // every WhatsApp hand-off carries the trip: the moments picked (the intentions to build missions around), in route order, and the note
-    const link = (items, lead) => { const lines = items.map((n, i) => `${i + 1}. ${n} (${INFO[n].lens}${INFO[n].alt ? ', ' + INFO[n].alt.toLocaleString('en-US') + ' m' : ''})`);
-      const head = lead ? `Hi Totemtou! ${lead}` : `Hi Totemtou! I'm planning an expedition.`;
-      return 'https://wa.me/918851831103?text=' + encodeURIComponent(`${head}\n\nThe moments I picked on your map, the intentions I'd like our missions built around:\n${lines.join('\n')}${note.value.trim() ? '\n\nA note from me: ' + note.value.trim() : ''}`); };
-    let last = -1;
-    const paint = () => {
-      const items = list(), n = items.length;
-      $('tripCount').textContent = n; btn.classList.toggle('has', n > 0); tray.classList.toggle('empty', !n);
-      if (last >= 0 && n > last) { btn.classList.remove('bump'); btn.offsetWidth; btn.classList.add('bump'); } last = n;
-      $('trayEmpty').style.display = n ? 'none' : '';
-      $('trayList').innerHTML = items.map(nm => { const d = INFO[nm]; return `<li style="--c:${d.c}"><img src="${d.img}" alt="" loading="lazy"><div><div class="nm">${esc(nm)}</div><div class="mt"><i></i>${d.lens}${d.alt ? ' · ' + d.alt.toLocaleString('en-US') + ' m' : ''}</div></div><button type="button" data-n="${esc(nm)}" aria-label="Remove ${esc(nm)}">×</button></li>`; }).join('');
-      const alts = items.map(x => INFO[x].alt).filter(Boolean), by = {}; items.forEach(x => by[INFO[x].lens] = (by[INFO[x].lens] || 0) + 1);
-      $('traySum').innerHTML = LENSES.filter(L => by[L.k]).map(L => `<span style="--c:${L.c}"><i></i>${L.k} <b>${by[L.k]}</b></span>`).join('') + (alts.length ? `<span>Up to <b>${Math.max(...alts).toLocaleString('en-US')} m</b></span>` : '');
-      send.href = link(items);
-    };
-    let tt = 0;
-    const pop = (nm) => { const d = INFO[nm]; toast.innerHTML = `<img src="${d.img}" alt=""><span>Added <b>${esc(nm)}</b></span><button type="button">View trip</button>`; toast.querySelector('button').onclick = () => { toast.classList.remove('on'); openTray(true); };
-      toast.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => toast.classList.remove('on'), 3200); };
-    let prev = new Set(tripGet());
-    addEventListener('tt-trip', () => { const now = tripGet(), added = now.find(x => !prev.has(x)); prev = new Set(now); paint(); if (added && INFO[added] && !root.classList.contains('tray-open')) pop(added); });
-    addEventListener('storage', (e) => { if (e.key === 'tt-trip') { prev = new Set(tripGet()); paint(); } }); // another tab
-    btn.addEventListener('click', () => openTray(!root.classList.contains('tray-open')));
-    $('trayX').addEventListener('click', () => openTray(false)); $('trayScrim').addEventListener('click', () => openTray(false));
-    addEventListener('keydown', (e) => { if (e.key === 'Escape' && root.classList.contains('tray-open')) { e.stopImmediatePropagation(); openTray(false); } }, true);
-    $('trayList').addEventListener('click', (e) => { const b = e.target.closest('button[data-n]'); if (!b) return; tripSet(tripGet().filter(x => x !== b.dataset.n)); });
-    $('trayClear').addEventListener('click', () => { tripSet([]); });
-    // with a trip underway, the other ways to reach us send it too: WhatsApp links, Plan a journey, and each journey's Request itinerary
-    document.addEventListener('click', (e) => {
-      const a = e.target.closest?.('a'); if (!a || e.defaultPrevented || a.id === 'traySend') return;
-      const items = list(); if (!items.length) return;
-      const jc = a.closest('.jc'), isWa = /wa\.me\/918851831103/.test(a.href), isPlan = a.matches('.nav .btn, .nav-r .btn');
-      if (!isWa && !isPlan && !(jc && a.closest('.acts'))) return;
-      const lead = jc ? `Could you send me the itinerary for ${jc.querySelector('h3')?.textContent || 'this journey'}?` : '';
-      e.preventDefault(); window.open(link(items, lead), '_blank', 'noopener');
-    }, true);
-    note.addEventListener('input', () => { try { localStorage.setItem('tt-trip-note', note.value); } catch {} send.href = link(list()); });
-    paint();
-  }
+  tripTray(PINM);
   // scroll: the camera flies into the Annapurna Sanctuary (ABC), then the scene breaks into splats over section 2
   const pin = $('introPin'), ui = host.querySelector('.intro-ui');
   const FOG0 = new THREE.Color(0x0b0b0b), FOG1 = new THREE.Color(0xa7a8a3);
@@ -3376,6 +3512,145 @@ async function initIntro() {
   $('toJourneys').addEventListener('click', (e) => { e.preventDefault(); STAGE ? goTo(introLen()) : $('journeys').scrollIntoView({ behavior: 'smooth' }); });
 }
 
+/* =================================================================== phones: no 3D map
+   The films play edge to edge as a story (tap or swipe for the next). The four lenses become chapters: a cover, its story,
+   and a swipe rail of the moments we lived (the same pins and pictures as the map's), each with Add to trip. */
+async function initPhone() {
+  const [reel, PINM] = await (window.__phData || Promise.all([ // started early by the loader script
+    fetch('assets/hero-reel.json', { cache: 'no-cache' }).then(r => r.json()).catch(() => ({ clips: [] })),
+    fetch('assets/mustang/pins/pins.json?v=pokhara1').then(r => r.json()).catch(() => ({}))]));
+  window.__boot?.(.45);
+  const root = document.documentElement, esc = (t) => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+  const two = (n) => String(n).padStart(2, '0'), lensOf = (way) => LENSES.find(L => (way || '').toLowerCase().endsWith(L.k.toLowerCase()));
+  const chips = (cls) => `<nav class="${cls}" aria-label="The four lenses">${LENSES.map((L, i) => `<a href="#lens-${i + 1}" style="--c:${L.c}" data-i="${i}"><i></i>${L.k}</a>`).join('')}</nav>`;
+
+  // ---- the hero: films edge to edge, the headline where the film fades to black
+  const hero = document.createElement('section'); hero.className = 'ph-hero'; hero.id = 'phHero';
+  hero.innerHTML = `
+    <div class="ph-film" aria-label="Films from our journeys. Tap or swipe for the next.">
+      <video muted playsinline preload="auto"></video><video muted playsinline preload="none"></video>
+      <div class="ph-pips" aria-hidden="true"></div>
+      <div class="ph-cap"><i></i><span class="ph-sub"></span></div>
+    </div>
+    <div class="ph-copy">
+      <h1>Unfiltered mountains.<br>Raw experiences.</h1>
+      <p>A culture-led expedition company in the Himalayas. Every trail has a story, and we help you hear it: its land, its people, its sacred and its wild.</p>
+      ${chips('ph-ways')}
+      <div class="ph-cta"><a href="#journeys" class="btn btn-light down"><span>Choose a journey</span><span class="cell" aria-hidden="true"><b>↓</b></span></a></div>
+    </div>`;
+
+  // ---- the way we see: one chapter per lens
+  const way = document.createElement('section'); way.className = 'ph-way'; way.id = 'how';
+  way.innerHTML = `
+    <header class="ph-head">
+      <div class="kicker"><span class="n">I–IV</span> The way we see</div>
+      <h2 class="h2">Four lenses,<br>one valley.</h2>
+      <p class="lede">Every picture here is a moment we lived on the trail, from Pokhara to Muktinath. Add the ones that pull you in, and we&rsquo;ll build your group&rsquo;s missions around them.</p>
+    </header>
+    ${chips('ph-lbar')}
+    ${LENSES.map((L, i) => { const ms = L.pins.filter(([nm]) => PINM[nm]); return `
+    <article class="ph-lens" id="lens-${i + 1}" style="--c:${L.c}" data-i="${i}">
+      <figure class="ph-cover"><img src="${L.media}" alt="" loading="lazy" decoding="async"><figcaption><span class="ph-k"><b>${L.n}</b>Lens of the ${L.k.toLowerCase()}</span><h3>${L.title.replace(/\s*<br>\s*/, ' ')}</h3></figcaption></figure>
+      <div class="ph-lt"><p>${L.body}</p><div class="ph-meta"><span>${ms.length} moments · Pokhara to Mustang</span><span>${L.alt}</span></div></div>
+      <div class="ph-rail">${ms.map(([nm, , , al], k) => { const m = PINM[nm]; return `
+        <figure class="ph-m" data-n="${esc(nm)}"><div class="ph-mm"><img src="${m.big || m.img}" alt="${esc(nm)}" loading="lazy" decoding="async">${m.vid ? `<video muted loop playsinline preload="none" data-src="${m.vid}"></video>` : ''}<span class="ph-i">${two(k + 1)}</span></div>
+          <figcaption><div><b>${esc(nm)}</b><span><i></i>${al ? al.toLocaleString('en-US') + ' m' : ''}</span></div><button type="button" class="ph-add"></button></figcaption></figure>`; }).join('')}</div>
+      <div class="ph-foot"><span class="ph-count"><b>01</b> / ${two(ms.length)}</span><span class="ph-prog"><i></i></span><span class="ph-hint">Swipe <i>→</i></span></div>
+    </article>`; }).join('')}`;
+  $('hosts').before(hero, way);
+  // no map on phones: the lines that point at it point at the lenses instead
+  const say = (sel, from, to) => document.querySelectorAll(sel).forEach(el => { el.innerHTML = el.innerHTML.replace(from, to); });
+  say('.mission p', 'Every picture on this map is real', 'Every picture here is real');
+  say('#trayEmpty', /<b>Build it from the map<\/b>Open any picture on the four lenses and tap/, '<b>Build it from the lenses</b>Swipe through the four lenses and tap');
+  say('.host p', 'made the map you’re scrolling', 'made the site you’re scrolling');
+  renderCards(); // its terrain files wait until the journeys are near
+  tripTray(PINM);
+  window.__boot?.(.8);
+
+  // nav: clear over the film, solid once the page runs under it; the lens bar sticks just below it
+  const navH = () => $('nav').getBoundingClientRect().height;
+  const film = hero.querySelector('.ph-film');
+  const layout = () => root.style.setProperty('--navh', navH().toFixed(1) + 'px');
+  const solid = () => $('nav').classList.toggle('solid', scrollY > film.offsetHeight - navH() - 8);
+  addEventListener('resize', () => { layout(); solid(); }); addEventListener('scroll', solid, { passive: true }); layout(); solid();
+
+  // ---- the hero reel: two videos crossfade; each film plays for its own length; the pips fill as it plays
+  const vids = [...film.querySelectorAll('video')], pips = film.querySelector('.ph-pips'), cap = film.querySelector('.ph-cap');
+  const clips = (reel.clips || []).map(c => ({ ...c, src: c.src.replace('/hero/', '/hero/m/'), L: lensOf(c.way) })); // the 540p cuts
+  pips.innerHTML = clips.map(() => '<i><b></b></i>').join('');
+  let ci = -1, front = 0, timer = 0, left = 0, t0 = 0, heroOn = true, want = null, capT = 0;
+  const holdOf = (c) => c.dur ? Math.max(3000, Math.min(20000, c.dur * 1000 - 150)) : 6500;
+  const load = (v, src) => { if (v.dataset.src !== src) { v.dataset.src = src; v.src = src; } };
+  const arm = (ms) => { clearTimeout(timer); left = ms; t0 = performance.now(); if (heroOn) timer = setTimeout(() => show(ci + 1), ms); };
+  function show(i) {
+    if (!clips.length) return;
+    ci = (i + clips.length) % clips.length; const c = clips[ci], v = vids[1 - front], hold = holdOf(c);
+    want = v; load(v, c.src); try { v.currentTime = 0; } catch {}
+    const swap = () => {
+      if (clips[ci] !== c) return;
+      want = null; const old = vids[front]; old.classList.remove('on'); v.classList.add('on'); front = 1 - front;
+      setTimeout(() => { if (old.classList.contains('on') || old === want) return; old.pause(); old.preload = 'auto'; load(old, clips[(ci + 1) % clips.length].src); }, 1000); // the next film waits in the back, unless a tap has already claimed that player
+      // the byline fades out and back in with the films' crossfade
+      clearTimeout(capT); const sub = cap.querySelector('.ph-sub'), txt = [c.L?.k, c.alt].filter(Boolean).join(' · ');
+      const fill = () => { cap.style.setProperty('--c', c.L?.c || 'var(--f-yellow)'); sub.textContent = txt; cap.classList.remove('out'); };
+      if (sub.textContent && sub.textContent !== txt) { cap.classList.add('out'); capT = setTimeout(fill, 320); } else fill();
+      [...pips.children].forEach((p, k) => { p.className = k < ci ? 'done' : k === ci ? 'on' : ''; const b = p.firstChild; b.style.animation = 'none'; b.offsetWidth; b.style.animation = ''; b.style.animationDuration = hold + 'ms'; b.style.animationPlayState = heroOn ? 'running' : 'paused'; });
+      if (!heroOn) v.pause();
+    };
+    v.play().then(swap, swap);
+    arm(hold);
+  }
+  const heroPlay = (on) => { if (on === heroOn) return; heroOn = on; const v = vids[front], b = pips.children[ci]?.firstChild;
+    if (b) b.style.animationPlayState = on ? 'running' : 'paused';
+    if (on) { v.play().catch(() => {}); arm(left); } else { v.pause(); clearTimeout(timer); left = Math.max(400, left - (performance.now() - t0)); } };
+  new IntersectionObserver(([e]) => heroPlay(e.isIntersecting && !document.hidden), { threshold: .2 }).observe(film);
+  document.addEventListener('visibilitychange', () => { heroPlay(!document.hidden && film.getBoundingClientRect().bottom > 0); railsPlay(); });
+  // tap the right of the film for the next one, the left for the last; or swipe
+  let gp = null;
+  film.addEventListener('pointerdown', (e) => { gp = { id: e.pointerId, x: e.clientX, y: e.clientY, t: performance.now() }; });
+  film.addEventListener('pointercancel', () => { gp = null; });
+  film.addEventListener('pointerup', (e) => { if (!gp || gp.id !== e.pointerId) return; const dx = e.clientX - gp.x, dy = e.clientY - gp.y, dt = performance.now() - gp.t; gp = null;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.3) show(ci + (dx < 0 ? 1 : -1));
+    else if (Math.abs(dx) < 10 && Math.abs(dy) < 10 && dt < 450) show(ci + (e.clientX < innerWidth * .33 ? -1 : 1)); });
+  vids.forEach(v => v.addEventListener('playing', () => window.__boot?.(1), { once: true }));
+  setTimeout(() => window.__boot?.(1), 3500); // a slow film doesn't hold the page back
+  if (clips.length) show(0); else window.__boot?.(1);
+
+  // ---- the lens rails: the card at the start is the one on; its film plays while the rail is in view
+  const rails = [...way.querySelectorAll('.ph-lens')].map(el => ({ el, rail: el.querySelector('.ph-rail'), cards: [...el.querySelectorAll('.ph-m')], count: el.querySelector('.ph-count b'), prog: el.querySelector('.ph-prog i'), i: -1 }));
+  const seen = new Set();
+  const idxOf = (r) => { const s = r.rail.scrollLeft, max = r.rail.scrollWidth - r.rail.clientWidth, step = r.cards[1] ? r.cards[1].offsetLeft - r.cards[0].offsetLeft : 1;
+    return s >= max - 4 ? r.cards.length - 1 : clamp(Math.round(s / step), 0, r.cards.length - 1); };
+  const paint = (r) => { const i = idxOf(r); if (i === r.i) return false; r.i = i; r.count.textContent = two(i + 1); r.prog.style.width = ((i + 1) / r.cards.length * 100).toFixed(1) + '%';
+    r.cards.forEach((c, k) => c.classList.toggle('on', k === i)); if (i > 0) r.el.classList.add('swiped'); return true; };
+  function railsPlay() {
+    rails.forEach(r => r.cards.forEach((c, k) => { const v = c.querySelector('video'); if (!v) return;
+      if (seen.has(r) && k === r.i && !document.hidden) { if (!v.getAttribute('src')) v.src = v.dataset.src; v.play().then(() => c.classList.add('live')).catch(() => {}); }
+      else if (!v.paused) v.pause(); }));
+  }
+  rails.forEach(r => { let raf = 0; paint(r);
+    r.rail.addEventListener('scroll', () => { if (raf) return; raf = requestAnimationFrame(() => { raf = 0; if (paint(r)) railsPlay(); }); }, { passive: true }); });
+  const railIO = new IntersectionObserver(es => { es.forEach(e => { const r = rails.find(q => q.rail === e.target); e.isIntersecting ? seen.add(r) : seen.delete(r); }); railsPlay(); }, { threshold: .55 });
+  rails.forEach(r => railIO.observe(r.rail));
+  // the lens bar follows the chapter in view
+  const bar = way.querySelector('.ph-lbar'), barEls = [...bar.children];
+  const spy = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; const i = +e.target.dataset.i; barEls.forEach((b, k) => b.classList.toggle('on', k === i));
+    const b = barEls[i]; bar.scrollTo({ left: b.offsetLeft - (bar.clientWidth - b.offsetWidth) / 2, behavior: 'smooth' }); }), { rootMargin: '-45% 0px -50% 0px' });
+  rails.forEach(r => spy.observe(r.el));
+
+  // ---- add to trip (the first add explains what adding a moment means), and a tap on a card further along brings it to the front
+  const paintAdds = () => { const t = new Set(tripGet()); way.querySelectorAll('.ph-m').forEach(c => { const on = t.has(c.dataset.n); c.classList.toggle('added', on);
+    const b = c.querySelector('.ph-add'); b.innerHTML = on ? 'Added <i>✓</i>' : 'Add to trip <i>+</i>'; b.setAttribute('aria-pressed', on); }); };
+  way.addEventListener('click', async (e) => {
+    const add = e.target.closest('.ph-add'), card = e.target.closest('.ph-m'); if (!card) return;
+    if (add) { const nm = card.dataset.n;
+      if (!tripGet().includes(nm) && !(await missionGate(nm, PINM[nm]?.img))) return;
+      const a = tripGet(), k = a.indexOf(nm); if (k < 0) a.push(nm); else a.splice(k, 1); tripSet(a); return; }
+    if (!card.classList.contains('on')) { const r = rails.find(q => q.cards.includes(card)); r.rail.scrollTo({ left: card.offsetLeft - r.cards[0].offsetLeft, behavior: 'smooth' }); }
+  });
+  addEventListener('tt-trip', paintAdds); addEventListener('storage', (e) => { if (e.key === 'tt-trip') paintAdds(); }); paintAdds();
+}
+
 /* =================================================================== ?sethome: frame section 2's resting view */
 function initSetHome() {
   scrollTo(0, 0); document.documentElement.style.overflow = 'hidden'; // hold the page on the resting view; the trip copy stays so you can frame around it
@@ -3486,8 +3761,12 @@ function initSetBather() {
 }
 
 /* =================================================================== go */
-renderCards();
-if (SETHOME || SETEND || SETBATHER) { $('intro')?.remove(); window.__boot?.(1); } else initIntro().catch(() => window.__boot?.(1));
+if (!PHONE) renderCards(); // phones draw the journey cards once their own sections are in (initPhone)
+if (SETHOME || SETEND || SETBATHER) { $('intro')?.remove(); window.__boot?.(1); }
+else if (PHONE) { $('intro')?.remove(); initPhone().catch(() => window.__boot?.(1)); }
+else initIntro().catch(() => window.__boot?.(1));
+// a screen that crosses between the phone layout and the 3D one (a window resized, a small tablet turned) reloads into the other
+if (!/[?&]phone\b/.test(location.search)) matchMedia('(max-width:760px), (max-height:500px) and (pointer:coarse)').addEventListener('change', () => location.reload());
 if (STAGE) await switchTrip(0, true);
 if (PLACE) initPlacer();
 if (SETHOME) initSetHome();
@@ -3495,7 +3774,7 @@ if (SETEND) { const ti = +new URLSearchParams(location.search).get('trip') || 0;
 if (SETBATHER) setTimeout(initSetBather, 400);
 requestAnimationFrame(() => $('loader').classList.add('gone'));
 if (STAGE) requestAnimationFrame(frame);
-else { const solid = () => nav.classList.toggle('solid', ($('intro')?.getBoundingClientRect().bottom ?? 0) <= innerHeight); addEventListener('scroll', solid, { passive: true }); solid(); }
+else if (!PHONE) { const solid = () => nav.classList.toggle('solid', ($('intro')?.getBoundingClientRect().bottom ?? 0) <= innerHeight); addEventListener('scroll', solid, { passive: true }); solid(); }
 </script>
 </body>
 </html>
