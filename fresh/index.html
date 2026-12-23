@@ -805,6 +805,7 @@ html.booting,html.booting body{overflow:hidden}
 .ph-lbar::-webkit-scrollbar{display:none}
 .ph-lbar a{flex:1 0 auto}
 .ph-lbar a.on{border-color:var(--c);color:var(--paper);background:rgba(236,235,230,.06)}
+/* each lens is one deck: its cover and story first, full width; swipe on for its moments */
 .ph-lens{padding-top:34px;scroll-margin-top:calc(var(--navh,68px) + 52px)}
 .ph-lens + .ph-lens{padding-top:58px}
 .ph-cover{position:relative;margin:0;aspect-ratio:5/4;overflow:hidden;background:#111}
@@ -815,12 +816,16 @@ html.booting,html.booting body{overflow:hidden}
 .ph-k b{display:inline-grid;place-items:center;min-width:26px;height:22px;padding:0 5px;border-radius:2px;background:var(--c);color:var(--ink);font:500 11px/1 var(--mono);letter-spacing:.06em}
 .ph-cover h3{margin-top:10px;font-family:var(--display);font-weight:400;font-size:clamp(32px,9.4vw,42px);line-height:1}
 .ph-lt{padding:14px var(--gutter) 0}
-.ph-lt p{font-size:15px;line-height:1.55;color:var(--g7);font-weight:300}
-.ph-meta{display:flex;justify-content:space-between;gap:12px;margin-top:14px;padding-top:11px;border-top:1px solid var(--g3);font:400 10px/1.3 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--g6)}
+.ph-lt p{max-width:620px;font-size:15px;line-height:1.55;color:var(--g7);font-weight:300}
+.ph-lens .ph-rail{position:relative;padding:0;scroll-padding:0;align-items:flex-start}
+.ph-intro{flex:0 0 100%;margin-right:var(--gutter);scroll-snap-align:start;cursor:pointer}
+.ph-lens .ph-m{scroll-margin-left:var(--gutter)}
+@keyframes peek{0%,100%{transform:none}40%,58%{transform:translateX(-84px)}}
+.ph-rail.peek > *{animation:peek 1.5s cubic-bezier(.45,0,.25,1)}
 .ph-rail,.phone .promises,.phone .jgrid{display:flex;gap:12px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding:0 var(--gutter);padding:0 var(--gutter);scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .ph-rail::-webkit-scrollbar,.phone .promises::-webkit-scrollbar,.phone .jgrid::-webkit-scrollbar{display:none}
 .ph-rail::after,.phone .promises::after,.phone .jgrid::after{content:"";flex:0 0 calc(var(--gutter) - 12px)} /* end space: a scroller's right padding is dropped */
-.ph-rail{margin-top:22px}
+.phone .promises,.phone .jgrid{margin-top:22px}
 .ph-m{flex:0 0 min(74vw,330px);margin:0;scroll-snap-align:start}
 .ph-mm{position:relative;aspect-ratio:4/5;overflow:hidden;border-radius:4px;background:#121212;transition:opacity .45s}
 .ph-m:not(.on) .ph-mm{opacity:.5}
@@ -836,13 +841,14 @@ html.booting,html.booting body{overflow:hidden}
 .ph-add i{font-style:normal;font-size:14px;line-height:1;color:var(--c)}
 .ph-m.added .ph-add{background:var(--c);border-color:var(--c);color:var(--ink)}
 .ph-m.added .ph-add i{color:var(--ink)}
-.ph-foot{display:flex;align-items:center;gap:14px;padding:16px var(--gutter) 0;font:400 10px/1 var(--mono);letter-spacing:.14em;color:var(--g6)}
+.ph-foot{display:flex;align-items:center;gap:14px;padding:16px var(--gutter) 0;font:400 10px/1 var(--mono);letter-spacing:.14em;color:var(--g6);transition:opacity .35s}
+.ph-lens.at-intro .ph-foot{opacity:0}
+.ph-fi{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:16px;padding-top:12px;border-top:1px solid var(--g3);font:400 10px/1.3 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--g6)}
 .ph-count b{color:var(--paper);font-weight:500}
 .ph-prog{position:relative;flex:1;height:2px;background:var(--g3);overflow:hidden}
 .ph-prog i{position:absolute;inset:0 auto 0 0;width:0;background:var(--c);transition:width .35s cubic-bezier(.2,.7,.2,1)}
-.ph-hint{text-transform:uppercase;transition:opacity .4s}
-.ph-hint i{font-style:normal;display:inline-block;animation:nudge 1.6s ease-in-out infinite}
-.ph-lens.swiped .ph-hint{opacity:0}
+.ph-fi span{white-space:nowrap}.ph-hint{color:var(--paper)}
+.ph-hint i{font-style:normal;display:inline-block;margin-left:4px;color:var(--c);animation:nudge 1.6s ease-in-out infinite}
 @keyframes nudge{0%,100%{transform:none}50%{transform:translateX(4px)}}
 /* hosts, journeys, plan and the footer, retuned for a phone; the four promises and the two journeys swipe */
 .phone .hosts,.phone .next{padding:80px var(--gutter)}
@@ -881,8 +887,10 @@ html.booting,html.booting body{overflow:hidden}
   .phone .ph-copy{position:absolute;left:0;bottom:0;max-width:min(58%,520px);padding-bottom:16px}
   .phone .ph-copy h1{font-size:34px}.phone .ph-copy > p{display:none}
   .phone .ph-ways{margin-top:12px}.phone .ph-cta{margin-top:12px}.phone .ph-cta .btn{display:inline-flex;height:44px}.phone .ph-cta .btn .cell{width:44px}
-  .phone .ph-cover{aspect-ratio:auto;height:62vh}
-  .phone .ph-m{flex-basis:min(40vw,340px)}.phone .ph-mm{aspect-ratio:4/3}
+  .phone .ph-intro{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}
+  .phone .ph-cover{aspect-ratio:auto;height:min(240px,62vh)}
+  .phone .ph-lt{display:flex;flex-direction:column;justify-content:space-between;padding:2px var(--gutter) 0 22px}.phone .ph-lt p{font-size:14px}
+  .phone .ph-m{flex-basis:min(32vw,300px)}.phone .ph-mm{aspect-ratio:4/3}
   .phone .promises div{flex-basis:min(42vw,320px)}
   .phone .jgrid .jc{flex-basis:min(56vw,420px)}
 }
@@ -3008,7 +3016,7 @@ const LENSES = [
     pins: [['Kagbeni', 28.8397, 83.7878, 2963], ['Gorge waterfalls', 28.5731, 83.6429, 1824], ['Apple brandy, Tukuche', 28.7172, 83.6625, 2601],
       ['Thakali house, Jomsom', 28.7829, 83.7250, 2733], ['Jomsom from above', 28.7676, 83.7271, 2919], ['Shaligram riverbed', 28.8043, 83.7657, 2801],
       ['Desert plateau', 28.8421, 83.7935, 3047], ['Kushma suspension bridge', 28.2232, 83.6747, 884], ['Phewa lake at night', 28.2216, 83.9528, 783], ['Cows at the homestay', 28.3007, 83.8848, 1490]] },
-  { n: 'IV', k: 'Sacred', c: 'var(--f-yellow)', title: 'The lens of <br>the sacred', media: 'assets/mustang/lens-sacred.webp',
+  { n: 'IV', k: 'Sacred', c: 'var(--f-yellow)', title: 'The lens of <br>the sacred', media: 'assets/mustang/lens-sacred.webp', cover: 'Kutsab Ternga Monastery', // the cover's own moment (else the lead place)
     body: 'Monasteries, yajna and old ritual: the chortens and 108 spouts of Muktinath, prayer flags over every pass, and rare limited editions with Palga Rinpoche.',
     pins: [['Muktinath', 28.8281, 83.8564, 3575], ['Kutsab Ternga Monastery', 28.7633, 83.7111, 2888], ['Thini prayer flags', 28.7730, 83.7509, 3728],
       ['Flags under Nilgiri', 28.7825, 83.7238, 2744], ['Ranipauwa chortens', 28.8277, 83.8556, 3556]] },
@@ -3548,14 +3556,18 @@ async function initPhone() {
       <p class="lede">Every picture here is a moment we lived on the trail, from Pokhara to Muktinath. Add the ones that pull you in, and we&rsquo;ll build your group&rsquo;s missions around them.</p>
     </header>
     ${chips('ph-lbar')}
-    ${LENSES.map((L, i) => { const ms = L.pins.filter(([nm]) => PINM[nm]); return `
-    <article class="ph-lens" id="lens-${i + 1}" style="--c:${L.c}" data-i="${i}">
-      <figure class="ph-cover"><img src="${L.media}" alt="" loading="lazy" decoding="async"><figcaption><span class="ph-k"><b>${L.n}</b>Lens of the ${L.k.toLowerCase()}</span><h3>${L.title.replace(/\s*<br>\s*/, ' ')}</h3></figcaption></figure>
-      <div class="ph-lt"><p>${L.body}</p><div class="ph-meta"><span>${ms.length} moments · Pokhara to Mustang</span><span>${L.alt}</span></div></div>
-      <div class="ph-rail">${ms.map(([nm, , , al], k) => { const m = PINM[nm]; return `
+    ${LENSES.map((L, i) => { const cov = L.cover || L.pins[0][0], all = L.pins.filter(([nm]) => PINM[nm]);
+      const ms = [...all.filter(([nm]) => nm !== cov), ...all.filter(([nm]) => nm === cov)]; // the cover is already on screen: its moment comes last
+      return `
+    <article class="ph-lens at-intro" id="lens-${i + 1}" style="--c:${L.c}" data-i="${i}">
+      <div class="ph-rail" aria-label="Lens of the ${L.k.toLowerCase()}: swipe for its ${ms.length} moments">
+        <div class="ph-intro">
+          <figure class="ph-cover"><img src="${L.media}" alt="" loading="lazy" decoding="async"><figcaption><span class="ph-k"><b>${L.n}</b>Lens of the ${L.k.toLowerCase()}</span><h3>${L.title.replace(/\s*<br>\s*/, ' ')}</h3></figcaption></figure>
+          <div class="ph-lt"><p>${L.body}</p><div class="ph-fi"><span>${L.alt}</span><span class="ph-hint">Swipe for ${ms.length} moments <i>→</i></span></div></div>
+        </div>${ms.map(([nm, , , al], k) => { const m = PINM[nm]; return `
         <figure class="ph-m" data-n="${esc(nm)}"><div class="ph-mm"><img src="${m.big || m.img}" alt="${esc(nm)}" loading="lazy" decoding="async">${m.vid ? `<video muted loop playsinline preload="none" data-src="${m.vid}"></video>` : ''}<span class="ph-i">${two(k + 1)}</span></div>
           <figcaption><div><b>${esc(nm)}</b><span><i></i>${al ? al.toLocaleString('en-US') + ' m' : ''}</span></div><button type="button" class="ph-add"></button></figcaption></figure>`; }).join('')}</div>
-      <div class="ph-foot"><span class="ph-count"><b>01</b> / ${two(ms.length)}</span><span class="ph-prog"><i></i></span><span class="ph-hint">Swipe <i>→</i></span></div>
+      <div class="ph-foot" aria-hidden="true"><span class="ph-count"><b>01</b> / ${two(ms.length)}</span><span class="ph-prog"><i></i></span></div>
     </article>`; }).join('')}`;
   $('hosts').before(hero, way);
   // no map on phones: the lines that point at it point at the lenses instead
@@ -3617,12 +3629,14 @@ async function initPhone() {
   if (clips.length) show(0); else window.__boot?.(1);
 
   // ---- the lens rails: the card at the start is the one on; its film plays while the rail is in view
-  const rails = [...way.querySelectorAll('.ph-lens')].map(el => ({ el, rail: el.querySelector('.ph-rail'), cards: [...el.querySelectorAll('.ph-m')], count: el.querySelector('.ph-count b'), prog: el.querySelector('.ph-prog i'), i: -1 }));
-  const seen = new Set();
-  const idxOf = (r) => { const s = r.rail.scrollLeft, max = r.rail.scrollWidth - r.rail.clientWidth, step = r.cards[1] ? r.cards[1].offsetLeft - r.cards[0].offsetLeft : 1;
-    return s >= max - 4 ? r.cards.length - 1 : clamp(Math.round(s / step), 0, r.cards.length - 1); };
-  const paint = (r) => { const i = idxOf(r); if (i === r.i) return false; r.i = i; r.count.textContent = two(i + 1); r.prog.style.width = ((i + 1) / r.cards.length * 100).toFixed(1) + '%';
-    r.cards.forEach((c, k) => c.classList.toggle('on', k === i)); if (i > 0) r.el.classList.add('swiped'); return true; };
+  // each deck opens on its cover (i = -1); a swipe brings on the moments, and the one at the front is on
+  const rails = [...way.querySelectorAll('.ph-lens')].map(el => ({ el, rail: el.querySelector('.ph-rail'), intro: el.querySelector('.ph-intro'), cards: [...el.querySelectorAll('.ph-m')], count: el.querySelector('.ph-count b'), prog: el.querySelector('.ph-prog i'), i: -2, swiped: false, nudges: 0, pt: 0 }));
+  const seen = new Set(), gut = () => parseFloat(getComputedStyle(root).getPropertyValue('--gutter')) || 20, at = (c) => c.offsetLeft - gut();
+  const idxOf = (r) => { const s = r.rail.scrollLeft, max = r.rail.scrollWidth - r.rail.clientWidth; if (s >= max - 4) return r.cards.length - 1;
+    let best = -1, d = s; r.cards.forEach((c, k) => { const dk = Math.abs(at(c) - s); if (dk < d) { d = dk; best = k; } }); return best; };
+  const paint = (r) => { const i = idxOf(r); if (i === r.i) return false; r.i = i; r.el.classList.toggle('at-intro', i < 0); r.el.querySelector('.ph-foot').setAttribute('aria-hidden', i < 0);
+    if (i >= 0) { r.swiped = true; r.count.textContent = two(i + 1); r.prog.style.width = ((i + 1) / r.cards.length * 100).toFixed(1) + '%'; }
+    r.cards.forEach((c, k) => c.classList.toggle('on', k === i)); return true; };
   function railsPlay() {
     rails.forEach(r => r.cards.forEach((c, k) => { const v = c.querySelector('video'); if (!v) return;
       if (seen.has(r) && k === r.i && !document.hidden) { if (!v.getAttribute('src')) v.src = v.dataset.src; v.play().then(() => c.classList.add('live')).catch(() => {}); }
@@ -3632,6 +3646,15 @@ async function initPhone() {
     r.rail.addEventListener('scroll', () => { if (raf) return; raf = requestAnimationFrame(() => { raf = 0; if (paint(r)) railsPlay(); }); }, { passive: true }); });
   const railIO = new IntersectionObserver(es => { es.forEach(e => { const r = rails.find(q => q.rail === e.target); e.isIntersecting ? seen.add(r) : seen.delete(r); }); railsPlay(); }, { threshold: .55 });
   rails.forEach(r => railIO.observe(r.rail));
+  // arriving at a lens, its deck nudges left to show there's more behind the cover (twice at most, until it's been swiped)
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const peekIO = new IntersectionObserver(es => es.forEach(e => { const r = rails.find(q => q.rail === e.target);
+    if (!e.isIntersecting) { clearTimeout(r.pt); return; }
+    if (calm || r.swiped || r.i >= 0 || r.nudges >= 2) return;
+    clearTimeout(r.pt); r.pt = setTimeout(() => { if (r.i >= 0) return; r.nudges++; r.rail.classList.remove('peek'); void r.rail.offsetWidth; r.rail.classList.add('peek'); }, 500); }), { threshold: .6 });
+  rails.forEach(r => { peekIO.observe(r.rail);
+    r.rail.addEventListener('animationend', (e) => { if (e.animationName === 'peek' && e.target === r.intro) r.rail.classList.remove('peek'); });
+    r.rail.addEventListener('pointerdown', () => { clearTimeout(r.pt); r.rail.classList.remove('peek'); }, { passive: true }); });
   // the lens bar follows the chapter in view
   const bar = way.querySelector('.ph-lbar'), barEls = [...bar.children];
   const spy = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; const i = +e.target.dataset.i; barEls.forEach((b, k) => b.classList.toggle('on', k === i));
@@ -3642,11 +3665,12 @@ async function initPhone() {
   const paintAdds = () => { const t = new Set(tripGet()); way.querySelectorAll('.ph-m').forEach(c => { const on = t.has(c.dataset.n); c.classList.toggle('added', on);
     const b = c.querySelector('.ph-add'); b.innerHTML = on ? 'Added <i>✓</i>' : 'Add to trip <i>+</i>'; b.setAttribute('aria-pressed', on); }); };
   way.addEventListener('click', async (e) => {
+    const intro = e.target.closest('.ph-intro'); if (intro) { const r = rails.find(q => q.intro === intro); r.rail.scrollTo({ left: at(r.cards[0]), behavior: 'smooth' }); return; } // tapping the cover opens the moments too
     const add = e.target.closest('.ph-add'), card = e.target.closest('.ph-m'); if (!card) return;
     if (add) { const nm = card.dataset.n;
       if (!tripGet().includes(nm) && !(await missionGate(nm, PINM[nm]?.img))) return;
       const a = tripGet(), k = a.indexOf(nm); if (k < 0) a.push(nm); else a.splice(k, 1); tripSet(a); return; }
-    if (!card.classList.contains('on')) { const r = rails.find(q => q.cards.includes(card)); r.rail.scrollTo({ left: card.offsetLeft - r.cards[0].offsetLeft, behavior: 'smooth' }); }
+    if (!card.classList.contains('on')) { const r = rails.find(q => q.cards.includes(card)); r.rail.scrollTo({ left: at(card), behavior: 'smooth' }); }
   });
   addEventListener('tt-trip', paintAdds); addEventListener('storage', (e) => { if (e.key === 'tt-trip') paintAdds(); }); paintAdds();
 }
