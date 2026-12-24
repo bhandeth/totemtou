@@ -103,7 +103,7 @@ def bake(payload):
                 with lock:
                     status['done'] += 1
                 continue
-            cmd = ['ffmpeg', '-v', 'error', '-y', '-i', os.path.join(HERE, c['master']), '-vf', vf(c['auto'], k), '-an',
+            cmd = ['ffmpeg', '-v', 'error', '-y', '-i', os.path.join(HERE, c['master']), '-t', str(c['dur']), '-vf', vf(c['auto'], k), '-an',  # no hero film runs past 8 s: dur in clips.json trims the end
                    '-c:v', 'libvpx-vp9', '-crf', '33', '-b:v', '1800k', '-maxrate', '2400k', '-bufsize', '4800k',
                    '-g', '60', '-keyint_min', '60', '-tile-columns', '2', '-row-mt', '1', '-deadline', 'good', '-cpu-used', '2',
                    '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-color_range', 'tv', out]
