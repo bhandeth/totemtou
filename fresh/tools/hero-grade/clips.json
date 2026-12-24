@@ -970,5 +970,41 @@
   "place": "Cows in the shed, hill camp",
   "way": "Lens of the land",
   "journey": "Pokhara \u00b7 the hill camp"
+ },
+ {
+  "id": "h28-gx011134",
+  "file": "GX011134.MP4",
+  "note": "downhill from the flag point",
+  "start": 26.67,
+  "end": 36.62,
+  "dur": 9.95,
+  "master": "src/h28-gx011134.webm",
+  "lat": 28.802,
+  "lon": 83.829,
+  "alt": 3800,
+  "gps": "GoPro, weak lock; checked against the skyline",
+  "w": 3840,
+  "h": 2160,
+  "stats": {
+   "p2": 0.027,
+   "p50": 0.514,
+   "p98": 0.835,
+   "std": 0.223,
+   "R": 0.451,
+   "G": 0.484,
+   "B": 0.509,
+   "S": 0.401
+  },
+  "auto": {
+   "gr": 1.03,
+   "gg": 0.994,
+   "gb": 0.969,
+   "gamma": 1.12,
+   "contrast": 1.007,
+   "sat": 1.0
+  },
+  "place": "Downhill from the flag point",
+  "way": "Lens of the body",
+  "journey": "Lower Mustang"
  }
 ]

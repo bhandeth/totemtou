@@ -1,5 +1,5 @@
 {
- "note": "Films for the brand hero, chosen, ordered and colour-graded in tools/hero-grade (decisions.json keeps each clip's intensity). Cut from the Nov 2026 Pokhara + Lower Mustang recce, tone-mapped from iPhone/Meta HDR. Each clip plays for its own length (dur, seconds); lat/lon draw the dotted line to where it was shot.",
+ "note": "Films for the brand hero, chosen, ordered and colour-graded in tools/hero-grade (decisions.json keeps each clip's intensity). Cut from the Nov 2026 Pokhara + Lower Mustang recce, tone-mapped from iPhone/Meta HDR, plus an Oct 2026 GoPro ride (h28). Each clip plays for its own length (dur, seconds); lat/lon draw the dotted line to where it was shot.",
  "clips": [
   {
    "src": "assets/mustang/hero/h10-img_6046.webm",
@@ -20,6 +20,16 @@
    "journey": "Lower Mustang · Day 2",
    "way": "Lens of the body",
    "dur": 4.59
+  },
+  {
+   "src": "assets/mustang/hero/h28-gx011134.webm",
+   "lat": 28.802,
+   "lon": 83.829,
+   "place": "Downhill from the flag point",
+   "alt": "3,800 m",
+   "journey": "Lower Mustang",
+   "way": "Lens of the body",
+   "dur": 9.95
   },
   {
    "src": "assets/mustang/hero/h19-img_6279-3.webm",

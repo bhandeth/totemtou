@@ -68,7 +68,7 @@ def entry(c, d):
 
 
 NOTE = ("Films for the brand hero, chosen, ordered and colour-graded in tools/hero-grade (decisions.json keeps each clip's "
-        "intensity). Cut from the Nov 2026 Pokhara + Lower Mustang recce, tone-mapped from iPhone/Meta HDR. "
+        "intensity). Cut from the Nov 2026 Pokhara + Lower Mustang recce, tone-mapped from iPhone/Meta HDR, plus an Oct 2026 GoPro ride (h28). "
         "Each clip plays for its own length (dur, seconds); lat/lon draw the dotted line to where it was shot.")
 
 
